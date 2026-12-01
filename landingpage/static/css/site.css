@@ -180,3 +180,74 @@ section[id] { scroll-margin-top: var(--nav-height); }
   z-index: 1030;
 }
 .back-to-top[hidden] { display: none; }
+
+/* Info strip under the hero carousel. Layout uses logical properties, so /ar/ mirrors by itself. */
+.info-strip {
+  position: relative;
+  background: #082a3a;
+  color: #e6eef0;
+}
+.info-strip-inner {
+  position: relative;
+  padding-inline-end: 64px;   /* room for the pause button, reserved even while it is hidden (no layout shift) */
+}
+.info-strip-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.info-strip-track::-webkit-scrollbar { display: none; }
+.info-slot {
+  flex: 0 0 100%;
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  scroll-snap-align: start;
+  border-inline-start: 1px solid rgba(127, 227, 238, 0.18);
+}
+@media (min-width: 576px) { .info-slot { flex-basis: 50%; } }
+@media (min-width: 992px) { .info-slot { flex-basis: 33.3334%; } }
+.info-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(127, 227, 238, 0.45);
+  border-radius: 0.75rem;
+  color: #7fe3ee;
+  background: rgba(127, 227, 238, 0.08);
+}
+.info-text { min-width: 0; }
+.info-heading { margin: 0; font-weight: 700; color: #7fe3ee; }
+.info-value { margin: 0; color: #e6eef0; font-size: 0.95rem; }
+.info-value a { color: #fff; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding-block: 0.2rem; }
+.info-value a:focus-visible, .info-toggle:focus-visible { outline: 3px solid #7fe3ee; outline-offset: 2px; }
+.info-toggle {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(127, 227, 238, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: #7fe3ee;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.info-toggle[hidden] { display: none; }
+.info-toggle .info-toggle-play, .info-toggle.is-paused .info-toggle-pause { display: none; }
+.info-toggle.is-paused .info-toggle-play { display: inline; }
+.info-progress { position: absolute; inset-inline: 0; top: 0; height: 3px; background: rgba(255, 255, 255, 0.12); pointer-events: none; }
+.info-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #0b7a8f, #2bd4a0); }
+.info-progress span.run { animation: carousel-progress var(--strip-ms, 5000ms) linear forwards; }

@@ -1,10 +1,11 @@
 from types import SimpleNamespace
 
 from django.conf import settings
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.files.images import get_image_dimensions
 from django.db import models
-from django.db.models.signals import post_delete
+from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 
 from . import imaging
@@ -119,3 +120,45 @@ class Slide(models.Model):
 @receiver(post_delete, sender=Slide)
 def _delete_slide_files(sender, instance, **kwargs):
     sender._remove_variants(instance.slug)
+
+
+class InfoSlot(models.Model):
+    """One slot of the info strip under the carousel. Headings are fixed in code (see views.UI)."""
+    PACKAGES, HOURS, LOCATION, PHONE, EMAIL = 'packages', 'hours', 'location', 'phone', 'email'
+    KEY_CHOICES = [(PACKAGES, 'Offer packages'), (HOURS, 'Opening hours'), (LOCATION, 'Location'),
+                   (PHONE, 'Phone'), (EMAIL, 'Email')]
+    NEEDS_VALUE = (HOURS, LOCATION, PHONE, EMAIL)
+
+    key = models.CharField(max_length=20, unique=True, choices=KEY_CHOICES)
+    is_enabled = models.BooleanField(default=True)
+    order = models.PositiveSmallIntegerField(default=0, help_text='Lower numbers show first.')
+    value = models.CharField(
+        max_length=300, blank=True,
+        help_text='The text shown under the heading. Phone: type the numbers as normal text, '
+                  'separated by " · " (links are made automatically). Email: the address.')
+    value_ar = models.CharField('value (Arabic)', max_length=300, blank=True,
+                                help_text='Optional. Leave blank for phone and email. Digits are shown as Arabic-Indic automatically.')
+    link_href = models.CharField('link', max_length=300, blank=True,
+                                 help_text='Location only: an optional https:// maps link around the text.')
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return self.get_key_display()
+
+    def clean(self):
+        errors = {}
+        if self.key in self.NEEDS_VALUE and not self.value.strip():
+            errors['value'] = 'A value is required for this slot.'
+        if self.key == self.EMAIL and self.value and '@' not in self.value:
+            errors['value'] = 'Enter a valid email address.'
+        if self.link_href and (self.key != self.LOCATION or not self.link_href.startswith('https://')):
+            errors['link_href'] = 'Only the location slot can have a link, and it must start with https://'
+        if errors:
+            raise ValidationError(errors)
+
+
+@receiver([post_save, post_delete], sender=InfoSlot)
+def _clear_info_strip_cache(sender, **kwargs):
+    cache.delete_many([f'info_strip:{lang}' for lang in ('en', 'ar')])

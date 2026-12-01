@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from django.conf import settings
 from django.shortcuts import render
 
+from .infostrip import get_info_slots
 from .models import PageSeo
 
 # Single source of truth for NAP and content (carousel slides and page SEO live in the database).
@@ -19,8 +20,8 @@ SITE = {
     'street': 'TODO Street Address',
     'region': 'Makkah Province',
     'postal_code': '00000',
-    'phone': '+966 00 000 0000',
-    'phone_href': '+966000000000',
+    'phone': '+966 56 633 1262',
+    'phone_href': '+966566331262',
     'email': 'info@example.com',
     'geo': {'lat': '21.4225', 'lng': '39.8262'},
     'hours': [
@@ -153,22 +154,32 @@ UI = {
         'slide_n': 'Slide',
         'prev': 'Previous slide', 'next': 'Next slide',
         'back_to_top': 'Back to top',
+        'strip_label': 'Clinic information',
+        'strip_headings': {'packages': 'Offer Packages', 'hours': 'Opening hours', 'location': 'Location',
+                           'phone': 'Call our clinic', 'email': 'Email'},
+        'view_packages': 'View packages →',
+        'pause': 'Pause', 'play': 'Play',
         'toggle_text': 'العربية', 'toggle_aria': 'Switch to Arabic',
         'toggle_lang': 'ar',
     },
     'ar': {
-        'brand_name': 'عيادات صفا مكة - 2',
-        'logo_alt': 'شعار عيادات صفا مكة 2',
+        'brand_name': 'شركة عيادات صفا مكه-٢',
+        'logo_alt': 'شركة عيادات صفا مكه-٢',
         'skip': 'انتقل إلى المحتوى الرئيسي',
         'nav_label': 'القائمة الرئيسية',
         'toggle_nav': 'تبديل القائمة',
         'home': 'الرئيسية', 'doctors': 'الأطباء', 'insurance': 'التأمين',
-        'packages': 'الباقات', 'services': 'الخدمات', 'contact': 'اتصل بنا',
+        'packages': 'العروض', 'services': 'الخدمات', 'contact': 'تواصل-معنا',
         'book': 'احجز / استفسر',
         'carousel_label': 'الخدمات المميزة',
         'slide_n': 'الشريحة',
         'prev': 'الشريحة السابقة', 'next': 'الشريحة التالية',
         'back_to_top': 'العودة للأعلى',
+        'strip_label': 'معلومات العيادة',
+        'strip_headings': {'packages': 'باقات العروض', 'hours': 'ساعات العمل', 'location': 'الموقع',
+                           'phone': 'اتصل بالعيادة', 'email': 'البريد الإلكتروني'},
+        'view_packages': 'تصفح الباقات ←',
+        'pause': 'إيقاف مؤقت', 'play': 'تشغيل',
         'toggle_text': 'English', 'toggle_aria': 'Switch to English',
         'toggle_lang': 'en',
     },
@@ -209,6 +220,7 @@ def index(request, lang='en'):
         'site': SITE,
         'page': page,
         'slides': slides,
+        'info_slots': get_info_slots(lang, UI[lang]),
         'ui': UI[lang],
         'base_url': base_url,
         'url_en': f'{base_url}/',

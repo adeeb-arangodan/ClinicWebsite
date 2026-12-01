@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from .models import PageSeo, Slide
+from .models import InfoSlot, PageSeo, Slide
 
 
 @admin.register(PageSeo)
@@ -23,3 +23,17 @@ class SlideAdmin(admin.ModelAdmin):
     @admin.display(description='Preview')
     def thumbnail(self, obj):
         return format_html('<img src="{}" alt="" style="height:40px">', obj.desktop.jpg)
+
+
+@admin.register(InfoSlot)
+class InfoSlotAdmin(admin.ModelAdmin):
+    list_display = ('key', 'value', 'order', 'is_enabled')
+    list_editable = ('order', 'is_enabled')
+    ordering = ('order',)
+
+    def get_readonly_fields(self, request, obj=None):
+        return ('key',) if obj else ()
+
+    def has_add_permission(self, request):
+        # Slot types are fixed in code: one row per key, no new types.
+        return InfoSlot.objects.count() < len(InfoSlot.KEY_CHOICES)
