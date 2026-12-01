@@ -17,9 +17,9 @@ Every slot has **one heading and one value line**. The heading is **fixed in cod
 Each slot has an outlined rounded icon tile (inline SVG, `aria-hidden`), a bold heading and a lighter value line. Slots are separated by 1px vertical dividers.
 
 ## 3. Behaviour
-- Desktop (>= 992px): 3 slots visible, strip advances through all slots on a timer; a thin progress line on the top edge (teal to blue, same style as the hero carousel) shows time to the next move. Tablet: 2 slots. Mobile: 1 slot, swipe supported.
-- Pauses on hover and keyboard focus; a visible Pause/Play button is always available (WCAG 2.2.2). No prev/next arrows (not in the mock); swipe and keyboard Left/Right still work.
-- Progressive enhancement: all enabled slots are in the HTML. With JavaScript off the strip is a native horizontally scrollable snap row (not a wrapping row: wrapping would change its height when JS loads and cause layout shift). When every slot fits, nothing slides and the Pause button stays hidden.
+- Built with the Swiper library (CDN, loaded only when the strip has slots). Desktop (>= 992px): 3 slots visible; tablet: 2; mobile: 1. It advances one slot every 5 s, always in one direction (endless loop, no slide back), with a 600 ms sliding animation. Swiper animates with CSS transitions, so it plays even when the OS asks for reduced motion, matching the site-wide always-on decision. No progress bar (unlike the hero carousel).
+- Pauses on hover and while keyboard focus is inside; a visible Pause/Play button is always available when slots move (WCAG 2.2.2); hidden when every slot fits. Swipe on touch screens and Left/Right arrow keys work (Swiper); no prev/next arrows (not in the mock).
+- Progressive enhancement: all enabled slots are in the HTML. Before or without JavaScript the strip is a native horizontally scrollable row sized like the final layout (no wrapping, so no layout shift when Swiper starts).
 - In `/ar/`: digits shown in the strip use **Arabic-Indic numerals** (٠١٢٣٤٥٦٧٨٩) in the hours and location text and in displayed phone numbers (`+966 56 633 1262` shows as `٩٦٦+ ٥٦ ٦٣٣ ١٢٦٢`; the number keeps LTR order via `<bdi dir="ltr">`); the English page keeps Western digits. Conversion happens at render time from the stored text (editors always type normal digits), via one template filter `arabic_digits`. `tel:` hrefs always stay ASCII digits, and an email address is never converted. Layout mirrors, the arrow in "View packages →" flips, phone numbers and the email stay LTR (`<bdi dir="ltr">`).
 
 ## 4. Data and admin
@@ -40,13 +40,13 @@ Each slot has an outlined rounded icon tile (inline SVG, `aria-hidden`), a bold 
 | R4 | Cold cache: at most 1 database query; warm cache: 0 queries. Cache the built slot list per language; invalidate on `InfoSlot` save/delete |
 | R5 | No layout shift: the strip has reserved height at every breakpoint, icons are inline SVG, JS only toggles transforms |
 | R6 | Keyboard: every link and the Pause button reachable in DOM order with a visible focus ring; no keyboard trap |
-| R7 | Screen reader: `role="region"` with an `aria-label`; slots are a list; auto-advance never moves focus; live region is off while auto-advancing |
+| R7 | Screen reader: `role="region"` with an `aria-label`; each slot is announced as a group (Swiper's accessibility module adds "n / total" labels); auto-advance never moves focus; live region is off while auto-advancing |
 | R8 | Colour contrast >= 4.5:1 for text on the dark background, 48px minimum touch targets for links |
 | R9 | Lighthouse accessibility >= 95 on `/` and `/ar/` |
 | R10 | Reduced motion: see open question 7 |
 
 ## 6. Visual notes (from the mocks)
-Dark navy background (heading and value layout as section 2; the mock's two-line hours and location are merged into one value line), teal accent for titles (close to the carousel's active-indicator colour `#7fe3ee`), light grey value text, icon tiles with a thin teal outline, underlined links for phone and email, progress line on the strip's top edge. Height about 86px on desktop.
+Dark navy background (heading and value layout as section 2; the mock's two-line hours and location are merged into one value line), teal accent for titles (close to the carousel's active-indicator colour `#7fe3ee`), light grey value text, icon tiles with a thin teal outline, underlined links for phone and email. Height about 86px on desktop.
 
 ## 7. Acceptance tests
 | Test | Pass when |

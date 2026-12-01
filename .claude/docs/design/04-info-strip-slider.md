@@ -36,20 +36,18 @@ A dark strip under the hero carousel shows five fixed slots (packages, hours, lo
 - `index()` adds `info_slots = get_info_slots(lang)` to the context.
 
 ### 5. Template (`templates/partials/info_strip.html`, new; included in `index.html` right after the carousel include)
-- `{% if info_slots %}` wrapper; `<section class="info-strip" aria-label="{{ ui.strip_label }}">` with the progress line span, a `<ul class="info-strip-track">` and a Pause/Play `<button>`.
+- `{% if info_slots %}` wrapper; `<section class="info-strip" aria-label="{{ ui.strip_label }}">` with a `<ul class="info-strip-track">` and a Pause/Play `<button>`.
 - One `<li class="info-slot">` per slot: icon tile (inline SVG, `aria-hidden`), heading, value line. Phone and email values wrapped in `<bdi dir="ltr">`; links use the existing underline style; Arabic page mirrors via logical CSS properties.
 
 ### 6. CSS (`static/css/site.css`)
 - Strip: dark navy background, fixed `min-height` (about 86px), 1px dividers (`border-inline-start`), icon tile 44px with teal outline, heading in `#7fe3ee`-like teal (check contrast >= 4.5:1), value in light grey, links underlined, focus ring visible on light-on-dark.
 - Track: `display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none`; slot width `33.333%` / `50%` / `100%` per breakpoint, `flex: 0 0 <width>`; links and the button have 48px touch height.
-- Progress line reuses the existing `@keyframes carousel-progress` with a strip-specific rule.
 - Logical properties only, so `/ar/` needs no extra rules.
 
-### 7. JavaScript (`static/js/site.js`)
-- Enhance only when `track.scrollWidth > track.clientWidth` (more slots than fit).
-- Every 5 s call `slides[next].scrollIntoView({behavior:'smooth', inline:'start', block:'nearest'})`; after the last step wrap to the first. `scrollIntoView` handles RTL scroll offsets, so no `scrollLeft` maths.
-- Restart the progress line each step; pause on `mouseenter` / `focusin` and when `document.hidden`; Pause/Play button toggles and updates `aria-label` / `aria-pressed`; ArrowLeft/ArrowRight on the track move one slot.
-- Never moves focus; `aria-live` stays off.
+### 7. JavaScript (Swiper)
+- Swiper 11 from the CDN (`swiper-bundle.min.css/js`), included in `base.html` only when `info_slots` is non-empty. Markup uses `.swiper > .swiper-wrapper > .swiper-slide.info-slot`.
+- About 35 readable lines in `site.js`: one `new Swiper(el, {...})` with `loop` (when more than 3 slots), `speed: 600`, `slidesPerView` 1 / 2 / 3 by breakpoint, `autoplay: {delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: false}`, `keyboard`, `a11y`. Plus the Pause/Play button (hidden while `swiper.isLocked`) and stop/start of autoplay on `focusin` / `focusout`.
+- One direction: the loop clones slots, so after the last slot it keeps moving forward; there is no reverse slide. Swiper uses CSS transitions, so the animation ignores OS reduced motion (site-wide decision). It never scrolls the page and handles right-to-left itself.
 
 ### 8. Admin (`landingpage/admin.py`)
 `InfoSlotAdmin`: `list_display` (key, value, order, is_enabled), `list_editable` (order, is_enabled), `key` read-only after creation, `has_add_permission` false once all five keys exist (editors cannot create new slot types), help text explaining that phone numbers and the email are typed as plain text.
@@ -72,7 +70,7 @@ Update spec section 3 (no-JS fallback wording) and mark decided items in section
 `landingpage/models.py`, `landingpage/infostrip.py` (new), `landingpage/templatetags/landing_extras.py` (new), `landingpage/views.py`, `landingpage/admin.py`, `landingpage/templates/partials/info_strip.html` (new), `landingpage/templates/index.html`, `landingpage/static/css/site.css`, `landingpage/static/js/site.js`, `landingpage/management/commands/seed_info_strip.py` (new), `landingpage/tests.py`, migration `0002_infoslot`.
 
 ## Reuses
-`UI` dict and `get_page_seo` pattern in `views.py`, the seed-command style of `seed_carousel`, admin patterns in `landingpage/admin.py`, the `carousel-progress` keyframes and always-on animation rules in `site.css`, progress-line logic style in `site.js`.
+`UI` dict and `get_page_seo` pattern in `views.py`, the seed-command style of `seed_carousel`, admin patterns in `landingpage/admin.py`, the always-on animation rules in `site.css`.
 
 ## Verification
 1. `py manage.py makemigrations`, `migrate`, `seed_info_strip`, `check`, `test`.

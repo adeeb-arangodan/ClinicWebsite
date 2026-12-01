@@ -31,7 +31,7 @@ class InfoStripTests(TestCase):
         for url in ('/', '/ar/'):
             response = self.client.get(url)
             self.assertEqual(response.status_code, 200)
-            self.assertEqual(response.content.decode().count('class="info-slot"'), 5)
+            self.assertEqual(response.content.decode().count('class="swiper-slide info-slot"'), 5)
         en = self.client.get('/').content.decode()
         order = [en.index(t) for t in ('Offer Packages', 'Opening hours', 'Location', 'Call our clinic', 'Email')]
         self.assertEqual(order, sorted(order))
@@ -40,14 +40,19 @@ class InfoStripTests(TestCase):
         InfoSlot.objects.filter(key='email').update(is_enabled=False)
         cache.clear()
         html = self.client.get('/').content.decode()
-        self.assertEqual(html.count('class="info-slot"'), 4)
+        self.assertEqual(html.count('class="swiper-slide info-slot"'), 4)
         self.assertNotIn('mailto:', html)
 
     def test_no_slots_still_renders(self):
         InfoSlot.objects.all().delete()
         response = self.client.get('/')
         self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, 'info-strip-track')
+        self.assertNotContains(response, 'info-swiper')
+
+    def test_swiper_assets_only_when_slots_exist(self):
+        self.assertContains(self.client.get('/'), 'swiper-bundle.min.js')
+        InfoSlot.objects.all().delete()
+        self.assertNotContains(self.client.get('/'), 'swiper-bundle')
 
     def test_phone_and_email_links(self):
         html = self.client.get('/').content.decode()
@@ -114,7 +119,7 @@ class InfoStripTests(TestCase):
             objects.filter.side_effect = DatabaseError('boom')
             response = self.client.get('/')
         self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, 'info-strip-track')
+        self.assertNotContains(response, 'info-swiper')
 
     def test_validation(self):
         bad_link = InfoSlot(key='phone', value='056 633 1262', link_href='https://example.com')

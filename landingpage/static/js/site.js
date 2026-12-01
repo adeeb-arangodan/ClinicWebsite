@@ -38,80 +38,35 @@
 })();
 
 (function () {
-  // Info strip: slides one slot at a time when the slots do not all fit. Without JS it is a native scroll row.
-  var strip = document.querySelector('.info-strip');
-  if (!strip) return;
-  var track = strip.querySelector('.info-strip-track');
-  var slots = [].slice.call(track.children);
-  var toggle = strip.querySelector('.info-toggle');
-  var bar = strip.querySelector('.info-progress span');
-  var STEP_MS = 5000;
-  var rtl = document.documentElement.dir === 'rtl';
-  var timer = null;
-  var userPaused = false;
-  var holding = false;
+  // Info strip: Swiper slides one way, forever, and pauses while the pointer or focus is on it.
+  var el = document.querySelector('.info-swiper');
+  if (!el || typeof Swiper === 'undefined') return;
+  var toggle = document.querySelector('.info-toggle');
+  var paused = false;
 
-  var visible = function () { return Math.max(1, Math.round(track.clientWidth / slots[0].offsetWidth)); };
-  var overflowing = function () { return track.scrollWidth > track.clientWidth + 2; };
-  var edge = function (r) { return rtl ? r.right : r.left; };
-  var current = function () {
-    var t = edge(track.getBoundingClientRect()), best = 0, bestD = Infinity;
-    slots.forEach(function (s, i) {
-      var d = Math.abs(edge(s.getBoundingClientRect()) - t);
-      if (d < bestD) { bestD = d; best = i; }
-    });
-    return best;
-  };
-  var goTo = function (i) {
-    // scrollBy on the track only: scrollIntoView could also scroll the page.
-    var delta = edge(slots[i].getBoundingClientRect()) - edge(track.getBoundingClientRect());
-    track.scrollBy({ left: delta, behavior: 'smooth' });
-  };
-  var next = function () {
-    var last = slots.length - visible();
-    var i = current() + 1;
-    goTo(i > last ? 0 : i);
-  };
-  var runBar = function () {
-    if (!bar) return;
-    bar.classList.remove('run');
-    void bar.offsetWidth;
-    bar.style.animationPlayState = 'running';
-    bar.classList.add('run');
-  };
-  var stop = function () {
-    clearTimeout(timer);
-    timer = null;
-    if (bar) bar.style.animationPlayState = 'paused';
-  };
-  var schedule = function () {
-    clearTimeout(timer);
-    runBar();
-    timer = setTimeout(function () { next(); schedule(); }, STEP_MS);
-  };
-  var maybePlay = function () {
-    if (!userPaused && !holding && !document.hidden) schedule();
-  };
+  var swiper = new Swiper(el, {
+    loop: el.querySelectorAll('.swiper-slide').length > 3,   // endless, one direction
+    speed: 600,                                              // slide animation length (ms)
+    slidesPerView: 1,
+    breakpoints: { 576: { slidesPerView: 2 }, 992: { slidesPerView: 3 } },
+    autoplay: { delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: false },
+    keyboard: true,
+    a11y: true,
+  });
 
-  if (!overflowing()) return;
-  strip.style.setProperty('--strip-ms', STEP_MS + 'ms');
-  toggle.hidden = false;
+  // The Pause button only matters when slots actually move (hidden when they all fit).
+  var syncToggle = function () { toggle.hidden = swiper.isLocked; };
+  syncToggle();
+  swiper.on('lock unlock breakpoint', syncToggle);
+
   toggle.addEventListener('click', function () {
-    userPaused = !userPaused;
-    toggle.classList.toggle('is-paused', userPaused);
-    toggle.setAttribute('aria-label', toggle.getAttribute(userPaused ? 'data-label-play' : 'data-label-pause'));
-    if (userPaused) stop(); else maybePlay();
+    paused = !paused;
+    toggle.classList.toggle('is-paused', paused);
+    toggle.setAttribute('aria-label', toggle.getAttribute(paused ? 'data-label-play' : 'data-label-pause'));
+    if (paused) swiper.autoplay.stop(); else swiper.autoplay.start();
   });
-  strip.addEventListener('mouseenter', function () { holding = true; stop(); });
-  strip.addEventListener('mouseleave', function () { holding = false; maybePlay(); });
-  strip.addEventListener('focusin', function () { holding = true; stop(); });
-  strip.addEventListener('focusout', function () { holding = false; maybePlay(); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else maybePlay(); });
-  track.addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var forward = (e.key === 'ArrowRight') !== rtl;
-    var i = current() + (forward ? 1 : -1);
-    if (i >= 0 && i < slots.length) { goTo(i); e.preventDefault(); }
-  });
-  maybePlay();
+
+  // Keyboard users: stop while focus is inside, carry on afterwards (unless paused with the button).
+  el.addEventListener('focusin', function () { swiper.autoplay.stop(); });
+  el.addEventListener('focusout', function () { if (!paused) swiper.autoplay.start(); });
 })();

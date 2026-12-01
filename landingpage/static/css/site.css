@@ -191,29 +191,22 @@ section[id] { scroll-margin-top: var(--nav-height); }
   position: relative;
   padding-inline-end: 64px;   /* room for the pause button, reserved even while it is hidden (no layout shift) */
 }
-.info-strip-track {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.info-strip-track::-webkit-scrollbar { display: none; }
+.info-swiper { min-width: 0; }
 .info-slot {
-  flex: 0 0 100%;
+  height: auto;
   min-height: 86px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.85rem;
   padding: 0.75rem 1rem;
-  scroll-snap-align: start;
   border-inline-start: 1px solid rgba(127, 227, 238, 0.18);
 }
-@media (min-width: 576px) { .info-slot { flex-basis: 50%; } }
-@media (min-width: 992px) { .info-slot { flex-basis: 33.3334%; } }
+/* Before Swiper starts, size the slots like Swiper will (so nothing shifts); without JS the row just scrolls. */
+.info-swiper:not(.swiper-initialized) { overflow-x: auto; scrollbar-width: none; }
+.info-swiper:not(.swiper-initialized) .info-slot { width: 100%; }
+@media (min-width: 576px) { .info-swiper:not(.swiper-initialized) .info-slot { width: 50%; } }
+@media (min-width: 992px) { .info-swiper:not(.swiper-initialized) .info-slot { width: 33.3334%; } }
 .info-icon {
   flex: none;
   display: inline-flex;
@@ -248,6 +241,3 @@ section[id] { scroll-margin-top: var(--nav-height); }
 .info-toggle[hidden] { display: none; }
 .info-toggle .info-toggle-play, .info-toggle.is-paused .info-toggle-pause { display: none; }
 .info-toggle.is-paused .info-toggle-play { display: inline; }
-.info-progress { position: absolute; inset-inline: 0; top: 0; height: 3px; background: rgba(255, 255, 255, 0.12); pointer-events: none; }
-.info-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #0b7a8f, #2bd4a0); }
-.info-progress span.run { animation: carousel-progress var(--strip-ms, 5000ms) linear forwards; }

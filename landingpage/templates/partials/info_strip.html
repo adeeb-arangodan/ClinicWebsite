@@ -1,10 +1,10 @@
 {% if info_slots %}
 <section class="info-strip" aria-label="{{ ui.strip_label }}">
-  <div class="info-progress" aria-hidden="true"><span></span></div>
   <div class="container info-strip-inner">
-    <ul class="info-strip-track">
+    <div class="swiper info-swiper">
+    <div class="swiper-wrapper">
       {% for slot in info_slots %}
-      <li class="info-slot">
+      <div class="swiper-slide info-slot">
         <span class="info-icon" aria-hidden="true">
           {% if slot.icon == 'star' %}<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
           {% elif slot.icon == 'clock' %}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -17,9 +17,10 @@
           <p class="info-heading">{{ slot.heading }}</p>
           <p class="info-value">{% for part in slot.parts %}{% if part.href %}<a href="{{ part.href }}">{% if part.ltr %}<bdi dir="ltr">{{ part.text }}</bdi>{% else %}{{ part.text }}{% endif %}</a>{% elif part.ltr %}<bdi dir="ltr">{{ part.text }}</bdi>{% else %}{{ part.text }}{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
         </div>
-      </li>
+      </div>
       {% endfor %}
-    </ul>
+    </div>
+    </div>
     <button type="button" class="info-toggle" hidden
             data-label-pause="{{ ui.pause }}" data-label-play="{{ ui.play }}" aria-label="{{ ui.pause }}">
       <span class="info-toggle-pause" aria-hidden="true">&#10074;&#10074;</span>
