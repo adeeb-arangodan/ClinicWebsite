@@ -269,6 +269,25 @@ class ServiceEnquiryTests(TestCase):
         with self.assertRaises(ValidationError):
             ServiceEnquiryItem(name_en='X', name_ar='س', message_en='a' * 301).full_clean()
 
+    def test_whatsapp_slot_is_the_default_and_beats_phone(self):
+        InfoSlot.objects.create(key='whatsapp', value='+966 50 123 4567', order=9)
+        cache.clear()
+        self.assertTrue(all('wa.me/966501234567' in h for h in self.hrefs()))
+        InfoSlot.objects.filter(key='whatsapp').update(is_enabled=False)  # hidden in the strip, still the default
+        cache.clear()
+        self.assertTrue(all('wa.me/966501234567' in h for h in self.hrefs()))
+
+    def test_whatsapp_slot_in_strip_links_to_wa_me_and_validates(self):
+        InfoSlot.objects.create(key='whatsapp', value='056 633 1262', order=9)
+        cache.clear()
+        html = self.client.get('/').content.decode()
+        self.assertIn('href="https://wa.me/966566331262"', html)
+        self.assertIn('WhatsApp us', html)
+        with self.assertRaises(ValidationError):
+            InfoSlot(key='whatsapp', value='call me').clean()
+        with self.assertRaises(ValidationError):
+            InfoSlot(key='whatsapp', value='').clean()
+
     def test_default_is_first_number_of_phone_slot(self):
         set_default('056 633 1262 · 011 404 0188')
         self.assertTrue(all('wa.me/966566331262' in h for h in self.hrefs()))

@@ -8,12 +8,13 @@ SLOTS = [
      'value_ar': 'من 6 صباحًا إلى 11 مساءً، يوميًا'},
     {'key': InfoSlot.LOCATION, 'value': 'TODO: correct location (spec question 2)'},
     {'key': InfoSlot.PHONE, 'value': '+966 56 633 1262'},
+    {'key': InfoSlot.WHATSAPP, 'value': '+966 56 633 1262'},
     {'key': InfoSlot.EMAIL, 'value': 'info@example.com'},
 ]
 
 
 class Command(BaseCommand):
-    help = 'Create the five info strip slots with draft values (skips slots that already exist).'
+    help = 'Create the info strip slots with draft values (skips slots that already exist).'
 
     def handle(self, *args, **options):
         for order, data in enumerate(SLOTS, start=1):

@@ -19,12 +19,16 @@ def cache_key(lang):
 
 
 def default_whatsapp():
-    """The clinic's number from the Info strip phone slot (first number), as digits with country code."""
-    slot = InfoSlot.objects.filter(key=InfoSlot.PHONE).first()
-    for part in PHONE_SPLIT.split(slot.value if slot else ''):
-        href = tel_href(part)
-        if href:
-            return href[len('tel:+'):]
+    """The clinic's WhatsApp number: the Info strip WhatsApp slot, else the first Phone slot number.
+
+    Returned as digits with country code ('' if neither holds a usable number).
+    """
+    values = dict(InfoSlot.objects.filter(key__in=(InfoSlot.WHATSAPP, InfoSlot.PHONE)).values_list('key', 'value'))
+    for key in (InfoSlot.WHATSAPP, InfoSlot.PHONE):
+        for part in PHONE_SPLIT.split(values.get(key, '')):
+            href = tel_href(part)
+            if href:
+                return href[len('tel:+'):]
     return ''
 
 

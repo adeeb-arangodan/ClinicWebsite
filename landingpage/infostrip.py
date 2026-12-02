@@ -2,14 +2,16 @@ import logging
 import re
 
 from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.db import DatabaseError
 
 from .models import InfoSlot
+from .whatsapp import normalize_whatsapp
 
 logger = logging.getLogger(__name__)
 
 CACHE_SECONDS = 3600
-ICONS = {'packages': 'star', 'hours': 'clock', 'location': 'pin', 'phone': 'phone', 'email': 'mail'}
+ICONS = {'packages': 'star', 'hours': 'clock', 'location': 'pin', 'phone': 'phone', 'whatsapp': 'chat', 'email': 'mail'}
 ARABIC_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 PHONE_SPLIT = re.compile(r'[·|,/]')
 
@@ -56,6 +58,12 @@ def _parts(slot, lang, ui):
             if piece:
                 parts.append({'text': _localised(piece, lang), 'href': tel_href(piece), 'ltr': True})
         return parts
+    if slot.key == InfoSlot.WHATSAPP:
+        try:
+            href = f'https://wa.me/{normalize_whatsapp(value)}'
+        except ValidationError:
+            href = None
+        return [{'text': _localised(value.strip(), lang), 'href': href, 'ltr': True}]
     if slot.key == InfoSlot.EMAIL:
         return [{'text': value.strip(), 'href': f'mailto:{value.strip()}', 'ltr': True}]
     return [{'text': _localised(value.strip(), lang), 'href': slot.link_href or None, 'ltr': False}]

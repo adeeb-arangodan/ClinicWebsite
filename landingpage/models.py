@@ -127,10 +127,10 @@ def _delete_slide_files(sender, instance, **kwargs):
 
 class InfoSlot(models.Model):
     """One slot of the info strip under the carousel. Headings are fixed in code (see views.UI)."""
-    PACKAGES, HOURS, LOCATION, PHONE, EMAIL = 'packages', 'hours', 'location', 'phone', 'email'
+    PACKAGES, HOURS, LOCATION, PHONE, WHATSAPP, EMAIL = 'packages', 'hours', 'location', 'phone', 'whatsapp', 'email'
     KEY_CHOICES = [(PACKAGES, 'Offer packages'), (HOURS, 'Opening hours'), (LOCATION, 'Location'),
-                   (PHONE, 'Phone'), (EMAIL, 'Email')]
-    NEEDS_VALUE = (HOURS, LOCATION, PHONE, EMAIL)
+                   (PHONE, 'Phone'), (WHATSAPP, 'WhatsApp'), (EMAIL, 'Email')]
+    NEEDS_VALUE = (HOURS, LOCATION, PHONE, WHATSAPP, EMAIL)
 
     key = models.CharField(max_length=20, unique=True, choices=KEY_CHOICES)
     is_enabled = models.BooleanField(default=True)
@@ -138,7 +138,8 @@ class InfoSlot(models.Model):
     value = models.CharField(
         max_length=300, blank=True,
         help_text='The text shown under the heading. Phone: type the numbers as normal text, '
-                  'separated by " · " (links are made automatically). Email: the address.')
+                  'separated by " · " (links are made automatically). WhatsApp: one number with country code; '
+                  'it is also the default number for the "Choose your service" buttons. Email: the address.')
     value_ar = models.CharField('value (Arabic)', max_length=300, blank=True,
                                 help_text='Optional. Leave blank for phone and email. Digits are shown as Arabic-Indic automatically.')
     link_href = models.CharField('link', max_length=300, blank=True,
@@ -156,6 +157,11 @@ class InfoSlot(models.Model):
             errors['value'] = 'A value is required for this slot.'
         if self.key == self.EMAIL and self.value and '@' not in self.value:
             errors['value'] = 'Enter a valid email address.'
+        if self.key == self.WHATSAPP and self.value.strip():
+            try:
+                normalize_whatsapp(self.value)
+            except ValidationError as e:
+                errors['value'] = e.messages
         if self.link_href and (self.key != self.LOCATION or not self.link_href.startswith('https://')):
             errors['link_href'] = 'Only the location slot can have a link, and it must start with https://'
         if errors:
@@ -224,7 +230,7 @@ class ServiceEnquiryItem(models.Model):
         super().save(*args, **kwargs)
 
 
-@receiver([post_save, post_delete], sender=InfoSlot)  # the phone slot is the default number
+@receiver([post_save, post_delete], sender=InfoSlot)  # the WhatsApp slot is the default number
 @receiver([post_save, post_delete], sender=ServiceEnquiryItem)
 def _clear_service_section_cache(sender, **kwargs):
     cache.delete_many(SECTION_CACHE_KEYS)
