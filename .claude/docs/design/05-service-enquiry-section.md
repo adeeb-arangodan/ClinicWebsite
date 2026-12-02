@@ -83,3 +83,7 @@ Cache/signal/`DatabaseError` pattern and `UI` language handling from `landingpag
 6. Lighthouse (`npx lighthouse`) accessibility >= 95 on both pages; keyboard pass (Tab order, visible focus ring); contrast check of label, accent and pill colours.
 7. Real device check that a tap opens WhatsApp with the message pre-filled.
 8. Do not commit unless asked; stop any test server afterwards.
+
+
+## Update (decision after review)
+`ClinicContact` was **removed** (migration `0005_remove_clinic_contact`). The default WhatsApp number is now the first number of the Info strip **Phone** slot (`InfoSlot` key `phone`), read by `default_whatsapp()` in `landingpage/serviceenquiry.py` and normalised to digits with country code. A per-item `whatsapp_number` still overrides it. Section heading, subtitle and badge are fixed in the `UI` dict (no longer editable in admin). Saving an item or an info strip slot clears the section cache. Sections above that mention `ClinicContact` are superseded by this note.

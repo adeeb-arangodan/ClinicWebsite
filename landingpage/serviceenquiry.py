@@ -5,7 +5,8 @@ from django.core.cache import cache
 from django.db import DatabaseError
 from django.utils.text import slugify
 
-from .models import ClinicContact, ServiceEnquiryItem
+from .infostrip import PHONE_SPLIT, tel_href
+from .models import InfoSlot, ServiceEnquiryItem
 
 logger = logging.getLogger(__name__)
 
@@ -17,12 +18,22 @@ def cache_key(lang):
     return f'service_section:{lang}'
 
 
+def default_whatsapp():
+    """The clinic's number from the Info strip phone slot (first number), as digits with country code."""
+    slot = InfoSlot.objects.filter(key=InfoSlot.PHONE).first()
+    for part in PHONE_SPLIT.split(slot.value if slot else ''):
+        href = tel_href(part)
+        if href:
+            return href[len('tel:+'):]
+    return ''
+
+
 def _build(lang, ui):
-    contact = ClinicContact.get_solo()
+    default = default_whatsapp()
     ar = lang == 'ar'
     items = []
     for item in ServiceEnquiryItem.objects.filter(is_active=True):
-        number = item.effective_whatsapp_number(contact.whatsapp_number)
+        number = item.effective_whatsapp_number(default)
         if not number:
             continue
         label = (ar and item.name_ar) or item.name_en
@@ -36,16 +47,14 @@ def _build(lang, ui):
     if not items:
         return None
 
-    def text(field):
-        return (getattr(contact, f'service_{field}_{lang}') or ui[f'service_{field}'])
-
-    return {'heading': text('heading'), 'subtitle': text('subtitle'), 'badge': text('badge'), 'items': items}
+    return {'heading': ui['service_heading'], 'subtitle': ui['service_subtitle'],
+            'badge': ui['service_badge'], 'items': items}
 
 
 def get_service_section(lang, ui):
     """Section text and ready-made WhatsApp links for `lang`, or None when nothing can be shown.
 
-    Cached per language; the cache is cleared when an item or the clinic contact changes.
+    Cached per language; the cache is cleared when an item or an info strip slot changes.
     A database error is logged and the section is simply left out.
     """
     key = cache_key(lang)

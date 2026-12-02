@@ -1,7 +1,8 @@
 from django.contrib import admin, messages
 from django.utils.html import format_html
 
-from .models import ClinicContact, InfoSlot, PageSeo, ServiceEnquiryItem, Slide
+from .serviceenquiry import default_whatsapp
+from .models import InfoSlot, PageSeo, ServiceEnquiryItem, Slide
 
 
 @admin.register(PageSeo)
@@ -53,7 +54,7 @@ class ServiceEnquiryItemAdmin(admin.ModelAdmin):
     def number_used(self, obj):
         if obj.whatsapp_number:
             return obj.whatsapp_number
-        default = ClinicContact.get_solo().whatsapp_number
+        default = default_whatsapp()
         if default:
             return format_html('<span style="color:#6c757d">Uses default ({})</span>', default)
         return format_html('<span style="color:#b00020">No number - hidden on site</span>')
@@ -80,20 +81,3 @@ class ServiceEnquiryItemAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return request.user.is_superuser
-
-
-@admin.register(ClinicContact)
-class ClinicContactAdmin(admin.ModelAdmin):
-    fieldsets = (
-        (None, {'fields': ('whatsapp_number',)}),
-        ('Service enquiry section', {'fields': (('service_heading_en', 'service_heading_ar'),
-                                                ('service_subtitle_en', 'service_subtitle_ar'),
-                                                ('service_badge_en', 'service_badge_ar')),
-                                     'description': 'Leave a text blank to use the built-in wording.'}),
-    )
-
-    def has_add_permission(self, request):
-        return not ClinicContact.objects.exists()
-
-    def has_delete_permission(self, request, obj=None):
-        return False

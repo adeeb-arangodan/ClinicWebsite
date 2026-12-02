@@ -167,48 +167,7 @@ def _clear_info_strip_cache(sender, **kwargs):
     cache.delete_many([f'info_strip:{lang}' for lang in ('en', 'ar')])
 
 
-CONTACT_CACHE_KEY = 'clinic_contact'
 SECTION_CACHE_KEYS = [f'service_section:{lang}' for lang in ('en', 'ar')]
-
-
-class ClinicContact(models.Model):
-    """Single row: the clinic's default WhatsApp number and the texts of the service-enquiry section."""
-    whatsapp_number = models.CharField(
-        max_length=15, blank=True,
-        help_text='Default WhatsApp number with country code, e.g. +966 56 633 1262. '
-                  'Used by every service that has no number of its own.')
-    service_heading_en = models.CharField('heading (English)', max_length=100, blank=True)
-    service_heading_ar = models.CharField('heading (Arabic)', max_length=100, blank=True)
-    service_subtitle_en = models.CharField('subtitle (English)', max_length=200, blank=True)
-    service_subtitle_ar = models.CharField('subtitle (Arabic)', max_length=200, blank=True)
-    service_badge_en = models.CharField('badge (English)', max_length=40, blank=True)
-    service_badge_ar = models.CharField('badge (Arabic)', max_length=40, blank=True)
-
-    class Meta:
-        verbose_name = 'clinic contact'
-        verbose_name_plural = 'clinic contact'
-
-    def __str__(self):
-        return 'Clinic contact'
-
-    @classmethod
-    def get_solo(cls):
-        contact = cache.get(CONTACT_CACHE_KEY)
-        if contact is None:
-            contact, _ = cls.objects.get_or_create(pk=1)
-            cache.set(CONTACT_CACHE_KEY, contact, 3600)
-        return contact
-
-    def clean(self):
-        try:
-            self.whatsapp_number = normalize_whatsapp(self.whatsapp_number)
-        except ValidationError as e:
-            raise ValidationError({'whatsapp_number': e.messages})
-
-    def save(self, *args, **kwargs):
-        self.pk = 1
-        self.whatsapp_number = normalize_whatsapp(self.whatsapp_number)
-        super().save(*args, **kwargs)
 
 
 def validate_enquiry_message(text):
@@ -227,7 +186,7 @@ class ServiceEnquiryItem(models.Model):
     name_ar = models.CharField('name (Arabic)', max_length=80, blank=True)
     whatsapp_number = models.CharField(
         max_length=15, blank=True,
-        help_text="Leave blank to use the clinic's default WhatsApp number. Include the country code.")
+        help_text="Leave blank to use the clinic's phone number from the Info strip (Phone slot). Include the country code.")
     message_en = models.CharField('message (English)', max_length=300, blank=True,
                                   validators=[validate_enquiry_message],
                                   help_text='Optional. Use {service} for the service name. '
@@ -265,7 +224,7 @@ class ServiceEnquiryItem(models.Model):
         super().save(*args, **kwargs)
 
 
-@receiver([post_save, post_delete], sender=ClinicContact)
+@receiver([post_save, post_delete], sender=InfoSlot)  # the phone slot is the default number
 @receiver([post_save, post_delete], sender=ServiceEnquiryItem)
 def _clear_service_section_cache(sender, **kwargs):
-    cache.delete_many(SECTION_CACHE_KEYS + [CONTACT_CACHE_KEY])
+    cache.delete_many(SECTION_CACHE_KEYS)

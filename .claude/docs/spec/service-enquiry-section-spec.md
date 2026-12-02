@@ -206,3 +206,7 @@ WhatsApp Business API or chat bot, message or click tracking in the database, fo
 8. Keep section texts in `ClinicContact` (this spec) or a separate `SectionSettings` if more sections will need editable text?
 9. Is the 12-active-items warning threshold right, and should there be a hard cap?
 10. Arabic names use "و" instead of "&" (e.g. الأسرة والأطفال): confirm.
+
+
+## Update (decision after review)
+`ClinicContact` was **removed** (migration `0005_remove_clinic_contact`). The default WhatsApp number is now the first number of the Info strip **Phone** slot (`InfoSlot` key `phone`), read by `default_whatsapp()` in `landingpage/serviceenquiry.py` and normalised to digits with country code. A per-item `whatsapp_number` still overrides it. Section heading, subtitle and badge are fixed in the `UI` dict (no longer editable in admin). Saving an item or an info strip slot clears the section cache. Sections above that mention `ClinicContact` are superseded by this note.

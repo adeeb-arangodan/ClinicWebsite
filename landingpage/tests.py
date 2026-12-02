@@ -139,7 +139,7 @@ class InfoStripTests(TestCase):
 
 from urllib.parse import parse_qs, urlsplit  # noqa: E402
 
-from .models import ClinicContact, ServiceEnquiryItem  # noqa: E402
+from .models import ServiceEnquiryItem  # noqa: E402
 from .serviceenquiry import get_service_section  # noqa: E402
 from .whatsapp import normalize_whatsapp  # noqa: E402
 
@@ -147,9 +147,11 @@ DEFAULT_NUMBER = '966566331262'
 
 
 def set_default(number=DEFAULT_NUMBER):
-    contact = ClinicContact.get_solo()
-    contact.whatsapp_number = number
-    contact.save()
+    """The default WhatsApp number is the Info strip phone slot; '' removes it."""
+    if number:
+        InfoSlot.objects.update_or_create(key='phone', defaults={'value': number})
+    else:
+        InfoSlot.objects.filter(key='phone').delete()
 
 
 class ServiceEnquiryTests(TestCase):
@@ -208,7 +210,7 @@ class ServiceEnquiryTests(TestCase):
 
     def test_changing_default_number_updates_links(self):
         self.hrefs()
-        set_default('966511111111')
+        set_default('+966 51 111 1111')
         self.assertTrue(all('wa.me/966511111111' in h for h in self.hrefs()))
 
     def test_deactivated_item_disappears_and_order_follows_sort_order(self):
@@ -220,6 +222,7 @@ class ServiceEnquiryTests(TestCase):
         self.assertLess(html.index('Malaysian visa'), html.index('Doctor Consultation'))
 
     def test_markup(self):
+        InfoSlot.objects.all().delete()
         make_slots()
         cache.clear()
         html = self.client.get('/').content.decode()
@@ -238,7 +241,7 @@ class ServiceEnquiryTests(TestCase):
 
     def test_database_error_does_not_break_the_page(self):
         cache.clear()
-        with mock.patch('landingpage.serviceenquiry.ClinicContact.get_solo', side_effect=DatabaseError('boom')), \
+        with mock.patch('landingpage.serviceenquiry.default_whatsapp', side_effect=DatabaseError('boom')), \
                 self.assertLogs('landingpage.serviceenquiry', level='ERROR'):
             response = self.client.get('/')
         self.assertEqual(response.status_code, 200)
@@ -265,6 +268,12 @@ class ServiceEnquiryTests(TestCase):
         ServiceEnquiryItem(name_en='X', name_ar='س', message_en='About {service}').full_clean()
         with self.assertRaises(ValidationError):
             ServiceEnquiryItem(name_en='X', name_ar='س', message_en='a' * 301).full_clean()
+
+    def test_default_is_first_number_of_phone_slot(self):
+        set_default('056 633 1262 · 011 404 0188')
+        self.assertTrue(all('wa.me/966566331262' in h for h in self.hrefs()))
+        set_default('ask at reception')
+        self.assertEqual(self.hrefs(), [])
 
     def test_effective_number(self):
         item = ServiceEnquiryItem(name_en='X')
