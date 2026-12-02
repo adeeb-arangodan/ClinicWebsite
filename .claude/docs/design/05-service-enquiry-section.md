@@ -89,3 +89,5 @@ Cache/signal/`DatabaseError` pattern and `UI` language handling from `landingpag
 `ClinicContact` was **removed** (migration `0005_remove_clinic_contact`). The default WhatsApp number is now the first number of the Info strip **Phone** slot (`InfoSlot` key `phone`), read by `default_whatsapp()` in `landingpage/serviceenquiry.py` and normalised to digits with country code. A per-item `whatsapp_number` still overrides it. Section heading, subtitle and badge are fixed in the `UI` dict (no longer editable in admin). Saving an item or an info strip slot clears the section cache. Sections above that mention `ClinicContact` are superseded by this note.
 
 **Later change:** the Info strip now has its own **WhatsApp** slot (`InfoSlot` key `whatsapp`, migration `0006`). `default_whatsapp()` uses it first (even when the slot is disabled in the strip) and falls back to the Phone slot.
+
+**Later change:** the hover lift now also plays when the OS asks for reduced motion (site-wide decision; Windows "animations off" was hiding it). Section 11 reduced-motion rule is superseded.
