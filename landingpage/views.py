@@ -7,6 +7,7 @@ from django.shortcuts import render
 
 from .infostrip import get_info_slots
 from .models import PageSeo
+from .serviceenquiry import get_service_section
 
 # Single source of truth for NAP and content (carousel slides and page SEO live in the database).
 # All values are TODO placeholders
@@ -159,6 +160,11 @@ UI = {
                            'phone': 'Call our clinic', 'email': 'Email'},
         'view_packages': 'View packages →',
         'pause': 'Pause', 'play': 'Play',
+        'wa_message': 'Hello, I would like to enquire about {service}.',
+        'opens_whatsapp': 'opens WhatsApp in a new tab',
+        'service_heading': 'Choose your service',
+        'service_subtitle': 'Choose a service and start a WhatsApp enquiry in seconds.',
+        'service_badge': 'Quick enquiry',
         'toggle_text': 'العربية', 'toggle_aria': 'Switch to Arabic',
         'toggle_lang': 'ar',
     },
@@ -180,6 +186,11 @@ UI = {
                            'phone': 'اتصل بالعيادة', 'email': 'البريد الإلكتروني'},
         'view_packages': 'تصفح الباقات ←',
         'pause': 'إيقاف مؤقت', 'play': 'تشغيل',
+        'wa_message': 'مرحباً، أود الاستفسار عن {service}.',
+        'opens_whatsapp': 'يفتح واتساب في علامة تبويب جديدة',
+        'service_heading': 'اختر خدمتك',
+        'service_subtitle': 'اختر الخدمة وابدأ استفسارك عبر واتساب في ثوانٍ.',
+        'service_badge': 'استفسار سريع',
         'toggle_text': 'English', 'toggle_aria': 'Switch to English',
         'toggle_lang': 'en',
     },
@@ -221,6 +232,7 @@ def index(request, lang='en'):
         'page': page,
         'slides': slides,
         'info_slots': get_info_slots(lang, UI[lang]),
+        'service_section': get_service_section(lang, UI[lang]),
         'ui': UI[lang],
         'base_url': base_url,
         'url_en': f'{base_url}/',

@@ -1,0 +1,25 @@
+{% if service_section %}
+<section id="service-enquiry" class="service-enquiry" aria-labelledby="service-enquiry-title" lang="{{ lang }}" dir="{{ dir }}">
+  <div class="container">
+    <div class="se-card">
+      <div class="se-head">
+        <div class="se-head-text">
+          <h2 id="service-enquiry-title" class="se-title">{{ service_section.heading }}</h2>
+          <p class="se-subtitle">{{ service_section.subtitle }}</p>
+        </div>
+        <span class="se-badge">{{ service_section.badge }}</span>
+      </div>
+      <ul class="se-grid" role="list">
+        {% for item in service_section.items %}
+        <li class="se-item">
+          <a class="se-btn" href="{{ item.href }}" target="_blank" rel="noopener noreferrer" data-service="{{ item.slug }}">
+            <span class="se-label">{{ item.label }}<span class="visually-hidden"> - {{ ui.opens_whatsapp }}</span></span>
+            <svg class="se-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 10.5l7-7M4.5 3.5h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endif %}

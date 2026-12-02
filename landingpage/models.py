@@ -8,7 +8,10 @@ from django.db import models
 from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 
+import re
+
 from . import imaging
+from .whatsapp import normalize_whatsapp
 
 # Upload field -> (file suffix, kind, generated width in px, expected width/height ratio or None)
 VARIANT_FIELDS = {
@@ -162,3 +165,107 @@ class InfoSlot(models.Model):
 @receiver([post_save, post_delete], sender=InfoSlot)
 def _clear_info_strip_cache(sender, **kwargs):
     cache.delete_many([f'info_strip:{lang}' for lang in ('en', 'ar')])
+
+
+CONTACT_CACHE_KEY = 'clinic_contact'
+SECTION_CACHE_KEYS = [f'service_section:{lang}' for lang in ('en', 'ar')]
+
+
+class ClinicContact(models.Model):
+    """Single row: the clinic's default WhatsApp number and the texts of the service-enquiry section."""
+    whatsapp_number = models.CharField(
+        max_length=15, blank=True,
+        help_text='Default WhatsApp number with country code, e.g. +966 56 633 1262. '
+                  'Used by every service that has no number of its own.')
+    service_heading_en = models.CharField('heading (English)', max_length=100, blank=True)
+    service_heading_ar = models.CharField('heading (Arabic)', max_length=100, blank=True)
+    service_subtitle_en = models.CharField('subtitle (English)', max_length=200, blank=True)
+    service_subtitle_ar = models.CharField('subtitle (Arabic)', max_length=200, blank=True)
+    service_badge_en = models.CharField('badge (English)', max_length=40, blank=True)
+    service_badge_ar = models.CharField('badge (Arabic)', max_length=40, blank=True)
+
+    class Meta:
+        verbose_name = 'clinic contact'
+        verbose_name_plural = 'clinic contact'
+
+    def __str__(self):
+        return 'Clinic contact'
+
+    @classmethod
+    def get_solo(cls):
+        contact = cache.get(CONTACT_CACHE_KEY)
+        if contact is None:
+            contact, _ = cls.objects.get_or_create(pk=1)
+            cache.set(CONTACT_CACHE_KEY, contact, 3600)
+        return contact
+
+    def clean(self):
+        try:
+            self.whatsapp_number = normalize_whatsapp(self.whatsapp_number)
+        except ValidationError as e:
+            raise ValidationError({'whatsapp_number': e.messages})
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        self.whatsapp_number = normalize_whatsapp(self.whatsapp_number)
+        super().save(*args, **kwargs)
+
+
+def validate_enquiry_message(text):
+    """Only the {service} placeholder, one line, no links."""
+    if re.search(r'https?://', text, re.I):
+        raise ValidationError('Do not put links in the message.')
+    if re.search(r'[\r\n\t]', text):
+        raise ValidationError('Keep the message on one line.')
+    if '{' in text.replace('{service}', '') or '}' in text.replace('{service}', ''):
+        raise ValidationError('Only the {service} placeholder is supported.')
+
+
+class ServiceEnquiryItem(models.Model):
+    """One button of the "Choose your service" section; opens a WhatsApp enquiry."""
+    name_en = models.CharField('name (English)', max_length=80)
+    name_ar = models.CharField('name (Arabic)', max_length=80, blank=True)
+    whatsapp_number = models.CharField(
+        max_length=15, blank=True,
+        help_text="Leave blank to use the clinic's default WhatsApp number. Include the country code.")
+    message_en = models.CharField('message (English)', max_length=300, blank=True,
+                                  validators=[validate_enquiry_message],
+                                  help_text='Optional. Use {service} for the service name. '
+                                            'Blank uses "Hello, I would like to enquire about {service}."')
+    message_ar = models.CharField('message (Arabic)', max_length=300, blank=True,
+                                  validators=[validate_enquiry_message],
+                                  help_text='Optional. Use {service} for the service name.')
+    sort_order = models.PositiveIntegerField(default=0, help_text='Lower numbers show first.')
+    is_active = models.BooleanField(default=True, help_text='Untick to hide without deleting.')
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['sort_order', 'id']
+
+    def __str__(self):
+        return self.name_en
+
+    def effective_whatsapp_number(self, default):
+        """The one place that decides which number a button uses: own, else the clinic default, else None."""
+        return self.whatsapp_number or default or None
+
+    def clean(self):
+        errors = {}
+        if self.is_active and not self.name_ar.strip():
+            errors['name_ar'] = 'The Arabic name is required for an active service.'
+        try:
+            self.whatsapp_number = normalize_whatsapp(self.whatsapp_number)
+        except ValidationError as e:
+            errors['whatsapp_number'] = e.messages
+        if errors:
+            raise ValidationError(errors)
+
+    def save(self, *args, **kwargs):
+        self.whatsapp_number = normalize_whatsapp(self.whatsapp_number)
+        super().save(*args, **kwargs)
+
+
+@receiver([post_save, post_delete], sender=ClinicContact)
+@receiver([post_save, post_delete], sender=ServiceEnquiryItem)
+def _clear_service_section_cache(sender, **kwargs):
+    cache.delete_many(SECTION_CACHE_KEYS + [CONTACT_CACHE_KEY])
