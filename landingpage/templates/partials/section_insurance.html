@@ -1,20 +1,34 @@
-{% load static %}
-<section id="insurance" class="py-5" aria-labelledby="insurance-title">
-  <div class="container">
-    {# TODO: real insurer list, logos in static/img/insurance/ with descriptive alt text #}
-    <h2 id="insurance-title" class="mb-3">Accepted Insurance Providers</h2>
-    <p class="mb-4">
-      {{ site.name }} works with leading insurance companies so patients in {{ site.city }} can get care with minimal paperwork.
-      TODO: replace with 80+ words explaining accepted insurers, pre-approval and how to claim.
-    </p>
-    <div class="row g-3">
-      {% for insurer in site.insurers %}
-      <div class="col-6 col-md-3">
-        <div class="border rounded p-3 text-center h-100 d-flex align-items-center justify-content-center">
-          <h3 class="h6 mb-0">{{ insurer.name }}</h3>
-        </div>
+{% if insurance_section %}{% with s=insurance_section %}
+<section id="insurance" class="insurance" aria-labelledby="insurance-title" lang="{{ lang }}" dir="{{ dir }}">
+  <span class="ins-plus" aria-hidden="true"></span>
+  <div class="container ins-container">
+    <div class="ins-card{% if not s.providers %} ins-card--solo{% endif %}">
+      {% if s.providers %}
+      <div class="ins-left">
+      <div class="ins-strip" data-animate="{% if s.animate %}1{% else %}0{% endif %}" style="--ins-count: {{ s.columns }}; --ins-duration: {{ s.duration }}s;">
+        <ul class="ins-track" aria-label="{{ s.strip_label }}">
+          {% for p in s.providers %}{% include "partials/insurance_tile.html" with dup=False %}{% endfor %}
+          {% if s.animate %}{% for _ in s.copies_range %}{% for p in s.providers %}{% include "partials/insurance_tile.html" with dup=True %}{% endfor %}{% endfor %}{% endif %}
+        </ul>
+        <button type="button" class="ins-pause" aria-pressed="false" data-pause="{{ ui.insurance_pause }}" data-play="{{ ui.insurance_play }}" aria-label="{{ ui.insurance_pause }}" hidden>
+          <svg class="ins-pause-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ins-i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="ins-i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+        </button>
       </div>
-      {% endfor %}
+      <a class="ins-view" href="{{ s.view_all_url }}">{{ s.view_all_label }}<svg class="ins-btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 10.5l7-7M4.5 3.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      {% endif %}
+      <div class="ins-text">
+        <p class="ins-eyebrow">{{ s.eyebrow }}</p>
+        <h2 id="insurance-title" class="ins-title">{{ s.heading }}</h2>
+        <p class="ins-body">{{ s.body }}</p>
+      </div>
+      {% if s.wa_href or s.tel_href %}
+      <div class="ins-actions">
+        {% if s.wa_href %}<a class="ins-btn ins-btn-wa" href="{{ s.wa_href }}" target="_blank" rel="noopener noreferrer">{{ s.whatsapp_label }}<svg class="ins-btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 10.5l7-7M4.5 3.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endif %}
+        {% if s.tel_href %}<a class="ins-btn ins-btn-call" href="{{ s.tel_href }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z" fill="currentColor"/></svg>{{ s.call_label }}</a>{% endif %}
+      </div>
+      {% endif %}
     </div>
   </div>
 </section>
+{% endwith %}{% endif %}

@@ -81,3 +81,7 @@ class ServiceEnquiryItemAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return request.user.is_superuser
+
+from . import admin_doctors  # noqa: E402,F401  (registers the Our Doctors admin classes)
+
+from . import admin_insurance  # noqa: E402,F401  (registers the Insurance admin classes)

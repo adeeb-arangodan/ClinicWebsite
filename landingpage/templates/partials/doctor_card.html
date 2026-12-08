@@ -1,0 +1,36 @@
+{% load static %}<li class="dr-card" data-department="{{ card.dept_slug }}" data-doctor-slug="{{ card.slug }}" data-on-duty-today="{% if card.on_duty %}true{% else %}false{% endif %}">
+  <div class="dr-photo">
+    {% if card.photo %}
+    <picture>
+      <source type="image/avif" srcset="{{ card.photo.small.avif }} 480w, {{ card.photo.large.avif }} 800w" sizes="(min-width: 992px) 290px, (min-width: 576px) 45vw, 85vw">
+      <source type="image/webp" srcset="{{ card.photo.small.webp }} 480w, {{ card.photo.large.webp }} 800w" sizes="(min-width: 992px) 290px, (min-width: 576px) 45vw, 85vw">
+      <img src="{{ card.photo.large.jpg }}" srcset="{{ card.photo.small.jpg }} 480w, {{ card.photo.large.jpg }} 800w" sizes="(min-width: 992px) 290px, (min-width: 576px) 45vw, 85vw"
+           alt="{{ card.alt }}" width="800" height="1000" loading="{% if card.eager %}eager{% else %}lazy{% endif %}" decoding="async">
+    </picture>
+    {% else %}
+    <img src="{% static 'img/doctors/placeholder.svg' %}" alt="{{ card.alt }}" width="800" height="1000" loading="{% if card.eager %}eager{% else %}lazy{% endif %}" decoding="async">
+    {% endif %}
+  </div>
+  <div class="dr-body">
+    <h3 class="dr-name">{{ card.name }}</h3>
+    <p class="dr-dept">{{ card.dept_label }}{% if card.qualification %} - {{ card.qualification }}{% endif %}</p>
+    <div class="dr-schedule">
+      <span class="dr-schedule-label">{{ doctors_section.schedule_label }}</span>
+      {% if card.times %}
+      <p class="dr-times">{% for t in card.times %}<span class="dr-range"><bdi dir="ltr">{{ t.text }}</bdi>{% if t.overnight %} <span class="dr-next-day">{{ ui.overnight }}</span>{% endif %}</span>{% if not forloop.last %}<span class="dr-sep">, </span>{% endif %}{% endfor %}</p>
+      {% else %}
+      <p class="dr-times dr-status">{{ card.status }}</p>
+      {% endif %}
+      {% if card.result_note %}<p class="dr-result-note">{{ card.result_note }}</p>{% endif %}
+      <p class="dr-disclaimer">{{ doctors_section.disclaimer }}</p>
+    </div>
+    {% if card.note %}<p class="dr-note">{{ card.note }}</p>{% endif %}
+    {% if card.enquire_href %}
+    <div class="dr-actions">
+      {% if card.details_href %}<a class="dr-btn dr-btn-outline" href="{{ card.details_href }}"{% if card.details_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ doctors_section.details_label }}{% if card.details_external %}<span class="visually-hidden"> ({{ ui.opens_whatsapp }})</span>{% endif %}</a>{% endif %}
+      <a class="dr-btn dr-btn-primary" href="{{ card.enquire_href }}" target="_blank" rel="noopener noreferrer">{{ doctors_section.enquire_label }}<span class="visually-hidden"> ({{ ui.opens_whatsapp }})</span>
+        <svg class="dr-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    {% endif %}
+  </div>
+</li>

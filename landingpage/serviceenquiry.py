@@ -18,18 +18,33 @@ def cache_key(lang):
     return f'service_section:{lang}'
 
 
-def default_whatsapp():
-    """The clinic's WhatsApp number: the Info strip WhatsApp slot, else the first Phone slot number.
+def build_wa_link(number, message):
+    """A wa.me link with `message` pre-filled (URL-encoded)."""
+    return f'https://wa.me/{number}?text={quote(message, safe="")}'
 
-    Returned as digits with country code ('' if neither holds a usable number).
-    """
-    values = dict(InfoSlot.objects.filter(key__in=(InfoSlot.WHATSAPP, InfoSlot.PHONE)).values_list('key', 'value'))
-    for key in (InfoSlot.WHATSAPP, InfoSlot.PHONE):
+
+def _slot_number(keys):
+    """The first usable number held by the Info strip slots `keys`, tried in that order, as tel digits ('' if none)."""
+    values = dict(InfoSlot.objects.filter(key__in=keys).values_list('key', 'value'))
+    for key in keys:
         for part in PHONE_SPLIT.split(values.get(key, '')):
             href = tel_href(part)
             if href:
                 return href[len('tel:+'):]
     return ''
+
+
+def default_whatsapp():
+    """The clinic's WhatsApp number: the Info strip WhatsApp slot, else the first Phone slot number.
+
+    Returned as digits with country code ('' if neither holds a usable number).
+    """
+    return _slot_number((InfoSlot.WHATSAPP, InfoSlot.PHONE))
+
+
+def default_phone():
+    """The clinic's phone number: the first Info strip Phone slot number, as digits with country code ('' if none)."""
+    return _slot_number((InfoSlot.PHONE,))
 
 
 def _build(lang, ui):
@@ -45,7 +60,7 @@ def _build(lang, ui):
         message = template.replace('{service}', label)
         items.append({
             'label': label,
-            'href': f'https://wa.me/{number}?text={quote(message, safe="")}',
+            'href': build_wa_link(number, message),
             'slug': slugify(item.name_en),
         })
     if not items:

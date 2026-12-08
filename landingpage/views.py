@@ -5,6 +5,8 @@ from types import SimpleNamespace
 from django.conf import settings
 from django.shortcuts import render
 
+from .doctors import get_doctors_section
+from .insurance import get_insurance_section
 from .infostrip import get_info_slots
 from .models import PageSeo
 from .serviceenquiry import get_service_section
@@ -48,17 +50,6 @@ SITE = {
         {'name': 'Obstetrics and Gynecology', 'text': 'TODO: describe womens health, antenatal and gynecology services in Makkah.'},
         {'name': 'Laboratory and Radiology', 'text': 'TODO: describe in-house lab tests and imaging services in Makkah.'},
     ],
-    'doctors': [
-        {'name': 'Dr. TODO Name One', 'specialty': 'General Medicine', 'bio': 'TODO: qualifications, experience and languages spoken.', 'photo': 'img/doctors/doctor-1-general-medicine.jpg'},
-        {'name': 'Dr. TODO Name Two', 'specialty': 'Pediatrics', 'bio': 'TODO: qualifications, experience and languages spoken.', 'photo': 'img/doctors/doctor-2-pediatrics.jpg'},
-        {'name': 'Dr. TODO Name Three', 'specialty': 'Dentistry', 'bio': 'TODO: qualifications, experience and languages spoken.', 'photo': 'img/doctors/doctor-3-dentistry.jpg'},
-    ],
-    'insurers': [
-        {'name': 'TODO Insurer One'},
-        {'name': 'TODO Insurer Two'},
-        {'name': 'TODO Insurer Three'},
-        {'name': 'TODO Insurer Four'},
-    ],
     'packages': [
         {'name': 'Basic Health Check-up', 'items': ['Physical examination', 'Blood count', 'Blood sugar', 'Cholesterol'], 'price': 'TODO'},
         {'name': 'Comprehensive Check-up', 'items': ['Everything in Basic', 'Liver and kidney function', 'ECG', 'Chest X-ray'], 'price': 'TODO'},
@@ -91,7 +82,7 @@ def _jsonld(data):
     return json.dumps(data, ensure_ascii=False, indent=2).replace('</', '<\\/')
 
 
-def _build_jsonld(base_url):
+def _build_jsonld(base_url, doctors=()):
     s = SITE
     clinic = {
         '@context': 'https://schema.org',
@@ -116,7 +107,7 @@ def _build_jsonld(base_url):
             for h in s['hours']
         ],
         'areaServed': s['city'],
-        'medicalSpecialty': [d['specialty'] for d in s['doctors']],
+        'medicalSpecialty': list(dict.fromkeys(d['specialty'] for d in doctors)),
         'sameAs': [s['gbp_url']] + [x['url'] for x in s['social'] if x['url'] != '#'],
     }
     physicians = [
@@ -125,10 +116,10 @@ def _build_jsonld(base_url):
             '@type': 'Physician',
             'name': d['name'],
             'medicalSpecialty': d['specialty'],
-            'image': f"{base_url}/static/{d['photo']}",
             'worksFor': {'@id': f'{base_url}/#clinic'},
+            **({'image': f"{base_url}{d['photo']}"} if d['photo'] else {}),
         }
-        for d in s['doctors']
+        for d in doctors
     ]
     faq = {
         '@context': 'https://schema.org',
@@ -165,6 +156,40 @@ UI = {
         'service_heading': 'Choose your service',
         'service_subtitle': 'Choose a service and start a WhatsApp enquiry in seconds.',
         'service_badge': 'Quick enquiry',
+        'doctors_eyebrow': 'Our medical team',
+        'doctors_heading': 'Meet your doctors.',
+        'doctors_subtitle': 'Find a doctor by speciality and contact us to confirm their availability.',
+        'doctors_filter_label': 'Departments',
+        'all': 'All',
+        'on_duty': 'On duty today',
+        'schedule_label': "Today's schedule",
+        'schedule_disclaimer': 'Schedule may change subject to emergency situations. Please check by enquiry.',
+        'off_today': 'Off today',
+        'not_scheduled': 'Not scheduled today',
+        'unknown_schedule': 'Please confirm with clinic',
+        'overnight': '(+1 day)',
+        'doctor_enquire': 'Enquire',
+        'doctor_details': 'More details',
+        'view_all': 'View all',
+        'show_less': 'Show less',
+        'doctors_empty': 'No doctors match your filters.',
+        'clear_filters': 'Clear filters',
+        'doctors_count': 'Showing {n} doctors',
+        'doctors_prev': 'Previous doctors',
+        'doctors_next': 'Next doctors',
+        'doctor_wa_message': 'Hello, I would like to enquire about an appointment with Dr. {doctor} ({department}).',
+        'insurance_eyebrow': 'Insurance information',
+        'insurance_heading': 'Planning to use your insurance?',
+        'insurance_body': 'Contact us before your visit to confirm whether your insurance provider and the required service are covered.',
+        'insurance_whatsapp_btn': 'Enquire on WhatsApp',
+        'insurance_call_btn': 'Call',
+        'insurance_strip_label': 'Accepted insurance providers',
+        'insurance_pause': 'Pause moving list',
+        'insurance_play': 'Play moving list',
+        'insurance_view_all': 'View all insurers',
+        'insurance_logo_alt': '{name} insurance logo',
+        'insurance_wa_message': 'Hello, I would like to check whether my insurance provider and the required service are covered.',
+        'weekdays': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
         'toggle_text': 'العربية', 'toggle_aria': 'Switch to Arabic',
         'toggle_lang': 'ar',
     },
@@ -191,6 +216,40 @@ UI = {
         'service_heading': 'اختر خدمتك',
         'service_subtitle': 'اختر الخدمة وابدأ استفسارك عبر واتساب في ثوانٍ.',
         'service_badge': 'استفسار سريع',
+        'doctors_eyebrow': 'فريقنا الطبي',
+        'doctors_heading': 'تعرّف على أطبائنا.',
+        'doctors_subtitle': 'ابحث عن طبيب حسب التخصص وتواصل معنا لتأكيد مواعيده.',
+        'doctors_filter_label': 'الأقسام',
+        'all': 'الكل',
+        'on_duty': 'المناوبون اليوم',
+        'schedule_label': 'جدول اليوم',
+        'schedule_disclaimer': 'قد يتغير الجدول بسبب الحالات الطارئة. يرجى التأكد عبر الاستفسار.',
+        'off_today': 'إجازة اليوم',
+        'not_scheduled': 'غير مجدول اليوم',
+        'unknown_schedule': 'يرجى التأكد من العيادة',
+        'overnight': '(+١ يوم)',
+        'doctor_enquire': 'استفسر',
+        'doctor_details': 'المزيد من التفاصيل',
+        'view_all': 'عرض الكل',
+        'show_less': 'عرض أقل',
+        'doctors_empty': 'لا يوجد أطباء مطابقون.',
+        'clear_filters': 'مسح التصفية',
+        'doctors_count': 'عرض {n} أطباء',
+        'doctors_prev': 'الأطباء السابقون',
+        'doctors_next': 'الأطباء التاليون',
+        'doctor_wa_message': 'مرحباً، أود الاستفسار عن موعد مع د. {doctor} ({department}).',
+        'insurance_eyebrow': 'معلومات التأمين',
+        'insurance_heading': 'هل تخطط لاستخدام تأمينك؟',
+        'insurance_body': 'تواصل معنا قبل زيارتك للتأكد مما إذا كانت شركة التأمين الخاصة بك والخدمة المطلوبة مشمولة.',
+        'insurance_whatsapp_btn': 'استفسر عبر واتساب',
+        'insurance_call_btn': 'اتصل',
+        'insurance_strip_label': 'شركات التأمين المقبولة',
+        'insurance_pause': 'إيقاف الحركة',
+        'insurance_play': 'تشغيل الحركة',
+        'insurance_view_all': 'عرض كل الشركات',
+        'insurance_logo_alt': 'شعار تأمين {name}',
+        'insurance_wa_message': 'مرحباً، أود التحقق مما إذا كانت شركة التأمين الخاصة بي والخدمة المطلوبة مشمولة.',
+        'weekdays': ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'],
         'toggle_text': 'English', 'toggle_aria': 'Switch to English',
         'toggle_lang': 'en',
     },
@@ -227,12 +286,15 @@ def get_page_seo(key, lang='en'):
 def index(request, lang='en'):
     base_url = settings.SITE_DOMAIN.rstrip('/')
     page, slides = get_page_seo('home', lang)
+    doctors_section = get_doctors_section(lang, UI[lang])
     context = {
         'site': SITE,
         'page': page,
         'slides': slides,
         'info_slots': get_info_slots(lang, UI[lang]),
         'service_section': get_service_section(lang, UI[lang]),
+        'doctors_section': doctors_section,
+        'insurance_section': get_insurance_section(lang, UI[lang]),
         'ui': UI[lang],
         'base_url': base_url,
         'url_en': f'{base_url}/',
@@ -242,7 +304,7 @@ def index(request, lang='en'):
         'lang': lang,
         'dir': 'rtl' if lang == 'ar' else 'ltr',
         'ga_id': settings.GA_MEASUREMENT_ID,
-        'jsonld_blocks': _build_jsonld(base_url),
+        'jsonld_blocks': _build_jsonld(base_url, (doctors_section or {}).get('jsonld', ())),
     }
     return render(request, 'index.html', context)
 

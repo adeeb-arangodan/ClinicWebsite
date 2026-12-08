@@ -1,0 +1,221 @@
+/* "Insurance Information" band. All design values are variables here. */
+.insurance {
+  --ins-bg: linear-gradient(120deg, #0a2f4a 0%, #0d4a5c 55%, #12746f 100%);
+  --ins-card-bg: rgba(255, 255, 255, 0.08);
+  --ins-card-border: rgba(255, 255, 255, 0.18);
+  --ins-card-radius: 24px;
+  --ins-max: 1240px;
+  --ins-eyebrow: #8ff0d2;
+  --ins-text: #fff;
+  --ins-muted: rgba(255, 255, 255, 0.88);
+  --ins-tile-w: 96px;
+  --ins-tile-h: 150px;
+  --ins-tile-gap: 14px;
+  --ins-tile-radius: 14px;
+  --ins-logo-bg: #e9f7f3;
+  --ins-name-bg: linear-gradient(135deg, #0b7f9a, #0b8a6a);
+  --ins-btn-grad: linear-gradient(135deg, #0b7f9a, #0b8a6a);
+  --ins-transition: 180ms;
+  --ins-lift: 3px;
+  --ins-dir: -1;   /* the strip moves toward the start of the line (left in LTR) */
+  --ins-flip: 1;
+  position: relative;
+  overflow: hidden;
+  padding-block: 64px;
+  background: var(--ins-bg);
+  color: var(--ins-text);
+}
+.insurance[dir="rtl"] { --ins-dir: 1; --ins-flip: -1; }
+.ins-container { position: relative; max-width: var(--ins-max); }
+
+/* Decorative plus */
+.ins-plus { position: absolute; inset-block-start: 14%; inset-inline-end: 6%; inline-size: 56px; block-size: 56px; pointer-events: none; }
+.ins-plus::before, .ins-plus::after { content: ""; position: absolute; background: rgba(255, 255, 255, 0.12); border-radius: 2px; }
+.ins-plus::before { inset-block: 0; inset-inline-start: 22px; inline-size: 12px; }
+.ins-plus::after { inset-inline: 0; inset-block-start: 22px; block-size: 12px; }
+
+.ins-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+  padding: 30px;
+  background: var(--ins-card-bg);
+  border: 1px solid var(--ins-card-border);
+  border-radius: var(--ins-card-radius);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.ins-card--solo { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.ins-card--solo .ins-eyebrow { justify-content: center; }
+
+/* Left column: strip and the View all link */
+.ins-left { display: flex; flex-direction: column; align-items: center; gap: 14px; min-inline-size: 0; }
+.ins-left .ins-strip { inline-size: 100%; }
+.ins-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 48px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform var(--ins-transition) ease-out, background-color var(--ins-transition) ease-out, color var(--ins-transition) ease-out;
+}
+.ins-view:hover { transform: translateY(-2px); background: #fff; color: #0a2f4a; }
+.ins-view:hover .ins-btn-icon { transform: translate(calc(2px * var(--ins-flip)), -2px) scaleX(var(--ins-flip)); }
+.ins-view:focus-visible { outline: 3px solid var(--ins-eyebrow); outline-offset: 3px; }
+
+/* Strip */
+.ins-strip { position: relative; overflow: hidden; min-inline-size: 0; padding-block: 8px; }
+.ins-strip[data-animate="1"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.ins-track { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ins-tile-gap); margin: 0; padding: 0; list-style: none; }
+/* Moving strip: two rows, filled column by column; one set is `columns` wide. */
+.ins-strip[data-animate="1"] .ins-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, var(--ins-tile-h));
+  grid-auto-columns: var(--ins-tile-w);
+  justify-content: start;
+  inline-size: max-content;
+}
+
+.ins-strip[data-animate="1"] .ins-track {
+  animation: ins-scroll calc(var(--ins-duration)) linear infinite;
+  will-change: transform;
+}
+/* One set of tiles is count x (tile + gap) wide, so moving by exactly that is a seamless loop. */
+@keyframes ins-scroll {
+  to { transform: translateX(calc(var(--ins-dir) * var(--ins-count) * (var(--ins-tile-w) + var(--ins-tile-gap)))); }
+}
+.ins-strip:hover .ins-track, .ins-strip:focus-within .ins-track,
+.ins-strip.is-paused .ins-track, .ins-strip.is-hidden .ins-track { animation-play-state: paused; }
+
+.ins-tile {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  inline-size: var(--ins-tile-w);
+  block-size: var(--ins-tile-h);
+  overflow: hidden;
+  background: #fff;
+  border-radius: var(--ins-tile-radius);
+  box-shadow: 0 6px 16px rgba(5, 25, 40, 0.22);
+  transition: transform var(--ins-transition) ease-out, box-shadow var(--ins-transition) ease-out;
+}
+.ins-tile:hover { transform: translateY(calc(-1 * var(--ins-lift))); box-shadow: 0 12px 24px rgba(5, 25, 40, 0.32); }
+/* Top half: the logo. Bottom half: the name on a colour band. */
+.ins-badge {
+  display: flex;
+  flex: 1 1 50%;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 0;
+  padding: 8px;
+  background: var(--ins-logo-bg);
+  color: #4a6f7d;
+}
+.ins-badge picture { display: flex; inline-size: 100%; block-size: 100%; }
+.ins-badge img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+.ins-shield { inline-size: 34px; block-size: 34px; }
+.ins-name {
+  display: flex;
+  flex: 1 1 50%;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 0;
+  padding: 6px 8px;
+  overflow: hidden;
+  background: var(--ins-name-bg);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Pause / Play */
+.ins-pause {
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline-end: 6px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 48px;
+  block-size: 48px;
+  padding: 0;
+  background: rgba(10, 47, 74, 0.85);
+  border: 1px solid var(--ins-card-border);
+  border-radius: 50%;
+  color: #fff;
+}
+.ins-pause[hidden] { display: none; }
+.ins-pause .ins-i-play, .ins-pause[aria-pressed="true"] .ins-i-pause { display: none; }
+.ins-pause[aria-pressed="true"] .ins-i-play { display: inline; }
+
+/* Text */
+.ins-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  color: var(--ins-eyebrow);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ins-eyebrow::before { content: ""; inline-size: 18px; block-size: 2px; background: currentColor; }
+.insurance[lang="ar"] .ins-eyebrow { letter-spacing: 0; text-transform: none; }
+.ins-title { margin: 0 0 10px; color: var(--ins-text); font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; line-height: 1.2; }
+.ins-body { margin: 0; color: var(--ins-muted); }
+
+/* Buttons */
+.ins-actions { display: flex; flex-direction: column; gap: 12px; }
+.ins-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 52px;
+  padding: 0 26px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--ins-transition) ease-out, box-shadow var(--ins-transition) ease-out,
+              background-color var(--ins-transition) ease-out, color var(--ins-transition) ease-out;
+}
+.ins-btn-wa { background: var(--ins-btn-grad); box-shadow: 0 8px 18px rgba(11, 127, 154, 0.35); }
+.ins-btn-call { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.55); }
+.ins-btn:hover { transform: translateY(-2px); color: #fff; }
+.ins-btn-call:hover { background: #fff; color: #0a2f4a; }
+.ins-btn-icon { flex: none; transform: scaleX(var(--ins-flip)); transition: transform var(--ins-transition) ease-out; }
+.ins-btn:hover .ins-btn-icon { transform: translate(calc(2px * var(--ins-flip)), -2px) scaleX(var(--ins-flip)); }
+.ins-btn:focus-visible, .ins-pause:focus-visible { outline: 3px solid var(--ins-eyebrow); outline-offset: 3px; }
+
+/* The motion above always plays: the site ignores the OS reduced-motion setting (product decision). */
+@media (max-width: 991.98px) {
+  .insurance { --ins-tile-w: 88px; --ins-tile-h: 140px; }
+  .ins-card { grid-template-columns: 1fr; gap: 24px; }
+  .ins-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .ins-btn { min-inline-size: 240px; }
+}
+@media (max-width: 575.98px) {
+  .insurance { --ins-tile-w: 80px; --ins-tile-h: 130px; padding-block: 40px; }
+  .ins-card { padding: 20px; }
+  .ins-actions { flex-direction: column; }
+  .ins-btn { inline-size: 100%; min-inline-size: 0; }
+}

@@ -1,22 +1,37 @@
-{% load static %}
-<section id="doctors" class="py-5 bg-light" aria-labelledby="doctors-title">
-  <div class="container">
-    {# TODO: real copy and real doctor photos in static/img/doctors/ #}
-    <h2 id="doctors-title" class="mb-4">Meet Our Doctors</h2>
-    <div class="row g-4">
-      {% for doctor in site.doctors %}
-      <div class="col-12 col-md-6 col-lg-4">
-        <article class="card h-100 text-center">
-          <img class="card-img-top doctor-photo" src="{% static doctor.photo %}"
-               alt="{{ doctor.name }}, {{ doctor.specialty }} doctor in {{ site.city }}" width="400" height="400" loading="lazy" decoding="async">
-          <div class="card-body">
-            <h3 class="h5 card-title">{{ doctor.name }}</h3>
-            <p class="text-primary mb-2">{{ doctor.specialty }} in {{ site.city }}</p>
-            <p class="card-text">{{ doctor.bio }}</p>
-          </div>
-        </article>
+{% if doctors_section %}{% with d=doctors_section %}
+<section id="doctors" class="doctors" aria-labelledby="doctors-title" lang="{{ lang }}" dir="{{ dir }}">
+  <div class="container dr-container">
+    <p class="dr-eyebrow">{{ d.eyebrow }}</p>
+    <h2 id="doctors-title" class="dr-title">{{ d.heading }}</h2>
+    <p class="dr-subtitle">{{ d.subtitle }}</p>
+
+    <div class="dr-controls" hidden>
+      <div class="dr-chips" role="group" aria-label="{{ ui.doctors_filter_label }}">
+        <button type="button" class="dr-chip" aria-pressed="true" data-department="all">{{ ui.all }}</button>
+        {% for chip in d.chips %}<button type="button" class="dr-chip" aria-pressed="false" data-department="{{ chip.slug }}">{{ chip.label }}</button>
+        {% endfor %}
       </div>
-      {% endfor %}
+      <label class="dr-duty"><input type="checkbox" id="dr-on-duty"> <span>{{ d.on_duty_label }}</span></label>
+      <p class="visually-hidden" role="status" aria-live="polite" id="dr-status" data-template="{{ ui.doctors_count }}"></p>
     </div>
+
+    <div class="dr-slider" data-mode="slider" data-rtl="{% if dir == 'rtl' %}1{% else %}0{% endif %}">
+      <button type="button" class="dr-arrow dr-prev" aria-label="{{ ui.doctors_prev }}" hidden>
+        <svg class="dr-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <ul class="dr-track" role="list">
+        {% for card in d.cards %}{% include "partials/doctor_card.html" %}{% endfor %}
+      </ul>
+      <button type="button" class="dr-arrow dr-next" aria-label="{{ ui.doctors_next }}" hidden>
+        <svg class="dr-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="dr-empty" hidden>
+      <p>{{ ui.doctors_empty }}</p>
+      <button type="button" class="dr-clear">{{ ui.clear_filters }}</button>
+    </div>
+    <button type="button" class="dr-viewall" aria-expanded="false" data-more="{{ ui.view_all }}" data-less="{{ ui.show_less }}" hidden>{{ ui.view_all }}</button>
   </div>
 </section>
+{% endwith %}{% endif %}

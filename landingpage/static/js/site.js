@@ -70,3 +70,15 @@
   el.addEventListener('focusin', function () { swiper.autoplay.stop(); });
   el.addEventListener('focusout', function () { if (!paused) swiper.autoplay.start(); });
 })();
+
+// Slide-up: every section below the carousel animates each time it scrolls into view (the doctors
+// section has its own card-by-card version in doctors.js).
+(function () {
+  if (!window.IntersectionObserver) return;
+  var blocks = document.querySelectorAll('#main section[id]:not(#doctors) > .container');
+  if (!blocks.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.target.classList.toggle('pop-in', e.isIntersecting); });
+  }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  blocks.forEach(function (b) { b.classList.add('pop'); io.observe(b); });
+})();
