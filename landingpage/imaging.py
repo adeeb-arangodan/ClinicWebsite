@@ -45,3 +45,18 @@ def remove_variants(dest_stem, exts=tuple(FORMATS)):
 
 def variants_exist(dest_stem, exts=tuple(FORMATS)):
     return all(Path(f'{dest_stem}.{ext}').exists() for ext in exts)
+
+
+AD_FORMATS = ('webp', 'jpg')
+
+
+def make_ad_variants(src, dest_stem, widths=(640, 1200)):
+    """Write <dest_stem>-<w>.webp/.jpg for each width (the source is never enlarged)."""
+    dest_stem = Path(dest_stem)
+    dest_stem.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(src) as im:
+        im = im.convert('RGB')
+        for w in widths:
+            out = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+            out.save(f'{dest_stem}-{w}.webp', 'WEBP', quality=80)
+            out.save(f'{dest_stem}-{w}.jpg', 'JPEG', quality=85)

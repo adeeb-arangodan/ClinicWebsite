@@ -398,11 +398,11 @@ class DoctorsSectionTests(TestCase):
     def test_more_details_follows_the_flag(self):
         card = self.cards()['mohammed-kamal']
         self.assertEqual((card['details_href'], card['details_external']), (card['enquire_href'], True))
-        DoctorsSettings.objects.update(detail_pages_enabled=True)
-        cache.clear()
-        card = self.cards()['mohammed-kamal']
+        with mock.patch('landingpage.doctors.DETAIL_PAGES_ENABLED', True):
+            card = self.cards()['mohammed-kamal']
+            ar_href = self.cards(lang='ar')['mohammed-kamal']['details_href']
         self.assertEqual((card['details_href'], card['details_external']), ('/doctors/mohammed-kamal/', False))
-        self.assertEqual(self.cards(lang='ar')['mohammed-kamal']['details_href'], '/ar/doctors/mohammed-kamal/')
+        self.assertEqual(ar_href, '/ar/doctors/mohammed-kamal/')
 
     def test_unpublished_doctor_is_absent(self):
         Doctor.objects.filter(slug='regi-kurian').update(is_published=False)
@@ -425,14 +425,15 @@ class DoctorsSectionTests(TestCase):
         dept.name_en = 'GP Care'
         dept.save()
         self.assertIn('GP Care', self.client.get('/').content.decode())
-        slot = DoctorScheduleSlot.objects.filter(
-            doctor__slug='mohammed-kamal', weekday=schedule_date(datetime.now(timezone.utc), time(0)).weekday(), sort_order=1,
-            slot_type='working').first()
-        slot.end_time = time(12)
+        today = schedule_date(datetime.now(timezone.utc), time(0)).weekday()
+        DoctorScheduleSlot.objects.filter(doctor__slug='mohammed-kamal', weekday=today).delete()
+        slot = DoctorScheduleSlot(doctor=Doctor.objects.get(slug='mohammed-kamal'), weekday=today, sort_order=1,
+                                  slot_type='working', start_time=time(9), end_time=time(12))
         slot.save()
         self.assertIn('9 AM – 12 PM', self.client.get('/').content.decode().replace('\xa0', ' '))
-        DoctorsSettings.objects.update_or_create(pk=1, defaults={'heading_en': 'Our specialists'})
-        self.assertIn('Our specialists', self.client.get('/').content.decode())
+        DoctorsSettings.objects.update_or_create(pk=1, defaults={'enquiry_whatsapp': '966544444444'})
+        self.assertIn('wa.me/966544444444', self.client.get('/').content.decode().split('id="doctors"')[1])
+        DoctorsSettings.objects.update(enquiry_whatsapp=None)
         set_default('966599999999')
         self.assertIn('wa.me/966599999999', self.client.get('/').content.decode().split('id="doctors"')[1])
 
@@ -468,7 +469,7 @@ class DoctorsSectionTests(TestCase):
         self.assertIn('doctors.css', html)
         self.assertIn('doctors.js', html)
         self.assertEqual(html.count('rel="noopener noreferrer"') >= 8, True)
-        self.assertIn('<bdi dir="ltr">9 AM', html)
+        self.assertIn('<bdi dir="ltr">', html)  # times, whichever weekday it is today
         self.assertNotIn('prefers-reduced-motion', open('landingpage/static/css/doctors.css', encoding='utf-8').read().replace(
             'ignores the OS reduced-motion', ''))
 
@@ -732,3 +733,285 @@ class InsuranceAdminTests(TestCase):
             InsuranceProvider.objects.create(name_en=f'P{i}', name_ar=f'ش{i}')
         response = self.client.get(reverse('admin:landingpage_insuranceprovider_changelist'))
         self.assertContains(response, '25 insurance providers are active')
+
+
+# ---- Health Checkup Packages ----
+from datetime import timedelta  # noqa: E402
+from decimal import Decimal  # noqa: E402
+
+from .models import HealthPackage, PackageTest  # noqa: E402
+from . import packages as packages_module  # noqa: E402
+from .packages import get_packages_section, resolve_price  # noqa: E402
+
+PK_MEDIA = Path(tempfile.mkdtemp(prefix='pk-media-'))
+TODAY = date(2027, 3, 10)
+D = Decimal
+
+
+class ResolvePriceTests(TestCase):
+    def r(self, actual, offer, start=None, end=None):
+        return resolve_price(actual, offer, start, end, TODAY)
+
+    def test_valid_offer(self):
+        p = self.r(D(1250), D(900))
+        self.assertEqual((p.state, p.actual, p.offer, p.pct), ('offer', D(1250), D(900), 28))
+
+    def test_actual_only(self):
+        self.assertEqual(self.r(D(1250), None).state, 'actual')
+
+    def test_neither(self):
+        self.assertEqual(self.r(None, None).state, 'none')
+
+    def test_offer_only_is_none(self):
+        self.assertEqual(self.r(None, D(900)).state, 'none')
+
+    def test_expired_offer(self):
+        self.assertEqual(self.r(D(1250), D(900), end=TODAY - timedelta(days=1)).state, 'actual')
+
+    def test_offer_not_started(self):
+        self.assertEqual(self.r(D(1250), D(900), start=TODAY + timedelta(days=1)).state, 'actual')
+
+    def test_offer_not_below_actual(self):
+        self.assertEqual(self.r(D(900), D(900)).state, 'actual')
+        self.assertEqual(self.r(D(900), D(1000)).state, 'actual')
+
+    def test_last_day_still_valid(self):
+        self.assertEqual(self.r(D(1250), D(900), end=TODAY).state, 'offer')
+
+    def test_no_dates_always_valid(self):
+        self.assertEqual(self.r(D(1250), D(900)).state, 'offer')
+
+    def test_percentage_rounds_down(self):
+        self.assertEqual(self.r(D(1250), D(900)).pct, 28)  # 28.0 exactly
+        self.assertEqual(self.r(D(300), D(250)).pct, 16)   # 16.66...
+
+
+def make_package(title='Gold', ar='ذهب', tests=('CBC', 'ALT'), **fields):
+    p = HealthPackage.objects.create(title_en=title, title_ar=ar, subtitle_en='Sub', subtitle_ar='وصف', **fields)
+    for i, name in enumerate(tests):
+        PackageTest.objects.create(package=p, name_en=name, sort_order=i)
+    return p
+
+
+@override_settings(MEDIA_ROOT=PK_MEDIA)
+class PackagesSectionTests(TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        shutil.rmtree(PK_MEDIA, ignore_errors=True)
+
+    def setUp(self):
+        cache.clear()
+        set_default()
+        HealthPackage.objects.all().delete()
+
+    def section(self, lang='en', today=TODAY):
+        return get_packages_section(lang, UI[lang], today=today)
+
+    def html(self, url='/'):
+        page = self.client.get(url).content.decode()
+        return page.split('id="packages"')[1].split('</section>')[0] if 'id="packages"' in page else ''
+
+    def test_no_active_packages_omits_section(self):
+        make_package(is_active=False)
+        self.assertIsNone(self.section())
+        self.assertEqual(self.html(), '')
+        self.assertEqual(self.client.get('/').status_code, 200)
+
+    def test_card_content_and_order(self):
+        make_package('B', 'ب', sort_order=2)
+        make_package('A', 'أ', sort_order=1, actual_price=D('1250'), offer_price=D(900))
+        s = self.section()
+        self.assertEqual([c['title'] for c in s['cards']], ['A', 'B'])
+        self.assertEqual([c['num'] for c in s['cards']], ['01', '02'])
+        self.assertEqual(s['cards'][0]['price']['state'], 'offer')
+        self.assertEqual(s['cards'][1]['price']['state'], 'none')
+
+    def test_arabic_digits_and_names(self):
+        make_package('A', 'باقة', actual_price=D('1250'), offer_price=D(900))
+        c = self.section('ar')['cards'][0]
+        self.assertEqual(c['title'], 'باقة')
+        self.assertEqual(c['num'], '٠١')
+        self.assertIn('٩٠٠', str(c['price']['offer']))
+        self.assertIn('ر.س', str(c['price']['offer']))
+        self.assertIn('١٬٢٥٠', str(c['price']['actual']))
+
+    def test_english_money_format(self):
+        make_package(actual_price=D('1250.50'))
+        self.assertIn('SAR <bdi dir="ltr">1,250.50</bdi>', str(self.section()['cards'][0]['price']['actual']))
+
+    def test_savings_and_end_date(self):
+        make_package(actual_price=D(1250), offer_price=D(900), offer_valid_until=date(2027, 3, 12))
+        price = self.section()['cards'][0]['price']
+        self.assertEqual(price['save'], 'Save 28%')
+        self.assertEqual(price['ends'], 'Offer ends 12 Mar 2027')
+        self.assertEqual(self.section('ar')['cards'][0]['price']['ends'], 'ينتهي العرض ١٢ مارس ٢٠٢٧')
+
+    def test_expired_offer_reverts_even_with_warm_cache(self):
+        make_package(actual_price=D(1250), offer_price=D(900), offer_valid_until=TODAY)
+        self.assertEqual(self.section(today=TODAY)['cards'][0]['price']['state'], 'offer')
+        self.assertEqual(self.section(today=TODAY + timedelta(days=1))['cards'][0]['price']['state'], 'actual')
+
+    def test_all_tests_shown_and_long_lists_scroll(self):
+        make_package(tests=[f'T{i}' for i in range(8)])
+        c = self.section()['cards'][0]
+        self.assertEqual(len(c['tests']), 8)
+        self.assertTrue(c['scrolls'])
+        make_package('Short', 'قصير', tests=['A', 'B'])
+        self.assertFalse(self.section()['cards'][1]['scrolls'])
+
+    def test_arabic_test_name_falls_back_to_english(self):
+        p = make_package(tests=())
+        PackageTest.objects.create(package=p, name_en='CBC')
+        PackageTest.objects.create(package=p, name_en='Liver', name_ar='الكبد', sort_order=1)
+        self.assertEqual(self.section('ar')['cards'][0]['tests'], ['CBC', 'الكبد'])
+
+    def test_whatsapp_links_en_and_ar(self):
+        make_package('Platinum checkup', 'البلاتينية', actual_price=D(1250), offer_price=D(900))
+        en = self.section()['cards'][0]['wa_href']
+        self.assertTrue(en.startswith('https://wa.me/966566331262?text='))
+        self.assertIn('Platinum%20checkup', en)
+        self.assertIn('offer%20price%20SAR%20900', en)
+        ar = self.section('ar')['cards'][0]['wa_href']
+        self.assertIn('%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AA%D9%8A%D9%86%D9%8A%D8%A9', ar)  # the Arabic title
+
+    def test_plain_message_without_offer(self):
+        make_package('Gold', 'ذهب')
+        self.assertTrue(self.section()['cards'][0]['wa_href'].endswith('Gold%20package.'))
+
+    def test_package_number_overrides_default_and_no_number_hides_button(self):
+        make_package(whatsapp_number='0500000000')
+        self.assertIn('wa.me/966500000000', self.section()['cards'][0]['wa_href'])
+        cache.clear()
+        HealthPackage.objects.update(whatsapp_number='')
+        InfoSlot.objects.all().delete()
+        self.assertIsNone(self.section()['cards'][0]['wa_href'])
+        self.assertNotIn('pk-enquire', self.html())
+
+    def test_more_details_link_can_be_switched_off(self):
+        make_package(slug='gold')
+        with mock.patch.object(packages_module, 'PACKAGES_PAGE_ENABLED', False):
+            self.assertIsNone(self.section()['cards'][0]['navigate_url'])
+        cache.clear()
+        with mock.patch.object(packages_module, 'PACKAGES_PAGE_ENABLED', True):
+            self.assertEqual(self.section()['cards'][0]['navigate_url'], '/packages/#gold')
+            self.assertEqual(self.section('ar')['cards'][0]['navigate_url'], '/ar/packages/#gold')
+
+    def test_view_button_on_every_card_and_flyer_falls_back(self):
+        p = make_package()
+        html = self.html()
+        self.assertIn('pk-view"', html)  # View is on every card
+        self.assertNotIn('data-ad-src', html)
+        p.ad_image_en.save('f.png', SimpleUploadedFile('f.png', png_bytes((900, 1200))), save=False)
+        p.save()
+        self.assertIn('data-ad-src', self.html())
+        self.assertIsNotNone(self.section('ar')['cards'][0]['flyer'])  # Arabic falls back to the English flyer
+        for w in (640, 1200):
+            self.assertTrue((PK_MEDIA / 'packages' / f'{p.slug}-en-{w}.webp').exists())
+
+    def test_all_cards_in_initial_html_and_first_is_active(self):
+        for i in range(4):
+            make_package(f'P{i}', f'ب{i}', sort_order=i)
+        html = self.html()
+        self.assertEqual(html.count('<li class="pk-card'), 4)
+        self.assertEqual(html.count('is-active'), 1)
+
+    def test_cache_cleared_by_changes_and_warm_cache_has_no_package_queries(self):
+        p = make_package()
+        self.section()
+        with self.assertNumQueries(0):
+            self.section()
+        p.title_en = 'Renamed'
+        p.save()
+        self.assertEqual(self.section()['cards'][0]['title'], 'Renamed')
+        PackageTest.objects.create(package=p, name_en='New test', sort_order=9)
+        self.assertIn('New test', self.section()['cards'][0]['tests'])
+        InfoSlot.objects.filter(key='phone').update(value='+966 50 111 2222')
+        InfoSlot.objects.get(key='phone').save()
+        self.assertIn('966501112222', self.section()['cards'][0]['wa_href'])
+
+    def test_cold_cache_queries(self):
+        make_package()
+        cache.clear()
+        with self.assertNumQueries(3):  # packages, tests, default number
+            self.section()
+
+    def test_database_error_omits_section(self):
+        with mock.patch.object(packages_module, '_raw', side_effect=DatabaseError):
+            self.assertIsNone(self.section())
+
+    def test_slug_generated_and_unique(self):
+        a = make_package('Gold checkup')
+        b = make_package('Gold checkup', 'ذهب2')
+        self.assertEqual(a.slug, 'gold-checkup')
+        self.assertEqual(b.slug, 'gold-checkup-2')
+
+    def test_no_reduced_motion_override(self):
+        css = (Path(__file__).parent / 'static' / 'css' / 'packages.css').read_text(encoding='utf-8')
+        self.assertNotIn('@media (prefers-reduced-motion', css)
+
+
+@override_settings(MEDIA_ROOT=PK_MEDIA)
+class PackageModelTests(TestCase):
+    def pk(self, **kw):
+        base = dict(title_en='A', title_ar='أ', subtitle_en='s', subtitle_ar='ص')
+        return HealthPackage(**{**base, **kw})
+
+    def test_active_requires_arabic(self):
+        with self.assertRaises(ValidationError) as e:
+            self.pk(title_ar='', subtitle_ar='').full_clean()
+        self.assertIn('title_ar', e.exception.message_dict)
+        self.pk(title_ar='', subtitle_ar='', is_active=False).full_clean()
+
+    def test_price_rules(self):
+        for kw in (dict(actual_price=D(-1)), dict(offer_price=D(10)),
+                   dict(actual_price=D(100), offer_price=D(100)),
+                   dict(actual_price=D(100), offer_price=D(-5))):
+            with self.assertRaises(ValidationError, msg=str(kw)):
+                self.pk(**kw).full_clean()
+        self.pk(actual_price=D(100), offer_price=D(80)).full_clean()
+
+    def test_date_order(self):
+        with self.assertRaises(ValidationError):
+            self.pk(actual_price=D(100), offer_price=D(80), offer_valid_from=date(2027, 2, 2),
+                    offer_valid_until=date(2027, 2, 1)).full_clean()
+
+    def test_whatsapp_normalised_and_rejected(self):
+        p = self.pk(whatsapp_number='050 000 0000')
+        p.full_clean()
+        self.assertEqual(p.whatsapp_number, '966500000000')
+        with self.assertRaises(ValidationError):
+            self.pk(whatsapp_number='abc').full_clean()
+
+    def test_ad_image_validation(self):
+        from .models import validate_package_ad
+        with self.assertRaises(ValidationError):
+            validate_package_ad(SimpleUploadedFile('s.png', png_bytes((300, 300))))
+        with self.assertRaises(ValidationError):
+            validate_package_ad(SimpleUploadedFile('s.png', b'not an image'))
+        validate_package_ad(SimpleUploadedFile('s.png', png_bytes((900, 900))))
+
+    def test_files_removed_on_delete(self):
+        p = self.pk()
+        p.ad_image_en.save('f.png', SimpleUploadedFile('f.png', png_bytes((900, 1200))), save=False)
+        p.save()
+        stem = PK_MEDIA / 'packages' / f'{p.slug}-en-640.webp'
+        self.assertTrue(stem.exists())
+        p.delete()
+        self.assertFalse(stem.exists())
+
+
+class PackagesAdminTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client.force_login(get_user_model().objects.create_superuser('admin', 'a@example.com', 'x'))
+
+    def test_pages_load(self):
+        p = HealthPackage.objects.first()
+        for name, args in (('landingpage_healthpackage_changelist', ()), ('landingpage_healthpackage_add', ()),
+                           ('landingpage_healthpackage_change', (p.pk,))):
+            self.assertEqual(self.client.get(reverse(f'admin:{name}', args=args)).status_code, 200, name)
+
+    def test_seed_is_inactive_placeholders(self):
+        self.assertEqual(HealthPackage.objects.filter(is_active=True).count(), 0)
+        self.assertEqual(HealthPackage.objects.count(), 5)

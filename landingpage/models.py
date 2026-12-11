@@ -487,30 +487,15 @@ class ScheduleOverrideSlot(SlotBase):
 
 
 class DoctorsSettings(models.Model):
-    """Singleton: texts and schedule-engine settings of the Our Doctors section."""
-    eyebrow_en = models.CharField(max_length=60, blank=True, help_text='Blank uses "Our medical team".')
-    eyebrow_ar = models.CharField(max_length=60, blank=True)
-    heading_en = models.CharField(max_length=80, blank=True, help_text='Blank uses "Meet your doctors."')
-    heading_ar = models.CharField(max_length=80, blank=True)
-    subtitle_en = models.CharField(max_length=200, blank=True)
-    subtitle_ar = models.CharField(max_length=200, blank=True)
-    schedule_label_en = models.CharField(max_length=40, blank=True, help_text='Blank uses "Today\'s schedule".')
-    schedule_label_ar = models.CharField(max_length=40, blank=True)
-    disclaimer_en = models.CharField(max_length=200, blank=True)
-    disclaimer_ar = models.CharField(max_length=200, blank=True)
-    on_duty_label_en = models.CharField(max_length=40, blank=True)
-    on_duty_label_ar = models.CharField(max_length=40, blank=True)
-    enquire_label_en = models.CharField(max_length=60, blank=True)
-    enquire_label_ar = models.CharField(max_length=60, blank=True)
-    details_label_en = models.CharField(max_length=40, blank=True)
-    details_label_ar = models.CharField(max_length=40, blank=True)
+    """Singleton: schedule-engine settings and the enquiry number of the Our Doctors section (its text is hard-coded)."""
     schedule_rollover = models.TimeField(
         default=dtime(0, 0),
         help_text='The day changes at this time instead of midnight. Set 04:00 in Ramadan so an overnight shift '
                   '(10 PM-2 AM) still shows as today until 4 AM. Normally leave 00:00. Allowed: 00:00 to 06:00.')
     week_starts_on = models.SmallIntegerField(choices=WEEKDAY_CHOICES, default=5, help_text='First day of the week in schedule tables.')
-    detail_pages_enabled = models.BooleanField(
-        default=False, help_text='Tick only once doctor detail pages exist. Until then "More details" opens WhatsApp like "Enquire".')
+    enquiry_whatsapp = models.CharField('doctor enquiry WhatsApp number', max_length=30, blank=True, null=True,
+                                        help_text='Opened by the Enquire button of doctors without their own number. '
+                                                  'Leave blank to use the Info strip number.')
 
     class Meta:
         verbose_name = 'doctors settings'
@@ -524,11 +509,19 @@ class DoctorsSettings(models.Model):
         return cls.objects.filter(pk=1).first() or cls(pk=1)
 
     def clean(self):
+        errors = {}
         if self.schedule_rollover and self.schedule_rollover > dtime(6, 0):
-            raise ValidationError({'schedule_rollover': 'Choose a time between 00:00 and 06:00.'})
+            errors['schedule_rollover'] = 'Choose a time between 00:00 and 06:00.'
+        try:
+            self.enquiry_whatsapp = normalize_whatsapp(self.enquiry_whatsapp) or None
+        except ValidationError as e:
+            errors['enquiry_whatsapp'] = e.messages
+        if errors:
+            raise ValidationError(errors)
 
     def save(self, *args, **kwargs):
         self.pk = 1
+        self.enquiry_whatsapp = normalize_whatsapp(self.enquiry_whatsapp) or None
         super().save(*args, **kwargs)
 
 
@@ -670,3 +663,151 @@ class InsuranceSettings(models.Model):
 @receiver([post_save, post_delete], sender=InsuranceSettings)
 def _clear_insurance_cache(sender, **kwargs):
     cache.delete_many(INSURANCE_CACHE_KEYS)
+
+
+PACKAGES_CACHE_KEYS = [f'packages_raw:{lang}' for lang in ('en', 'ar')]
+AD_WIDTHS = (640, 1200)
+AD_MAX_BYTES = 2 * 1024 * 1024
+AD_MIN_WIDTH = 800
+
+
+def validate_package_ad(f):
+    from PIL import Image, UnidentifiedImageError
+    if f.size > AD_MAX_BYTES:
+        raise ValidationError('The image is larger than 2 MB.')
+    try:
+        f.seek(0)
+        with Image.open(f) as im:
+            fmt, size = im.format, im.size
+        f.seek(0)
+    except (UnidentifiedImageError, OSError):
+        raise ValidationError('Upload a PNG, JPG or WebP image.')
+    if fmt not in LOGO_FORMATS:
+        raise ValidationError('Upload a PNG, JPG or WebP image.')
+    if size[0] < AD_MIN_WIDTH:
+        raise ValidationError(f'The image is too narrow ({size[0]} px). Minimum width {AD_MIN_WIDTH} px.')
+
+
+class HealthPackage(models.Model):
+    slug = models.SlugField(max_length=90, unique=True, blank=True, help_text='Used in the packages page link. Blank creates it from the English title.')
+    title_en = models.CharField('title (English)', max_length=80)
+    title_ar = models.CharField('title (Arabic)', max_length=80, blank=True, help_text='Required while the package is active.')
+    subtitle_en = models.CharField('sub heading (English)', max_length=160, blank=True)
+    subtitle_ar = models.CharField('sub heading (Arabic)', max_length=160, blank=True, help_text='Required while the package is active.')
+    badge_en = models.CharField('label (English)', max_length=30, blank=True, help_text='Optional short label, e.g. "Most popular".')
+    badge_ar = models.CharField('label (Arabic)', max_length=30, blank=True)
+    actual_price = models.DecimalField('regular price (SAR)', max_digits=10, decimal_places=2, null=True, blank=True)
+    offer_price = models.DecimalField('offer price (SAR)', max_digits=10, decimal_places=2, null=True, blank=True,
+                                      help_text='Must be lower than the regular price.')
+    offer_valid_from = models.DateField(null=True, blank=True, help_text='Blank: the offer has already started.')
+    offer_valid_until = models.DateField(null=True, blank=True, help_text='Last day of the offer. Blank: no end date.')
+    ad_image_en = models.ImageField('flyer image (English)', upload_to='packages/originals/', blank=True, validators=[validate_package_ad],
+                                    help_text='Use a flyer image with readable text. PNG, JPG or WebP up to 2 MB, at least 800 px wide '
+                                              '(1200 x 1600 recommended). Arabic falls back to English and the reverse.')
+    ad_image_ar = models.ImageField('flyer image (Arabic)', upload_to='packages/originals/', blank=True, validators=[validate_package_ad])
+    ad_image_alt_en = models.CharField('flyer alt text (English)', max_length=160, blank=True, help_text='Blank uses the package title.')
+    ad_image_alt_ar = models.CharField('flyer alt text (Arabic)', max_length=160, blank=True)
+    whatsapp_number = models.CharField('WhatsApp number', max_length=30, blank=True,
+                                       help_text='Optional. Blank uses the Info strip WhatsApp number.')
+    is_active = models.BooleanField(default=True, help_text='Untick to hide the package without deleting it.')
+    sort_order = models.PositiveIntegerField(default=0, help_text='Lower numbers show first.')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['sort_order', 'id']
+
+    def __str__(self):
+        return self.title_en
+
+    def ad_stem(self, lang):
+        return settings.MEDIA_ROOT / 'packages' / f'{self.slug}-{lang}'
+
+    def ad_urls(self, lang):
+        """URLs of the generated flyer (640 and 1200 px, webp and jpg), or None when that language has no flyer."""
+        if not getattr(self, f'ad_image_{lang}') or not self.pk:
+            return None
+        base = f'{settings.MEDIA_URL}packages/{self.slug}-{lang}'
+        return {'webp': f'{base}-640.webp', 'jpg': f'{base}-640.jpg',
+                'webp_large': f'{base}-1200.webp', 'jpg_large': f'{base}-1200.jpg'}
+
+    def clean(self):
+        errors = {}
+        if self.is_active:
+            if not self.title_ar.strip():
+                errors['title_ar'] = 'The Arabic title is required for an active package.'
+            if not self.subtitle_ar.strip():
+                errors['subtitle_ar'] = 'The Arabic sub heading is required for an active package.'
+        for field in ('actual_price', 'offer_price'):
+            value = getattr(self, field)
+            if value is not None and value < 0:
+                errors[field] = 'The price cannot be negative.'
+        if self.offer_price is not None and 'offer_price' not in errors:
+            if self.actual_price is None:
+                errors['offer_price'] = 'Enter the regular price first: an offer needs one.'
+            elif self.offer_price >= self.actual_price:
+                errors['offer_price'] = 'The offer price must be lower than the regular price.'
+        if self.offer_valid_from and self.offer_valid_until and self.offer_valid_until < self.offer_valid_from:
+            errors['offer_valid_until'] = 'The end date cannot be before the start date.'
+        if (self.whatsapp_number or '').strip():
+            try:
+                self.whatsapp_number = normalize_whatsapp(self.whatsapp_number)
+            except ValidationError as e:
+                errors['whatsapp_number'] = e.messages
+        if errors:
+            raise ValidationError(errors)
+
+    def _unique_slug(self):
+        base = slugify(self.title_en)[:80] or 'package'
+        slug, n = base, 2
+        while HealthPackage.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+            slug, n = f'{base}-{n}', n + 1
+        return slug
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = self._unique_slug()
+        self.whatsapp_number = normalize_whatsapp(self.whatsapp_number)
+        old = HealthPackage.objects.filter(pk=self.pk).first() if self.pk else None
+        super().save(*args, **kwargs)
+        for lang in ('en', 'ar'):
+            field = f'ad_image_{lang}'
+            image = getattr(self, field)
+            if old and old.ad_stem(lang) != self.ad_stem(lang):
+                for w in AD_WIDTHS:
+                    imaging.remove_variants(f'{old.ad_stem(lang)}-{w}', imaging.AD_FORMATS)
+            if not image:
+                for w in AD_WIDTHS:
+                    imaging.remove_variants(f'{self.ad_stem(lang)}-{w}', imaging.AD_FORMATS)
+                continue
+            changed = old is None or getattr(old, field).name != image.name or old.ad_stem(lang) != self.ad_stem(lang)
+            exists = all(imaging.variants_exist(f'{self.ad_stem(lang)}-{w}', imaging.AD_FORMATS) for w in AD_WIDTHS)
+            if changed or not exists:
+                imaging.make_ad_variants(image.path, self.ad_stem(lang), AD_WIDTHS)
+
+
+@receiver(post_delete, sender=HealthPackage)
+def _delete_package_files(sender, instance, **kwargs):
+    for lang in ('en', 'ar'):
+        for w in AD_WIDTHS:
+            imaging.remove_variants(f'{instance.ad_stem(lang)}-{w}', imaging.AD_FORMATS)
+
+
+class PackageTest(models.Model):
+    package = models.ForeignKey(HealthPackage, on_delete=models.CASCADE, related_name='tests')
+    name_en = models.CharField('test (English)', max_length=120)
+    name_ar = models.CharField('test (Arabic)', max_length=120, blank=True, help_text='Blank shows the English name.')
+    sort_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['sort_order', 'id']
+
+    def __str__(self):
+        return self.name_en
+
+
+@receiver([post_save, post_delete], sender=InfoSlot)  # the default WhatsApp number
+@receiver([post_save, post_delete], sender=HealthPackage)
+@receiver([post_save, post_delete], sender=PackageTest)
+def _clear_packages_cache(sender, **kwargs):
+    cache.delete_many(PACKAGES_CACHE_KEYS)

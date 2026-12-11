@@ -18,6 +18,7 @@
   {% if service_section %}<link rel="stylesheet" href="{% static 'css/service-enquiry.css' %}">{% endif %}
   {% if doctors_section %}<link rel="stylesheet" href="{% static 'css/doctors.css' %}">{% endif %}
   {% if insurance_section %}<link rel="stylesheet" href="{% static 'css/insurance.css' %}">{% endif %}
+  {% if packages_section %}<link rel="stylesheet" href="{% static 'css/packages.css' %}">{% endif %}
   {% block jsonld %}{% endblock %}
   {% block extra_head %}{% endblock %}
 </head>
@@ -44,6 +45,7 @@
   <script src="{% static 'js/site.js' %}" defer></script>
   {% if doctors_section %}<script src="{% static 'js/doctors.js' %}" defer></script>{% endif %}
   {% if insurance_section.animate %}<script src="{% static 'js/insurance.js' %}" defer></script>{% endif %}
+  {% if packages_section %}<script src="{% static 'js/packages.js' %}" defer></script>{% endif %}
   {% endblock %}
 </body>
 </html>

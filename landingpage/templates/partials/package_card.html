@@ -1,0 +1,38 @@
+<li class="pk-card{% if forloop.first %} is-active{% endif %}" data-package-slug="{{ c.slug }}" data-title="{{ c.title }}"{% if c.flyer %} data-ad-src="{{ c.flyer.webp_large }}" data-ad-alt="{{ c.flyer_alt }}"{% endif %}>
+  <div class="pk-card-top">
+    <span class="pk-num" aria-hidden="true">{{ c.num }}</span>
+    {% if c.badge %}<span class="pk-label">{{ c.badge }}</span>{% endif %}
+  </div>
+  <h3 class="pk-card-title">{{ c.title }}</h3>
+  {% if c.subtitle %}<p class="pk-sub">{{ c.subtitle }}</p>{% endif %}
+
+  {% if c.tests %}
+  <ul class="pk-tests"{% if c.scrolls %} tabindex="0" aria-label="{{ c.title }}"{% endif %}>
+    {% for t in c.tests %}<li><svg class="pk-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><bdi>{{ t }}</bdi></li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  <div class="pk-price-block">
+    {% if c.price.state == 'none' %}
+    <p class="pk-price pk-price-none">{{ ui.pk_price_confirm }}</p>
+    {% elif c.price.state == 'offer' %}
+    <p class="pk-price">
+      <span class="visually-hidden">{{ ui.pk_original_price }}</span><del class="pk-actual">{{ c.price.actual }}</del>
+      <span class="visually-hidden">{{ ui.pk_offer_price }}</span><ins class="pk-offer">{{ c.price.offer }}</ins>
+    </p>
+    {% if c.price.save %}<p class="pk-save">{{ c.price.save }}</p>{% endif %}
+    {% if c.price.ends %}<p class="pk-ends">{{ c.price.ends }}</p>{% endif %}
+    {% else %}
+    <p class="pk-price"><span class="pk-offer">{{ c.price.actual }}</span></p>
+    {% endif %}
+  </div>
+
+  <div class="pk-actions">
+    {% if c.wa_href %}<a class="pk-btn pk-btn-primary pk-enquire" href="{{ c.wa_href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ c.enquire_aria }}">{{ ui.pk_enquire }}<span class="visually-hidden"> {{ ui.pk_opens_whatsapp }}</span><svg class="pk-btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 10.5l7-7M4.5 3.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endif %}
+    
+    <div class="pk-actions-row">
+      <button type="button" class="pk-btn pk-btn-outline pk-view" data-bs-toggle="modal" data-bs-target="#pk-modal" aria-label="{{ c.view_aria }}">{{ ui.pk_view }}</button>
+      {% if c.navigate_url %}<a class="pk-btn pk-btn-outline pk-navigate" href="{{ c.navigate_url }}" aria-label="{{ c.navigate_aria }}">{{ ui.pk_navigate }}</a>{% endif %}
+    </div>
+  </div>
+</li>

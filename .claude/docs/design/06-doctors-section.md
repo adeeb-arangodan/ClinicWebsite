@@ -104,3 +104,6 @@ Changed: `landingpage/models.py`, `landingpage/admin.py`, `landingpage/views.py`
 - Admin code lives in `landingpage/admin_doctors.py` (imported by `admin.py`); both copy actions are on the Doctor list.
 - Test counts: 87 (29 pure resolver tests in `test_schedule.py`). Headless Chrome check: 4/2/1 layout, filters, on-duty toggle, View all grid, hover lifts, RTL arrows, CLS 0, no horizontal page scroll at 375/800/1400. Fixed during checks: visually hidden hints widened the page (cards are now `position: relative`).
 - Not done: "Clinic editors" group command, `import_doctor_photos` command (folder location unknown), Lighthouse run.
+
+## Update: slimmer `DoctorsSettings` (migration 0012)
+All section text (eyebrow, heading, subtitle, labels, disclaimer) is hard-coded in `UI` (`views.py`); the settings model no longer has text fields or `detail_pages_enabled` (now the constant `DETAIL_PAGES_ENABLED` in `doctors.py`). It keeps `schedule_rollover` and `week_starts_on` and gains `enquiry_whatsapp`. Enquire number order: the doctor's own number, then `enquiry_whatsapp`, then the Info strip default (`default_whatsapp()`).

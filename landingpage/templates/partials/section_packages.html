@@ -1,22 +1,28 @@
-{% load static %}
-<section id="packages" class="py-5 bg-light" aria-labelledby="packages-title">
-  <div class="container">
-    {# TODO: real packages and prices #}
-    <h2 id="packages-title" class="mb-4">Health Check-up Packages</h2>
-    <div class="row g-4">
-      {% for package in site.packages %}
-      <div class="col-12 col-md-4">
-        <article class="card h-100">
-          <div class="card-body">
-            <h3 class="h5 card-title">{{ package.name }}</h3>
-            <ul>
-              {% for item in package.items %}<li>{{ item }}</li>{% endfor %}
-            </ul>
-            <p class="fw-semibold mb-0">Price: {{ package.price }} SAR</p>
-          </div>
-        </article>
-      </div>
-      {% endfor %}
+{% if packages_section %}{% with s=packages_section %}
+<section id="packages" class="packages" aria-labelledby="packages-title" lang="{{ lang }}" dir="{{ dir }}">
+  <div class="container pk-container">
+    <p class="pk-eyebrow">{{ s.eyebrow }}</p>
+    <h2 id="packages-title" class="pk-title">{{ s.heading }}</h2>
+    <p class="pk-subtitle">{{ s.subtitle }}</p>
+
+    <div class="pk-slider" data-mode="slider" data-position="{{ s.position_template }}">
+      <button type="button" class="pk-arrow pk-prev" aria-label="{{ ui.pk_prev }}" hidden>
+        <svg class="pk-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <ul id="pk-track" class="pk-track" role="region" aria-label="{{ ui.pk_slider_label }}" tabindex="0">
+        {% for c in s.cards %}{% include "partials/package_card.html" %}{% endfor %}
+      </ul>
+      <button type="button" class="pk-arrow pk-next" aria-label="{{ ui.pk_next }}" hidden>
+        <svg class="pk-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <p class="visually-hidden" id="pk-status" aria-live="polite"></p>
     </div>
+
+    <button type="button" class="pk-viewall" aria-expanded="false" aria-controls="pk-track" data-more="{{ ui.pk_view_all }}" data-less="{{ ui.pk_show_less }}" hidden>
+      <span class="pk-viewall-label">{{ ui.pk_view_all }}</span>
+      <svg class="pk-viewall-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
   </div>
+  {% include "partials/package_modal.html" %}
 </section>
+{% endwith %}{% endif %}

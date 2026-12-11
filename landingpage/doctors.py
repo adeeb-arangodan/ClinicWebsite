@@ -18,8 +18,7 @@ logger = logging.getLogger(__name__)
 
 CACHE_SECONDS = 3600
 MISSING = object()
-TEXT_FIELDS = ('eyebrow', 'heading', 'subtitle', 'schedule_label', 'disclaimer',
-               'on_duty_label', 'enquire_label', 'details_label')
+DETAIL_PAGES_ENABLED = False  # flip once the doctor detail pages exist; until then "More details" opens WhatsApp
 EXPIRED_DAYS_KEPT = 2
 
 
@@ -85,9 +84,7 @@ def _doctor(d, ar):
 
 def _settings(ar):
     s = DoctorsSettings.get_solo()
-    texts = {f: (ar and getattr(s, f'{f}_ar')) or getattr(s, f'{f}_en') for f in TEXT_FIELDS}
-    return {'texts': texts, 'rollover': s.schedule_rollover, 'week_starts_on': s.week_starts_on,
-            'detail_pages': s.detail_pages_enabled}
+    return {'rollover': s.schedule_rollover, 'week_starts_on': s.week_starts_on, 'whatsapp': s.enquiry_whatsapp or ''}
 
 
 def _load_raw(lang, now):
@@ -115,13 +112,13 @@ def _card(doc, raw, ui, today, index, lang):
     times = schedule.format_slots(result.slots, lang) if result.state == schedule.WORKING else []
     status = {schedule.OFF: ui['off_today'], schedule.NOT_SCHEDULED: ui['not_scheduled'],
               schedule.UNKNOWN: ui['unknown_schedule']}.get(result.state, '')
-    number = doc['number'] or raw['default_number']
+    number = doc['number'] or raw['settings']['whatsapp'] or raw['default_number']
     enquire = details = None
     if number:
         message = (ui['doctor_wa_message'].replace('{doctor}', doc['name'])
                    .replace('{department}', doc['dept_label']).replace('{speciality}', doc['speciality']))
         enquire = build_wa_link(number, message)
-    if raw['settings']['detail_pages']:
+    if DETAIL_PAGES_ENABLED:
         details, details_external = f"{'/ar' if lang == 'ar' else ''}/doctors/{doc['slug']}/", False
     else:
         details, details_external = enquire, True
@@ -162,7 +159,6 @@ def get_doctors_section(lang, ui, now=None):
 
     settings_ = raw['settings']
     today = schedule.schedule_date(now, settings_['rollover'])
-    texts = settings_['texts']
     cards = [_card(d, raw, ui, today, i, lang) for i, d in enumerate(raw['doctors'])]
     chips, seen = [], set()
     for d in sorted(raw['doctors'], key=lambda d: d['dept_order']):
@@ -170,14 +166,14 @@ def get_doctors_section(lang, ui, now=None):
             seen.add(d['dept_slug'])
             chips.append({'slug': d['dept_slug'], 'label': d['dept_label']})
     return {
-        'eyebrow': texts['eyebrow'] or ui['doctors_eyebrow'],
-        'heading': texts['heading'] or ui['doctors_heading'],
-        'subtitle': texts['subtitle'] or ui['doctors_subtitle'],
-        'schedule_label': texts['schedule_label'] or ui['schedule_label'],
-        'disclaimer': texts['disclaimer'] or ui['schedule_disclaimer'],
-        'on_duty_label': texts['on_duty_label'] or ui['on_duty'],
-        'enquire_label': texts['enquire_label'] or ui['doctor_enquire'],
-        'details_label': texts['details_label'] or ui['doctor_details'],
+        'eyebrow': ui['doctors_eyebrow'],
+        'heading': ui['doctors_heading'],
+        'subtitle': ui['doctors_subtitle'],
+        'schedule_label': ui['schedule_label'],
+        'disclaimer': ui['schedule_disclaimer'],
+        'on_duty_label': ui['on_duty'],
+        'enquire_label': ui['doctor_enquire'],
+        'details_label': ui['doctor_details'],
         'chips': chips,
         'cards': cards,
         'schedule_date': today,
