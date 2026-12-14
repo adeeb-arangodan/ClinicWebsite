@@ -2,6 +2,7 @@
   <div class="pk-card-top">
     <span class="pk-num" aria-hidden="true">{{ c.num }}</span>
     {% if c.badge %}<span class="pk-label">{{ c.badge }}</span>{% endif %}
+    <svg class="pk-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.6a4.5 4.5 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/><path d="M7 12h2.5l1.5-2.5 2 5 1.5-2.5H17"/></svg>
   </div>
   <h3 class="pk-card-title">{{ c.title }}</h3>
   {% if c.subtitle %}<p class="pk-sub">{{ c.subtitle }}</p>{% endif %}
@@ -28,7 +29,7 @@
   </div>
 
   <div class="pk-actions">
-    {% if c.wa_href %}<a class="pk-btn pk-btn-primary pk-enquire" href="{{ c.wa_href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ c.enquire_aria }}">{{ ui.pk_enquire }}<span class="visually-hidden"> {{ ui.pk_opens_whatsapp }}</span><svg class="pk-btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 10.5l7-7M4.5 3.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endif %}
+    {% if c.wa_href %}<a class="pk-btn pk-btn-primary pk-enquire" href="{{ c.wa_href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ c.enquire_aria }}"><svg class="pk-wa-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5h16v11H10l-5 4v-4H4z"/></svg>{{ ui.pk_enquire }}<span class="visually-hidden"> {{ ui.pk_opens_whatsapp }}</span></a>{% endif %}
     
     <div class="pk-actions-row">
       <button type="button" class="pk-btn pk-btn-outline pk-view" data-bs-toggle="modal" data-bs-target="#pk-modal" aria-label="{{ c.view_aria }}">{{ ui.pk_view }}</button>

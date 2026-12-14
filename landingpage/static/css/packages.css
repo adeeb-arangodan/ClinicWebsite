@@ -22,7 +22,12 @@
   --pk-dir: 1;
   --pk-flip: 1;
   padding-block: 40px;
-  background: var(--pk-bg);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(520px 320px at 92% 8%, rgba(11, 138, 106, 0.10), transparent 70%),
+    radial-gradient(560px 360px at 4% 96%, rgba(11, 127, 154, 0.12), transparent 70%),
+    var(--pk-bg);
   color: var(--pk-ink);
 }
 .packages[dir="rtl"] { --pk-dir: -1; --pk-flip: -1; }
@@ -43,7 +48,7 @@
 }
 .pk-eyebrow::before { content: ""; inline-size: 18px; block-size: 2px; background: currentColor; }
 .packages[lang="ar"] .pk-eyebrow { letter-spacing: 0; text-transform: none; }
-.pk-title { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--pk-ink); }
+.pk-title { margin: 0 0 8px; background: linear-gradient(100deg, #0b2f4a 30%, #0b7f9a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-block-end: 0.08em; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--pk-ink); }
 .packages[lang="ar"] .pk-title { letter-spacing: 0; }
 .pk-subtitle { margin: 0 0 24px; max-inline-size: 46rem; color: var(--pk-muted); }
 
@@ -73,10 +78,27 @@
   scroll-snap-align: start;
   background: var(--pk-card-bg);
   border-radius: var(--pk-card-radius);
+  border: 1px solid rgba(11, 92, 107, 0.08);
   box-shadow: var(--pk-card-shadow);
   color: var(--pk-ink);
   transition: transform var(--pk-transition) ease-out, box-shadow var(--pk-transition) ease-out, color var(--pk-glide) var(--pk-ease);
 }
+/* soft glow in the corner of every card */
+.pk-card::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -60px;
+  inset-inline-end: -60px;
+  inline-size: 200px;
+  block-size: 200px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(11, 138, 106, 0.14), transparent 68%);
+  pointer-events: none;
+}
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card)::after { background: radial-gradient(circle, rgba(143, 240, 210, 0.28), transparent 68%); }
+.pk-icon { margin-inline-start: auto; color: var(--pk-eyebrow); opacity: 0.55; transition: color var(--pk-glide) var(--pk-ease); }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-icon { color: #8ff0d2; opacity: 0.8; }
 .pk-card:hover { transform: translateY(-4px); box-shadow: var(--pk-card-shadow-hover); }
 /* The active (dark) look is a layer that fades in, because a gradient cannot be transitioned directly. */
 .pk-card::before {
@@ -89,8 +111,8 @@
   opacity: 0;
   transition: opacity var(--pk-glide) var(--pk-ease);
 }
-.pk-slider[data-mode="slider"] .pk-card.is-active { color: #fff; }
-.pk-slider[data-mode="slider"] .pk-card.is-active::before { opacity: 1; }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) { color: #fff; }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card)::before { opacity: 1; }
 
 .pk-card-top { display: flex; align-items: center; gap: 10px; }
 .pk-num {
@@ -114,19 +136,32 @@
   font-weight: 700;
   transition: background-color var(--pk-glide) var(--pk-ease), color var(--pk-glide) var(--pk-ease);
 }
-.pk-card-title { margin: 6px 0 0; font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+.pk-card-title { margin: 8px 0 0; font-size: 1.7rem; font-weight: 800; line-height: 1.2; }
 .pk-sub { margin: 0; color: var(--pk-muted); transition: color var(--pk-glide) var(--pk-ease); }
 
 .pk-tests { display: grid; gap: 8px; align-content: start; margin: 8px 0 0; padding: 0; list-style: none; }
+/* The test list sits on a tinted panel */
+.pk-tests { padding: 14px 16px; border-radius: 16px; background: rgba(11, 92, 107, 0.05); transition: background-color var(--pk-glide) var(--pk-ease); }
+.pk-tests li + li { padding-block-start: 8px; border-block-start: 1px dashed rgba(11, 92, 107, 0.14); }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-tests { background: rgba(255, 255, 255, 0.08); }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-tests li + li { border-color: rgba(255, 255, 255, 0.16); }
+.pk-check { inline-size: 18px; block-size: 18px; padding: 2px; border-radius: 50%; background: rgba(10, 122, 102, 0.14); box-sizing: border-box; }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-check { background: rgba(143, 240, 210, 0.2); }
+.pk-tests[tabindex]::-webkit-scrollbar { inline-size: 6px; }
+.pk-tests[tabindex]::-webkit-scrollbar-button { display: none; }
+.pk-tests[tabindex]::-webkit-scrollbar-track { background: transparent; }
+.pk-tests[tabindex]::-webkit-scrollbar-thumb { background: rgba(11, 92, 107, 0.35); border-radius: 99px; }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-tests[tabindex]::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.4); }
 /* Long lists scroll inside the card (6 or more tests) so every card keeps a similar height. */
 .pk-tests[tabindex] { max-block-size: 11.5rem; overflow-y: auto; padding-inline-end: 8px; scrollbar-width: thin; scrollbar-color: currentColor transparent; overscroll-behavior: contain; }
 .pk-tests[tabindex]:focus-visible { outline: 2px solid var(--pk-eyebrow); outline-offset: 4px; border-radius: 6px; }
 .pk-tests li { display: flex; align-items: flex-start; gap: 10px; }
 .pk-check { flex: none; margin-block-start: 4px; color: var(--pk-badge-ink); transition: color var(--pk-glide) var(--pk-ease); }
 
-.pk-price-block { margin-block: auto 0; padding-block-start: 8px; }
+.pk-price-block { margin-block: auto 0; padding-block-start: 14px; border-block-start: 1px solid rgba(11, 92, 107, 0.1); }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-price-block { border-color: rgba(255, 255, 255, 0.16); }
 .pk-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-weight: 800; }
-.pk-offer { font-size: 1.9rem; line-height: 1.1; text-decoration: none; }
+.pk-offer { font-size: 2.1rem; letter-spacing: -0.01em; line-height: 1.1; text-decoration: none; }
 .pk-actual { font-size: 1.1rem; font-weight: 600; color: var(--pk-muted); transition: color var(--pk-glide) var(--pk-ease); }
 .pk-price-none { font-size: 1rem; font-weight: 600; color: var(--pk-muted); }
 .pk-save {
@@ -142,10 +177,10 @@
 }
 .pk-ends { margin: 6px 0 0; color: var(--pk-muted); font-size: 0.9rem; transition: color var(--pk-glide) var(--pk-ease); }
 
-/* Active (dark) card colours */
-.pk-slider[data-mode="slider"] .pk-card.is-active :is(.pk-sub, .pk-actual, .pk-ends, .pk-price-none) { color: rgba(255, 255, 255, 0.78); }
-.pk-slider[data-mode="slider"] .pk-card.is-active :is(.pk-num, .pk-label, .pk-save) { background: rgba(255, 255, 255, 0.16); color: #fff; }
-.pk-slider[data-mode="slider"] .pk-card.is-active .pk-check { color: #8ff0d2; }
+/* Active (dark) card colours: the leading card in the slider, every card once View all is opened */
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) :is(.pk-sub, .pk-actual, .pk-ends, .pk-price-none) { color: rgba(255, 255, 255, 0.78); }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) :is(.pk-num, .pk-label, .pk-save) { background: rgba(255, 255, 255, 0.16); color: #fff; }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-check { color: #8ff0d2; }
 
 /* Buttons: Enquire full width, View and Navigate side by side below */
 .pk-actions { display: grid; gap: 10px; margin-block-start: 14px; }
@@ -167,18 +202,19 @@
   transition: transform var(--pk-transition) ease-out, box-shadow var(--pk-transition) ease-out,
               background-color var(--pk-glide) var(--pk-ease), color var(--pk-glide) var(--pk-ease), border-color var(--pk-glide) var(--pk-ease);
 }
-.pk-btn-primary { background: var(--pk-btn-grad); color: #fff; box-shadow: 0 8px 18px rgba(11, 127, 154, 0.3); }
+.pk-btn-primary { background: var(--pk-btn-grad); color: #fff; box-shadow: 0 10px 22px rgba(11, 138, 106, 0.35); }
 .pk-btn-outline { background: transparent; border-color: var(--pk-teal); color: var(--pk-teal); }
 .pk-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(13, 42, 53, 0.16); }
 .pk-btn-primary:hover { color: #fff; }
 .pk-btn-outline:hover { background: var(--pk-teal); color: #fff; }
+.pk-wa-icon { flex: none; }
 .pk-btn-icon { flex: none; transform: scaleX(var(--pk-flip)); transition: transform var(--pk-transition) ease-out; }
 .pk-btn:hover .pk-btn-icon { transform: translate(calc(2px * var(--pk-dir)), -2px) scaleX(var(--pk-flip)); }
-.pk-slider[data-mode="slider"] .pk-card.is-active .pk-btn-primary { background: #fff; color: #0a3050; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25); }
-.pk-slider[data-mode="slider"] .pk-card.is-active .pk-btn-outline { border-color: rgba(255, 255, 255, 0.7); color: #fff; }
-.pk-slider[data-mode="slider"] .pk-card.is-active .pk-btn-outline:hover { background: #fff; color: #0a3050; }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-btn-primary { background: #fff; color: #0a3050; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25); }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-btn-outline { border-color: rgba(255, 255, 255, 0.7); color: #fff; }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-btn-outline:hover { background: #fff; color: #0a3050; }
 .pk-btn:focus-visible, .pk-arrow:focus-visible, .pk-viewall:focus-visible { outline: 3px solid var(--pk-eyebrow); outline-offset: 3px; }
-.pk-slider[data-mode="slider"] .pk-card.is-active .pk-btn:focus-visible { outline-color: #8ff0d2; }
+:is(.pk-slider[data-mode="slider"] .pk-card.is-active, .pk-slider[data-mode="grid"] .pk-card) .pk-btn:focus-visible { outline-color: #8ff0d2; }
 
 /* Arrows (shown by script) */
 .pk-arrow {
