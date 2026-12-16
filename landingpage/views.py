@@ -18,16 +18,16 @@ from .serviceenquiry import get_service_section
 SITE = {
     'name': 'Safa Makkah Polyclinic 2',
     'brand_name': 'Safa Makkah Polyclinic - 2',
-    'city': 'Makkah',
+    'city': 'Riyadh',
     'country': 'Saudi Arabia',
     'country_code': 'SA',
     'street': 'TODO Street Address',
-    'region': 'Makkah Province',
+    'region': 'Riyadh Province',
     'postal_code': '00000',
     'phone': '+966 56 633 1262',
     'phone_href': '+966566331262',
     'email': 'info@example.com',
-    'geo': {'lat': '21.4225', 'lng': '39.8262'},
+    'geo': {'lat': '24.7136', 'lng': '46.6753'},  # TODO: placeholder (Riyadh centre); use the exact clinic location
     'hours': [
         {'label': 'Saturday - Thursday', 'text': '9:00 AM - 11:00 PM',
          'days': ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
@@ -36,8 +36,8 @@ SITE = {
          'days': ['Friday'], 'opens': '16:00', 'closes': '23:00'},
     ],
     'gbp_url': 'https://www.google.com/maps?cid=TODO',
-    'map_embed_url': 'https://www.google.com/maps?q=21.4225,39.8262&output=embed',
-    'directions_url': 'https://www.google.com/maps/dir/?api=1&destination=21.4225,39.8262',
+    'map_embed_url': 'https://www.google.com/maps?q=24.7136,46.6753&output=embed',
+    'directions_url': 'https://www.google.com/maps/dir/?api=1&destination=24.7136,46.6753',
     'social': [
         {'name': 'Facebook', 'url': '#'},
         {'name': 'Instagram', 'url': '#'},
@@ -60,16 +60,16 @@ SITE = {
         {'q': 'What are the clinic opening hours?', 'a': 'TODO: Safa Makkah Polyclinic 2 is open Saturday to Thursday and on Friday evenings. Confirm the exact hours in the footer and contact section before publishing.'},
         {'q': 'Do I need an appointment to see a doctor?', 'a': 'TODO: explain whether walk-ins are accepted and how patients can book by phone.'},
         {'q': 'Which insurance providers do you accept?', 'a': 'TODO: list accepted insurers and explain how claims and pre-approvals work at the clinic.'},
-        {'q': 'Where is the clinic located in Makkah?', 'a': 'TODO: describe the location, nearby landmarks and parking so patients can find the clinic easily.'},
+        {'q': 'Where is the clinic located in Riyadh?', 'a': 'TODO: describe the location, nearby landmarks and parking so patients can find the clinic easily.'},
         {'q': 'Do you offer health check-up packages?', 'a': 'TODO: describe the available packages, what each includes and how long results take.'},
         {'q': 'Are Arabic and English speaking doctors available?', 'a': 'TODO: list the languages spoken by the medical team.'},
     ],
 }
 
 PAGE = {
-    'title': 'Polyclinic in Makkah | Safa Makkah Polyclinic 2',
-    'description': 'Safa Makkah Polyclinic 2: doctors, dental, pediatrics and health check-ups in Makkah. Insurance accepted. Call or visit us today.',
-    'h1': 'Safa Makkah Polyclinic 2: trusted polyclinic and family doctors in Makkah',
+    'title': 'Polyclinic in Riyadh | Safa Makkah Polyclinic 2',
+    'description': 'Safa Makkah Polyclinic 2: doctors, dental, pediatrics and health check-ups in Riyadh. Insurance accepted. Call or visit us today.',
+    'h1': 'Safa Makkah Polyclinic 2: trusted polyclinic and family doctors in Riyadh',
 }
 
 

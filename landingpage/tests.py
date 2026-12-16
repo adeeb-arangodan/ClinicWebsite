@@ -22,7 +22,7 @@ def make_slots(**overrides):
     rows = {
         'packages': {},
         'hours': {'value': '6 AM - 11 PM, every day', 'value_ar': 'من 6 صباحًا إلى 11 مساءً'},
-        'location': {'value': 'Makkah'},
+        'location': {'value': 'Riyadh'},
         'phone': {'value': '+966 56 633 1262'},
         'email': {'value': 'info@example.com'},
     }
@@ -133,10 +133,10 @@ class InfoStripTests(TestCase):
         bad_link = InfoSlot(key='phone', value='056 633 1262', link_href='https://example.com')
         with self.assertRaises(ValidationError):
             bad_link.clean()
-        http_link = InfoSlot(key='location', value='Makkah', link_href='http://maps.example.com')
+        http_link = InfoSlot(key='location', value='Riyadh', link_href='http://maps.example.com')
         with self.assertRaises(ValidationError):
             http_link.clean()
-        InfoSlot(key='location', value='Makkah', link_href='https://maps.example.com').clean()
+        InfoSlot(key='location', value='Riyadh', link_href='https://maps.example.com').clean()
         with self.assertRaises(ValidationError):
             InfoSlot(key='email', value='not-an-email').clean()
         with self.assertRaises(ValidationError):

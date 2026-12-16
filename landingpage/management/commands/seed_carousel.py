@@ -9,21 +9,21 @@ from landingpage.views import PAGE
 SRC = Path(__file__).resolve().parents[2] / 'static' / 'img' / 'carousel'
 
 ARABIC_SEO = {
-    'title_ar': 'عيادات صفا مكة 2 | مجمع عيادات في مكة المكرمة',
-    'description_ar': 'عيادات صفا مكة 2: أطباء وأسنان وأطفال وفحوصات طبية شاملة في مكة المكرمة. نقبل التأمين الطبي. اتصل بنا أو زرنا اليوم.',
-    'h1_ar': 'عيادات صفا مكة 2: مجمع عيادات وأطباء عائلة موثوقون في مكة المكرمة',
+    'title_ar': 'عيادات صفا مكة 2 | مجمع عيادات في الرياض',
+    'description_ar': 'عيادات صفا مكة 2: أطباء وأسنان وأطفال وفحوصات طبية شاملة في الرياض. نقبل التأمين الطبي. اتصل بنا أو زرنا اليوم.',
+    'h1_ar': 'عيادات صفا مكة 2: مجمع عيادات وأطباء عائلة موثوقون في الرياض',
 }
 
 SLIDES = [
     {'slug': 'family-healthcare-makkah',
-     'alt': 'Comprehensive Healthcare Under One Roof - multi-specialty consultations, laboratory, imaging and pharmacy at Safa Makkah Polyclinic 2 in Makkah',
-     'alt_ar': 'رعاية صحية شاملة تحت سقف واحد - استشارات متعددة التخصصات ومختبر وأشعة وصيدلية في عيادات صفا مكة بمكة المكرمة'},
+     'alt': 'Comprehensive Healthcare Under One Roof - multi-specialty consultations, laboratory, imaging and pharmacy at Safa Makkah Polyclinic 2 in Riyadh',
+     'alt_ar': 'رعاية صحية شاملة تحت سقف واحد - استشارات متعددة التخصصات ومختبر وأشعة وصيدلية في عيادات صفا مكة في الرياض'},
     {'slug': 'iqama-baladiya-medical-center-makkah',
-     'alt': 'Iqama and Baladiya Medical Center - complete medical fitness services in Makkah at Safa Makkah Polyclinic 2',
-     'alt_ar': 'مركز الإقامة والبلدية الطبي - خدمات الفحوصات الطبية الشاملة في مكة المكرمة لدى عيادات صفا مكة'},
+     'alt': 'Iqama and Baladiya Medical Center - complete medical fitness services in Riyadh at Safa Makkah Polyclinic 2',
+     'alt_ar': 'مركز الإقامة والبلدية الطبي - خدمات الفحوصات الطبية الشاملة في الرياض لدى عيادات صفا مكة'},
     {'slug': 'senior-doctors-makkah',
-     'alt': 'Well Experienced Senior Doctors with 20+ years of experience - orthopedics, internal medicine, dental care and general practice in Makkah',
-     'alt_ar': 'أطباء استشاريون ذوو خبرة عالية - جراحة العظام والطب الباطني وطب الأسنان والرعاية الطبية العامة في مكة المكرمة'},
+     'alt': 'Well Experienced Senior Doctors with 20+ years of experience - orthopedics, internal medicine, dental care and general practice in Riyadh',
+     'alt_ar': 'أطباء استشاريون ذوو خبرة عالية - جراحة العظام والطب الباطني وطب الأسنان والرعاية الطبية العامة في الرياض'},
 ]
 
 
