@@ -1,25 +1,25 @@
 {% if packages_section %}{% with s=packages_section %}
-<section id="packages" class="packages" aria-labelledby="packages-title" lang="{{ lang }}" dir="{{ dir }}">
+<section id="packages" class="packages" data-slider data-autoplay="1" aria-labelledby="packages-title" lang="{{ lang }}" dir="{{ dir }}">
   <div class="container pk-container">
     <p class="pk-eyebrow">{{ s.eyebrow }}</p>
     <h2 id="packages-title" class="pk-title">{{ s.heading }}</h2>
     <p class="pk-subtitle">{{ s.subtitle }}</p>
 
     <div class="pk-slider" data-mode="slider" data-position="{{ s.position_template }}">
-      <button type="button" class="pk-arrow pk-prev" aria-label="{{ ui.pk_prev }}" hidden>
+      <button type="button" class="pk-arrow pk-prev" data-prev aria-label="{{ ui.pk_prev }}" hidden>
         <svg class="pk-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
-      <ul id="pk-track" class="pk-track" role="region" aria-label="{{ ui.pk_slider_label }}" tabindex="0">
+      <ul id="pk-track" class="pk-track" data-track role="region" aria-label="{{ ui.pk_slider_label }}" tabindex="0">
         {% for c in s.cards %}{% include "partials/package_card.html" %}{% endfor %}
       </ul>
-      <button type="button" class="pk-arrow pk-next" aria-label="{{ ui.pk_next }}" hidden>
+      <button type="button" class="pk-arrow pk-next" data-next aria-label="{{ ui.pk_next }}" hidden>
         <svg class="pk-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
       </button>
-      <p class="visually-hidden" id="pk-status" aria-live="polite"></p>
+      <p class="visually-hidden" id="pk-status" data-status aria-live="polite"></p>
     </div>
 
-    <button type="button" class="pk-viewall" aria-expanded="false" aria-controls="pk-track" data-more="{{ ui.pk_view_all }}" data-less="{{ ui.pk_show_less }}" hidden>
-      <span class="pk-viewall-label">{{ ui.pk_view_all }}</span>
+    <button type="button" class="pk-viewall" data-viewall aria-expanded="false" aria-controls="pk-track" data-more="{{ ui.pk_view_all }}" data-less="{{ ui.pk_show_less }}" hidden>
+      <span class="pk-viewall-label" data-viewall-label>{{ ui.pk_view_all }}</span>
       <svg class="pk-viewall-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>
     </button>
   </div>

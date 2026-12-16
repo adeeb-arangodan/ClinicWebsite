@@ -60,10 +60,40 @@ class DoctorScheduleSlotInline(admin.TabularInline):
 
 @admin.register(Department)
 class DepartmentAdmin(admin.ModelAdmin):
-    list_display = ('name_en', 'name_ar', 'sort_order', 'is_active')
-    list_editable = ('sort_order', 'is_active')
+    list_display = ('name_en', 'name_ar', 'icon', 'accent', 'show_in_services', 'has_details', 'is_active', 'sort_order')
+    list_editable = ('show_in_services', 'is_active', 'sort_order')
     prepopulated_fields = {'slug': ('name_en',)}
     search_fields = ('name_en', 'name_ar')
+    readonly_fields = ('image_preview',)
+    fieldsets = (
+        ('Names', {'fields': (('name_en', 'name_ar'), 'slug')}),
+        ('Card on the home page', {
+            'description': 'The department name and the main description are what the card shows.',
+            'fields': ('main_description_en', 'main_description_ar')}),
+        ('Look', {'fields': (('icon', 'accent'),)}),
+        ('Contact', {'fields': ('whatsapp_number',)}),
+        ('Department page (coming later)', {
+            'description': 'Stored for the department page we will build later. None of this is shown on the website yet.',
+            'fields': ('sub_description_en', 'sub_description_ar', 'image', 'image_preview', ('image_alt_en', 'image_alt_ar'))}),
+        ('Visibility', {'fields': ('show_in_services', 'is_active', 'sort_order')}),
+    )
+
+    @admin.display(description='details', boolean=True)
+    def has_details(self, obj):
+        return bool(obj.sub_description_en or obj.sub_description_ar)
+
+    @admin.display(description='current image')
+    def image_preview(self, obj):
+        urls = obj.image_urls() if obj and obj.pk else None
+        if not urls:
+            return '-'
+        return format_html('<img src="{}" width="240" style="border-radius:8px" alt="">', urls['jpg_small'])
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if db_field.name in ('sub_description_en', 'sub_description_ar'):
+            field.widget.attrs.update(rows=12, style='width:90%')
+        return field
 
     def has_delete_permission(self, request, obj=None):
         return request.user.is_superuser

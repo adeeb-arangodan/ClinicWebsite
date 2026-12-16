@@ -1,0 +1,6 @@
+<li class="dp-card dp-accent-{{ c.accent }}" data-card data-department="{{ c.slug }}">
+  <span class="dp-icon">{% include "partials/dp_icon.html" %}</span>
+  <h3 class="dp-card-title">{{ c.name }}</h3>
+  <p class="dp-card-text">{{ c.text }}</p>
+  {% if c.url %}<a class="dp-more" href="{{ c.url }}" aria-label="{{ c.more_aria }}"><span>{{ ui.dp_more }}</span><svg class="dp-more-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>{% endif %}
+</li>

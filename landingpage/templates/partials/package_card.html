@@ -1,4 +1,4 @@
-<li class="pk-card{% if forloop.first %} is-active{% endif %}" data-package-slug="{{ c.slug }}" data-title="{{ c.title }}"{% if c.flyer %} data-ad-src="{{ c.flyer.webp_large }}" data-ad-alt="{{ c.flyer_alt }}"{% endif %}>
+<li class="pk-card{% if forloop.first %} is-active{% endif %}" data-card data-package-slug="{{ c.slug }}" data-title="{{ c.title }}"{% if c.flyer %} data-ad-src="{{ c.flyer.webp_large }}" data-ad-alt="{{ c.flyer_alt }}"{% endif %}>
   <div class="pk-card-top">
     <span class="pk-num" aria-hidden="true">{{ c.num }}</span>
     {% if c.badge %}<span class="pk-label">{{ c.badge }}</span>{% endif %}

@@ -1,0 +1,27 @@
+{% if departments_section %}{% with s=departments_section %}
+<section id="services" class="dp-section" aria-labelledby="services-title" lang="{{ lang }}" dir="{{ dir }}" data-slider>
+  <div class="container dp-container">
+    <p class="dp-eyebrow">{{ s.eyebrow }}</p>
+    <h2 id="services-title" class="dp-title">{{ s.heading }}</h2>
+    <p class="dp-subtitle">{{ s.subtitle }}</p>
+
+    <div class="dp-slider" data-mode="slider" data-position="{{ s.position_template }}">
+      <button type="button" class="dp-arrow dp-prev" data-prev aria-label="{{ ui.dp_prev }}" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <ul id="dp-track" class="dp-track" data-track role="region" aria-label="{{ ui.dp_slider_label }}" tabindex="0">
+        {% for c in s.cards %}{% include "partials/department_card.html" %}{% endfor %}
+      </ul>
+      <button type="button" class="dp-arrow dp-next" data-next aria-label="{{ ui.dp_next }}" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <p class="visually-hidden" id="dp-status" data-status aria-live="polite"></p>
+    </div>
+
+    <button type="button" class="dp-viewall" data-viewall aria-expanded="false" aria-controls="dp-track" data-more="{{ ui.dp_view_all }}" data-less="{{ ui.dp_show_less }}" hidden>
+      <span class="dp-viewall-label" data-viewall-label>{{ ui.dp_view_all }}</span>
+      <svg class="dp-viewall-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+  </div>
+</section>
+{% endwith %}{% endif %}

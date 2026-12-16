@@ -7,6 +7,7 @@ from django.shortcuts import render
 
 from .doctors import get_doctors_section
 from .insurance import get_insurance_section
+from .departments import get_departments_section
 from .packages import get_packages_section
 from .infostrip import get_info_slots
 from .models import PageSeo
@@ -42,14 +43,6 @@ SITE = {
         {'name': 'Facebook', 'url': '#'},
         {'name': 'Instagram', 'url': '#'},
         {'name': 'X (Twitter)', 'url': '#'},
-    ],
-    'services': [
-        {'name': 'General Medicine', 'text': 'TODO: describe general medicine and family doctor consultations at the clinic in Makkah.'},
-        {'name': 'Pediatrics', 'text': 'TODO: describe pediatric care, vaccinations and child health checks in Makkah.'},
-        {'name': 'Dentistry', 'text': 'TODO: describe dental check-ups, fillings and cosmetic dentistry in Makkah.'},
-        {'name': 'Dermatology', 'text': 'TODO: describe skin, hair and nail treatments offered in Makkah.'},
-        {'name': 'Obstetrics and Gynecology', 'text': 'TODO: describe womens health, antenatal and gynecology services in Makkah.'},
-        {'name': 'Laboratory and Radiology', 'text': 'TODO: describe in-house lab tests and imaging services in Makkah.'},
     ],
     'testimonials': [
         {'quote': 'TODO: real patient review goes here.', 'author': 'TODO Patient A'},
@@ -185,6 +178,17 @@ UI = {
         'insurance_view_all': 'View all insurers',
         'insurance_logo_alt': '{name} insurance logo',
         'insurance_wa_message': 'Hello, I would like to check whether my insurance provider and the required service are covered.',
+        'dp_eyebrow': 'What we offer',
+        'dp_heading': 'Our Medical Services',
+        'dp_subtitle': 'From everyday consultations to medical certificates, diagnostic services and pharmacy support, Safa Makkah Polyclinic 2 in Riyadh makes your visit simpler.',
+        'dp_more': 'More details',
+        'dp_more_aria': 'More details about {name}',
+        'dp_view_all': 'View all',
+        'dp_show_less': 'Show less',
+        'dp_slider_label': 'Our medical services',
+        'dp_prev': 'Previous services',
+        'dp_next': 'Next services',
+        'dp_position': 'Showing services {from} to {to} of {total}',
         'pk_eyebrow': 'Health checkup packages',
         'pk_heading': 'Make time for your health.',
         'pk_subtitle': 'Choose a package, then ask our team to confirm what it includes and when to visit.',
@@ -265,6 +269,17 @@ UI = {
         'insurance_view_all': 'عرض كل الشركات',
         'insurance_logo_alt': 'شعار تأمين {name}',
         'insurance_wa_message': 'مرحباً، أود التحقق مما إذا كانت شركة التأمين الخاصة بي والخدمة المطلوبة مشمولة.',
+        'dp_eyebrow': 'ما نقدمه',
+        'dp_heading': 'خدماتنا الطبية',
+        'dp_subtitle': 'من الاستشارات اليومية إلى الشهادات الطبية والخدمات التشخيصية والصيدلية، تجعل عيادات صفا مكة 2 في الرياض زيارتك أسهل.',
+        'dp_more': 'مزيد من التفاصيل',
+        'dp_more_aria': 'مزيد من التفاصيل عن {name}',
+        'dp_view_all': 'عرض الكل',
+        'dp_show_less': 'عرض أقل',
+        'dp_slider_label': 'خدماتنا الطبية',
+        'dp_prev': 'الخدمات السابقة',
+        'dp_next': 'الخدمات التالية',
+        'dp_position': 'عرض الخدمات {from} إلى {to} من {total}',
         'pk_eyebrow': 'باقات الفحص الصحي',
         'pk_heading': 'خصّص وقتاً لصحتك.',
         'pk_subtitle': 'اختر الباقة، ثم اسأل فريقنا للتأكد من محتوياتها وموعد الزيارة.',
@@ -331,6 +346,7 @@ def index(request, lang='en'):
         'service_section': get_service_section(lang, UI[lang]),
         'doctors_section': doctors_section,
         'insurance_section': get_insurance_section(lang, UI[lang]),
+        'departments_section': get_departments_section(lang, UI[lang]),
         'packages_section': get_packages_section(lang, UI[lang]),
         'ui': UI[lang],
         'base_url': base_url,

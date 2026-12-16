@@ -1015,3 +1015,217 @@ class PackagesAdminTests(TestCase):
     def test_seed_is_inactive_placeholders(self):
         self.assertEqual(HealthPackage.objects.filter(is_active=True).count(), 0)
         self.assertEqual(HealthPackage.objects.count(), 5)
+
+
+# ---------------------------------------------------------------- Departments ("Our Medical Services")
+from . import departments as departments_module  # noqa: E402
+from .departments import get_departments_section  # noqa: E402
+
+DP_MEDIA = Path(tempfile.mkdtemp(prefix='dp-media-'))
+
+
+@override_settings(MEDIA_ROOT=DP_MEDIA)
+class DepartmentsSectionTests(TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        shutil.rmtree(DP_MEDIA, ignore_errors=True)
+
+    def setUp(self):
+        cache.clear()
+
+    def card_names(self, lang='en'):
+        s = get_departments_section(lang, UI[lang])
+        return [c['name'] for c in s['cards']]
+
+    def test_seeded_cards_in_order_and_doctor_only_departments_hidden(self):
+        names = self.card_names()
+        self.assertEqual(names[:3], ['Urgent care & observation', 'Pharmacy & opticals', 'Laboratory & checkups'])
+        self.assertIn('Dental Health', names)
+        for hidden in ('Senior Medicine Specialist', 'General Physician', 'Pathologist'):
+            self.assertNotIn(hidden, names)
+
+    def test_heading_and_no_makkah_place_text(self):
+        for url, heading in (('/', 'Our Medical Services'), ('/ar/', 'خدماتنا الطبية')):
+            html = self.client.get(url).content.decode()
+            self.assertIn(f'>{heading}</h2>', html)
+            self.assertIn('id="services"', html)
+            self.assertNotIn('in Makkah', html)
+            self.assertNotIn('المكرمة', html)
+        self.assertIn('Riyadh', self.client.get('/').content.decode())
+
+    def test_card_shows_name_main_description_and_more_details_only(self):
+        d = Department.objects.get(slug='dental-health')
+        d.sub_description_en = 'SECRET PARAGRAPH ONE\n\nSECRET PARAGRAPH TWO'
+        d.whatsapp_number = '966511111111'
+        d.save()
+        cache.clear()
+        html = self.client.get('/').content.decode()
+        self.assertIn('Dental Health', html)
+        self.assertIn(d.main_description_en, html)
+        self.assertIn('href="/departments/dental-health/"', html)
+        self.assertIn('More details', html)
+        self.assertNotIn('SECRET PARAGRAPH', html)
+        self.assertNotIn('966511111111', html)
+        self.assertNotIn('departments/originals', html)
+
+    def test_arabic_page_uses_arabic_text_and_prefix(self):
+        html = self.client.get('/ar/').content.decode()
+        self.assertIn('href="/ar/departments/dental-health/"', html)
+        self.assertIn('مزيد من التفاصيل', html)
+        self.assertEqual(self.card_names('ar')[0], 'الرعاية العاجلة والمراقبة')
+
+    def test_more_details_link_switch(self):
+        with mock.patch.object(departments_module, 'DEPARTMENT_PAGES_ENABLED', False):
+            cache.clear()
+            html = self.client.get('/').content.decode()
+        self.assertNotIn('class="dp-more"', html)
+        self.assertNotIn('/departments/', html)
+
+    def test_accent_explicit_and_by_position(self):
+        cards = get_departments_section('en', UI['en'])['cards']
+        self.assertEqual([c['accent'] for c in cards[:4]], ['green', 'blue', 'orange', 'purple'])
+        d = Department.objects.get(slug='general-medicine')
+        d.accent = 'rose'
+        d.save()
+        cards = get_departments_section('en', UI['en'])['cards']
+        self.assertEqual(cards[3]['accent'], 'rose')
+
+    def test_all_cards_in_html_with_h3_and_slider_hooks(self):
+        s = get_departments_section('en', UI['en'])
+        html = self.client.get('/').content.decode()
+        self.assertEqual(html.count('<li class="dp-card'), s['count'])
+        self.assertEqual(html.count('class="dp-card-title"'), s['count'])
+        for hook in ('data-slider', 'data-track', 'data-prev', 'data-next', 'data-viewall'):
+            self.assertIn(hook, html)
+
+    def test_inactive_card_flag_and_cache_invalidation(self):
+        before = self.card_names()
+        d = Department.objects.get(slug='pediatrics')
+        d.show_in_services = False
+        d.save()
+        self.assertEqual(len(self.card_names()), len(before) - 1)
+        self.assertNotIn('Pediatrics', self.card_names())
+
+    def test_nothing_to_show_omits_the_section(self):
+        Department.objects.update(show_in_services=False)
+        cache.clear()
+        self.assertIsNone(get_departments_section('en', UI['en']))
+        self.assertNotIn('class="dp-section"', self.client.get('/').content.decode())
+
+    def test_database_error_omits_the_section(self):
+        cache.clear()
+        with mock.patch.object(departments_module, '_raw', side_effect=DatabaseError('boom')):
+            self.assertIsNone(get_departments_section('en', UI['en']))
+
+    def test_whatsapp_own_then_default_not_rendered(self):
+        InfoSlot.objects.filter(key='whatsapp').delete()
+        InfoSlot.objects.update_or_create(key='phone', defaults={'value': '+966 56 633 1262', 'order': 4})
+        d = Department.objects.get(slug='dental-health')
+        d.whatsapp_number = '0500000000'
+        d.save()
+        self.assertEqual(d.whatsapp_number, '966500000000')
+        cards = {c['slug']: c for c in get_departments_section('en', UI['en'])['cards']}
+        self.assertEqual(cards['dental-health']['whatsapp'], '966500000000')
+        self.assertEqual(cards['orthopedic']['whatsapp'], '966566331262')
+
+    def test_old_site_services_are_gone(self):
+        from .views import SITE
+        self.assertNotIn('services', SITE)
+        html = self.client.get('/').content.decode()
+        section = html[html.index('<section id="services"'):]
+        section = section[:section.index('</section>')]
+        self.assertNotIn('TODO', section)
+
+    def test_riyadh_location_data(self):
+        from .views import SITE
+        self.assertEqual((SITE['city'], SITE['region']), ('Riyadh', 'Riyadh Province'))
+        html = self.client.get('/').content.decode()
+        self.assertIn('"addressLocality": "Riyadh"', html)
+        self.assertIn('Polyclinic in Riyadh', html)
+
+
+@override_settings(MEDIA_ROOT=DP_MEDIA)
+class DepartmentModelTests(TestCase):
+    def dept(self, **kw):
+        base = dict(name_en='Cardiology', name_ar='القلب', main_description_en='Heart care.', main_description_ar='رعاية القلب.')
+        return Department(**{**base, **kw})
+
+    def test_card_fields_required_when_shown(self):
+        for field in ('name_ar', 'main_description_en', 'main_description_ar'):
+            with self.assertRaises(ValidationError, msg=field) as e:
+                self.dept(**{field: ''}).full_clean()
+            self.assertIn(field, e.exception.message_dict)
+        self.dept(name_ar='', main_description_en='', main_description_ar='', show_in_services=False).full_clean()
+
+    def test_slug_unique_on_collision(self):
+        a = self.dept(); a.save()
+        b = self.dept(); b.save()
+        self.assertEqual((a.slug, b.slug), ('cardiology', 'cardiology-2'))
+        a.name_en = 'Renamed'
+        a.save()
+        self.assertEqual(a.slug, 'cardiology')            # an existing slug never changes on rename
+
+    def test_whatsapp_normalised_and_rejected(self):
+        d = self.dept(whatsapp_number='050 000 0000')
+        d.full_clean()
+        self.assertEqual(d.whatsapp_number, '966500000000')
+        with self.assertRaises(ValidationError):
+            self.dept(whatsapp_number='abc').full_clean()
+
+    def test_sub_paragraphs(self):
+        d = self.dept(sub_description_en='One  line.\r\n\r\n\r\nTwo\nlines.\n\n  \n\nThree.', sub_description_ar='')
+        self.assertEqual(d.sub_paragraphs('en'), ['One line.', 'Two lines.', 'Three.'])
+        self.assertEqual(d.sub_paragraphs('ar'), ['One line.', 'Two lines.', 'Three.'])   # falls back to English
+        d.sub_description_ar = 'فقرة'
+        self.assertEqual(d.sub_paragraphs('ar'), ['فقرة'])
+        self.assertEqual(self.dept().sub_paragraphs('en'), [])
+
+    def test_image_validation_and_alt_rule(self):
+        from .models import validate_department_image
+        with self.assertRaises(ValidationError):
+            validate_department_image(SimpleUploadedFile('s.png', png_bytes((900, 600))))
+        with self.assertRaises(ValidationError):
+            validate_department_image(SimpleUploadedFile('s.png', b'not an image'))
+        validate_department_image(SimpleUploadedFile('s.png', png_bytes((1300, 600))))
+        d = self.dept()
+        d.image.save('f.png', SimpleUploadedFile('f.png', png_bytes((1300, 600))), save=False)
+        with self.assertRaises(ValidationError) as e:
+            d.full_clean()
+        self.assertIn('image_alt_en', e.exception.message_dict)
+
+    def test_image_variants_created_replaced_and_removed(self):
+        d = self.dept(image_alt_en='Cardiology room')
+        d.image.save('f.png', SimpleUploadedFile('f.png', png_bytes((1700, 900))), save=False)
+        d.save()
+        base = DP_MEDIA / 'departments' / d.slug
+        for w in (800, 1600):
+            for ext in ('webp', 'jpg'):
+                self.assertTrue(Path(f'{base}-{w}.{ext}').exists(), f'{w}.{ext}')
+        self.assertIn(f'departments/{d.slug}-1600.webp', d.image_urls()['webp_large'])
+        d.image = ''
+        d.save()
+        self.assertFalse(Path(f'{base}-800.webp').exists())
+        d.image.save('g.png', SimpleUploadedFile('g.png', png_bytes((1700, 900))), save=False)
+        d.save()
+        self.assertTrue(Path(f'{base}-800.webp').exists())
+        d.delete()
+        self.assertFalse(Path(f'{base}-800.webp').exists())
+
+
+class DepartmentAdminTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client.force_login(get_user_model().objects.create_superuser('admin', 'a@example.com', 'x'))
+
+    def test_pages_load(self):
+        d = Department.objects.get(slug='dental-health')
+        self.assertEqual(self.client.get('/admin/landingpage/department/').status_code, 200)
+        self.assertEqual(self.client.get(f'/admin/landingpage/department/{d.pk}/change/').status_code, 200)
+        self.assertEqual(self.client.get('/admin/landingpage/department/add/').status_code, 200)
+
+    def test_change_form_has_fieldsets(self):
+        d = Department.objects.get(slug='dental-health')
+        html = self.client.get(f'/admin/landingpage/department/{d.pk}/change/').content.decode()
+        for text in ('Card on the home page', 'Department page (coming later)', 'Contact', 'show_in_services', 'sub_description_en'):
+            self.assertIn(text, html)

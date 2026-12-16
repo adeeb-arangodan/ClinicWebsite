@@ -264,12 +264,72 @@ def validate_doctor_photo(f):
         raise ValidationError(f'Wrong shape ({width} x {height}). Use a portrait photo with a 4:5 ratio, ideally 1200 x 1500.')
 
 
+DEPARTMENTS_CACHE_KEYS = [f'departments_raw:{lang}' for lang in ('en', 'ar')]
+DEPARTMENT_IMAGE_WIDTHS = (800, 1600)
+DEPARTMENT_IMAGE_MAX_BYTES = 2 * 1024 * 1024
+DEPARTMENT_IMAGE_MIN_WIDTH = 1200
+DEPARTMENT_ICONS = [
+    ('heart', 'Heart'), ('sparkle', 'Sparkle'), ('person-hand', 'Person with raised hand'),
+    ('stethoscope', 'Stethoscope'), ('tooth', 'Tooth'), ('baby', 'Baby'), ('skin', 'Skin / droplet'),
+    ('pregnancy', 'Pregnancy'), ('flask', 'Laboratory flask'), ('xray', 'X-ray'), ('pill', 'Pharmacy pill'),
+    ('eye', 'Eye / optical'), ('certificate', 'Certificate'), ('ambulance', 'Ambulance'), ('calendar', 'Calendar'),
+]
+DEPARTMENT_ACCENTS = [
+    ('green', 'Green'), ('blue', 'Blue'), ('orange', 'Orange'),
+    ('purple', 'Purple'), ('rose', 'Rose'), ('teal', 'Teal'),
+]
+DEPARTMENT_ACCENT_ORDER = [k for k, _ in DEPARTMENT_ACCENTS]
+
+
+def validate_department_image(f):
+    from PIL import Image, UnidentifiedImageError
+    if f.size > DEPARTMENT_IMAGE_MAX_BYTES:
+        raise ValidationError('The image is larger than 2 MB.')
+    try:
+        f.seek(0)
+        with Image.open(f) as im:
+            fmt, size = im.format, im.size
+        f.seek(0)
+    except (UnidentifiedImageError, OSError):
+        raise ValidationError('Upload a PNG, JPG or WebP image.')
+    if fmt not in ('PNG', 'JPEG', 'WEBP'):
+        raise ValidationError('Upload a PNG, JPG or WebP image.')
+    if size[0] < DEPARTMENT_IMAGE_MIN_WIDTH:
+        raise ValidationError(f'The image is too narrow ({size[0]} px). Minimum width {DEPARTMENT_IMAGE_MIN_WIDTH} px.')
+
+
+def validate_sub_description(text):
+    if len(text) > 8000:
+        raise ValidationError('Keep the sub description under 8000 characters.')
+
+
 class Department(models.Model):
+    """A medical department. Used by the Doctors filter chips and by the home page "Our Medical Services" cards."""
     name_en = models.CharField('name (English)', max_length=80)
     name_ar = models.CharField('name (Arabic)', max_length=80, blank=True)
-    slug = models.SlugField(unique=True, blank=True, help_text='Used by the filter chips. Filled in from the English name.')
+    slug = models.SlugField(unique=True, blank=True, help_text='Used by the filter chips and the future department page link. Filled in from the English name.')
     sort_order = models.PositiveIntegerField(default=0, help_text='Lower numbers show first.')
     is_active = models.BooleanField(default=True, help_text='Inactive departments get no filter chip; their doctors still show under "All".')
+
+    show_in_services = models.BooleanField('show in Our Medical Services', default=True,
+                                           help_text='Untick to keep the department for the Doctors filter only (no card on the home page).')
+    main_description_en = models.CharField('main description (English)', max_length=200, blank=True,
+                                           help_text='Shown on the card. One or two short sentences.')
+    main_description_ar = models.CharField('main description (Arabic)', max_length=200, blank=True,
+                                           help_text='Shown on the card. Required for departments shown in Our Medical Services.')
+    sub_description_en = models.TextField('sub description (English)', blank=True, validators=[validate_sub_description],
+                                          help_text='Not shown on the website yet. Separate paragraphs with a blank line.')
+    sub_description_ar = models.TextField('sub description (Arabic)', blank=True, validators=[validate_sub_description],
+                                          help_text='Not shown on the website yet. Separate paragraphs with a blank line.')
+    icon = models.CharField(max_length=20, choices=DEPARTMENT_ICONS, default='heart')
+    accent = models.CharField('card colour', max_length=10, choices=DEPARTMENT_ACCENTS, blank=True,
+                              help_text='Blank picks a colour by position.')
+    whatsapp_number = models.CharField(max_length=15, blank=True,
+                                       help_text="Used by the department page later. Leave blank to use the clinic's number from the Info strip. Include the country code.")
+    image = models.ImageField(upload_to='departments/originals/', blank=True, validators=[validate_department_image],
+                              help_text='Not shown on the website yet (for the department page). PNG, JPG or WebP, at least 1200 px wide, up to 2 MB.')
+    image_alt_en = models.CharField('image alt text (English)', max_length=160, blank=True)
+    image_alt_ar = models.CharField('image alt text (Arabic)', max_length=160, blank=True)
 
     class Meta:
         ordering = ['sort_order', 'id']
@@ -277,10 +337,70 @@ class Department(models.Model):
     def __str__(self):
         return self.name_en
 
+    def clean(self):
+        errors = {}
+        if self.show_in_services:
+            if not (self.name_ar or '').strip():
+                errors['name_ar'] = 'The Arabic name is required for a department shown in Our Medical Services.'
+            if not (self.main_description_en or '').strip():
+                errors['main_description_en'] = 'The main description is required for a department shown in Our Medical Services.'
+            if not (self.main_description_ar or '').strip():
+                errors['main_description_ar'] = 'The Arabic main description is required for a department shown in Our Medical Services.'
+        if self.image and not (self.image_alt_en or '').strip():
+            errors['image_alt_en'] = 'Add the alt text that describes the image.'
+        if (self.whatsapp_number or '').strip():
+            try:
+                self.whatsapp_number = normalize_whatsapp(self.whatsapp_number)
+            except ValidationError as e:
+                errors['whatsapp_number'] = e.messages
+        if errors:
+            raise ValidationError(errors)
+
+    def _unique_slug(self):
+        base = slugify(self.name_en)[:80] or 'department'
+        slug, n = base, 2
+        while Department.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+            slug, n = f'{base}-{n}', n + 1
+        return slug
+
+    def image_stem(self, slug=None):
+        return str(settings.MEDIA_ROOT / 'departments' / (slug or self.slug))
+
+    def image_urls(self):
+        """URLs of the generated sizes for the future department page, or None without an image."""
+        if not self.image:
+            return None
+        base = f'{settings.MEDIA_URL}departments/{self.slug}'
+        small, large = DEPARTMENT_IMAGE_WIDTHS
+        return {'webp_small': f'{base}-{small}.webp', 'jpg_small': f'{base}-{small}.jpg',
+                'webp_large': f'{base}-{large}.webp', 'jpg_large': f'{base}-{large}.jpg'}
+
+    def sub_paragraphs(self, lang='en'):
+        text = (lang == 'ar' and self.sub_description_ar) or self.sub_description_en or ''
+        return [' '.join(p.split()) for p in re.split(r'\n\s*\n', text.replace('\r\n', '\n')) if p.strip()]
+
     def save(self, *args, **kwargs):
+        old = Department.objects.filter(pk=self.pk).first() if self.pk else None
         if not self.slug:
-            self.slug = slugify(self.name_en)
+            self.slug = self._unique_slug()
+        self.whatsapp_number = normalize_whatsapp(self.whatsapp_number)
         super().save(*args, **kwargs)
+        if old and old.image and (old.slug != self.slug or old.image.name != self.image.name or not self.image):
+            for w in DEPARTMENT_IMAGE_WIDTHS:
+                imaging.remove_variants(f'{self.image_stem(old.slug)}-{w}', imaging.AD_FORMATS)
+        if not self.image:
+            return
+        stems = [f'{self.image_stem()}-{w}' for w in DEPARTMENT_IMAGE_WIDTHS]
+        changed = old is None or old.image.name != self.image.name or old.slug != self.slug
+        if changed or not all(imaging.variants_exist(st, imaging.AD_FORMATS) for st in stems):
+            imaging.make_ad_variants(self.image.path, self.image_stem(), DEPARTMENT_IMAGE_WIDTHS)
+
+
+@receiver(post_delete, sender=Department)
+def _delete_department_files(sender, instance, **kwargs):
+    if instance.image:
+        for w in DEPARTMENT_IMAGE_WIDTHS:
+            imaging.remove_variants(f'{instance.image_stem()}-{w}', imaging.AD_FORMATS)
 
 
 class Doctor(models.Model):
@@ -535,6 +655,12 @@ class DoctorsSettings(models.Model):
 @receiver([post_save, post_delete], sender=DoctorsSettings)
 def _clear_doctors_cache(sender, **kwargs):
     cache.delete_many(DOCTORS_CACHE_KEYS)
+
+
+@receiver([post_save, post_delete], sender=InfoSlot)  # the default WhatsApp number
+@receiver([post_save, post_delete], sender=Department)
+def _clear_departments_cache(sender, **kwargs):
+    cache.delete_many(DEPARTMENTS_CACHE_KEYS)
 
 
 @receiver(m2m_changed, sender=ScheduleOverride.doctors.through)
