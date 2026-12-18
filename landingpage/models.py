@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.files.images import get_image_dimensions
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models.signals import m2m_changed, post_delete, post_save
 from django.dispatch import receiver
@@ -1064,3 +1065,103 @@ class PackageTest(models.Model):
 @receiver([post_save, post_delete], sender=PackageTest)
 def _clear_packages_cache(sender, **kwargs):
     cache.delete_many(PACKAGES_CACHE_KEYS)
+
+
+# --- Google reviews ("What patients say"; replaces the testimonials section) ---
+REVIEWS_CACHE_KEYS = [f'reviews_raw:{lang}' for lang in ('en', 'ar')]
+REVIEW_TEXT_MAX = 800
+GOOGLE_HOSTS = ('google.com', 'google.com.sa', 'g.page', 'goo.gl', 'maps.app.goo.gl', 'search.google.com')
+
+
+def validate_google_url(value):
+    from urllib.parse import urlsplit
+    parts = urlsplit(value or '')
+    host = (parts.hostname or '').lower()
+    if parts.scheme != 'https' or not any(host == h or host.endswith('.' + h) for h in GOOGLE_HOSTS):
+        raise ValidationError('Use an https link on a Google address (google.com, g.page, goo.gl, maps.app.goo.gl or search.google.com).')
+
+
+def validate_review_text(text):
+    if len(text) > REVIEW_TEXT_MAX:
+        raise ValidationError(f'Keep the review under {REVIEW_TEXT_MAX} characters.')
+
+
+def _riyadh_date():
+    from datetime import datetime, timedelta, timezone
+    return datetime.now(timezone(timedelta(hours=3))).date()   # Saudi Arabia has no daylight saving time
+
+
+class GoogleReview(models.Model):
+    """One review pasted from Google, shown as written."""
+    author_name = models.CharField(max_length=80, help_text='The name as Google shows it.')
+    rating = models.PositiveSmallIntegerField(choices=[(i, f'{i} star{"s" if i > 1 else ""}') for i in range(5, 0, -1)])
+    review_date = models.DateField(help_text='The date of the review.')
+    text = models.TextField(validators=[validate_review_text],
+                            help_text='Paste the review exactly as it appears on Google. Do not change the wording, rating or date.')
+    source_url = models.URLField('link to this review', max_length=500, blank=True, validators=[validate_google_url],
+                                 help_text='Optional. Not shown on the website yet.')
+    sort_order = models.PositiveIntegerField(default=0, help_text='Lower numbers show first; reviews with the same number show newest first.')
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['sort_order', '-review_date', '-id']
+
+    def __str__(self):
+        return f'{self.author_name} ({self.rating}/5)'
+
+    def clean(self):
+        errors = {}
+        self.author_name = (self.author_name or '').strip()
+        self.text = (self.text or '').strip()
+        if not self.author_name:
+            errors['author_name'] = 'Enter the name.'
+        if not self.text:
+            errors['text'] = 'Paste the review text.'
+        if self.rating is not None and not 1 <= self.rating <= 5:
+            errors['rating'] = 'The rating must be 1 to 5.'
+        if self.review_date and self.review_date > _riyadh_date():
+            errors['review_date'] = 'The date cannot be in the future.'
+        if errors:
+            raise ValidationError(errors)
+
+
+class ReviewsSummary(models.Model):
+    """The overall Google rating and the links (a single row)."""
+    rating = models.DecimalField(max_digits=2, decimal_places=1, null=True, blank=True,
+                                 validators=[MinValueValidator(0), MaxValueValidator(5)],
+                                 help_text='The overall rating Google shows, e.g. 3.9.')
+    review_count = models.PositiveIntegerField(null=True, blank=True,
+                                               help_text='The total number of Google reviews, e.g. 1800 (shown as 1.8k).')
+    google_reviews_url = models.URLField('"Read our Google reviews" link', max_length=500, blank=True, validators=[validate_google_url],
+                                         help_text='Blank hides the button.')
+    write_review_url = models.URLField('"Write a review" link', max_length=500, blank=True, validators=[validate_google_url],
+                                       help_text='Optional. Blank hides the link.')
+    updated_at = models.DateTimeField('last edited', auto_now=True)
+
+    class Meta:
+        verbose_name = 'reviews summary'
+        verbose_name_plural = 'reviews summary'
+
+    def __str__(self):
+        return 'Reviews summary'
+
+    @classmethod
+    def get_solo(cls):
+        return cls.objects.filter(pk=1).first() or cls(pk=1)
+
+    def clean(self):
+        if (self.rating is None) != (self.review_count is None):
+            missing = 'review_count' if self.review_count is None else 'rating'
+            raise ValidationError({missing: 'Fill in both the rating and the review count, or leave both blank (the overall line is shown only when both are set).'})
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+
+@receiver([post_save, post_delete], sender=GoogleReview)
+@receiver([post_save, post_delete], sender=ReviewsSummary)
+def _clear_reviews_cache(sender, **kwargs):
+    cache.delete_many(REVIEWS_CACHE_KEYS)

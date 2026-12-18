@@ -1,0 +1,7 @@
+<li class="rv-card" data-card>
+  <article class="rv-article">
+    <span class="rv-rating" role="img" aria-label="{{ r.rating_label }}">{% include "partials/rv_stars.html" with fill=r.fill %}</span>
+    <p class="rv-text" dir="auto">{{ r.text|linebreaksbr }}</p>
+    <p class="rv-by"><strong dir="auto">{{ r.name }}</strong> <span aria-hidden="true">&middot;</span> <time datetime="{{ r.iso }}">{{ r.date }}</time></p>
+  </article>
+</li>

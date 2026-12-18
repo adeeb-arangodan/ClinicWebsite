@@ -1,0 +1,44 @@
+{% if reviews_section %}{% with s=reviews_section %}
+<section id="testimonials" class="rv-section" aria-labelledby="testimonials-title" lang="{{ lang }}" dir="{{ dir }}"{% if s.slider %} data-slider{% endif %}>
+  <div class="container rv-container">
+    <p class="rv-eyebrow">{{ s.eyebrow }}</p>
+    <h2 id="testimonials-title" class="rv-title">{{ s.heading }}</h2>
+    {% if s.summary %}
+    <p class="rv-summary" title="{{ s.summary.count_exact }}">
+      {% include "partials/rv_stars.html" with fill=s.summary.fill %}
+      <span class="rv-summary-text"><strong>{{ s.summary.rating }}</strong> {{ s.summary.rest }}</span>
+    </p>
+    {% endif %}
+
+    {% if s.slider %}
+    <div class="rv-slider" data-mode="slider" data-position="{{ s.position_template }}">
+      <button type="button" class="rv-arrow rv-prev" data-prev aria-label="{{ ui.rv_prev }}" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <ul id="rv-track" class="rv-track" data-track role="region" aria-label="{{ ui.rv_slider_label }}" tabindex="0">
+        {% for r in s.reviews %}{% include "partials/review_card.html" %}{% endfor %}
+      </ul>
+      <button type="button" class="rv-arrow rv-next" data-next aria-label="{{ ui.rv_next }}" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <p class="visually-hidden" id="rv-status" data-status aria-live="polite"></p>
+    </div>
+    <button type="button" class="rv-viewall" data-viewall aria-expanded="false" aria-controls="rv-track" data-more="{{ ui.rv_view_all }}" data-less="{{ ui.rv_show_less }}" hidden>
+      <span class="rv-viewall-label" data-viewall-label>{{ ui.rv_view_all }}</span>
+      <svg class="rv-viewall-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+    {% else %}
+    <ul class="rv-grid rv-n{{ s.count }}" aria-label="{{ ui.rv_slider_label }}">
+      {% for r in s.reviews %}{% include "partials/review_card.html" %}{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if s.links.google or s.links.write %}
+    <div class="rv-actions">
+      {% if s.links.google %}<a class="rv-google" href="{{ s.links.google }}" target="_blank" rel="noopener noreferrer"><span>{{ ui.rv_read_google }}</span><svg class="rv-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="visually-hidden">{{ ui.rv_new_tab }}</span></a>{% endif %}
+      {% if s.links.write %}<a class="rv-write" href="{{ s.links.write }}" target="_blank" rel="noopener noreferrer">{{ ui.rv_write }}<span class="visually-hidden"> {{ ui.rv_new_tab }}</span></a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endwith %}{% endif %}

@@ -1419,3 +1419,205 @@ class GalleryAdminTests(TestCase):
         p = make_photo()
         self.assertEqual(self.client.post(f'/admin/landingpage/clinicphoto/{p.pk}/delete/', {'post': 'yes'}).status_code, 403)
         self.assertTrue(ClinicPhoto.objects.filter(pk=p.pk).exists())
+
+
+# --- Google reviews ---
+from .models import GoogleReview, ReviewsSummary, validate_google_url  # noqa: E402
+from .reviews import format_count, format_rating, get_reviews_section, star_fill_percent  # noqa: E402
+
+GOOGLE_URL = 'https://g.page/r/example/review'
+
+
+def make_review(name='Sara A.', rating=5, day=date(2026, 3, 12), text='Very kind doctors.', **kw):
+    return GoogleReview.objects.create(author_name=name, rating=rating, review_date=day, text=text, **kw)
+
+
+def set_summary(**kw):
+    s = ReviewsSummary.get_solo()
+    for k, v in kw.items():
+        setattr(s, k, v)
+    s.save()
+    return s
+
+
+class ReviewsFormatTests(TestCase):
+    def test_count(self):
+        for n, en in ((0, '0'), (742, '742'), (1000, '1k'), (1800, '1.8k'), (1950, '2k'), (2000, '2k'), (12340, '12.3k')):
+            self.assertEqual(format_count(n, 'en'), en)
+        self.assertEqual(format_count(1800, 'ar'), '١٫٨ ألف')
+        self.assertEqual(format_count(742, 'ar'), '٧٤٢')
+
+    def test_rating_and_fill(self):
+        self.assertEqual(format_rating(3.9, 'en'), '3.9')
+        self.assertEqual(format_rating('4', 'en'), '4.0')
+        self.assertEqual(format_rating('3.9', 'ar'), '٣٫٩')
+        self.assertEqual(star_fill_percent('3.9'), 78.0)
+
+
+class ReviewsModelTests(TestCase):
+    def test_review_rules(self):
+        good = dict(author_name='A', rating=4, review_date=date(2026, 1, 1), text='ok')
+        GoogleReview(**good).full_clean()
+        for field, value in (('rating', 6), ('rating', 0), ('author_name', '  '), ('text', ''),
+                             ('review_date', date(2999, 1, 1)), ('text', 'x' * 801)):
+            with self.assertRaises(ValidationError, msg=f'{field}={value!r}'):
+                GoogleReview(**{**good, field: value}).full_clean()
+
+    def test_summary_singleton_and_pairing(self):
+        a, b = ReviewsSummary(rating='3.9', review_count=10), ReviewsSummary(rating='4.0', review_count=20)
+        a.save()
+        b.save()
+        self.assertEqual(ReviewsSummary.objects.count(), 1)
+        self.assertEqual(ReviewsSummary.get_solo().review_count, 20)
+        for kw in ({'rating': '3.9'}, {'review_count': 5}):
+            with self.assertRaises(ValidationError):
+                ReviewsSummary(**kw).full_clean()
+        ReviewsSummary().full_clean()
+        with self.assertRaises(ValidationError):
+            ReviewsSummary(rating='5.5', review_count=1).full_clean()
+
+    def test_google_url(self):
+        for ok in (GOOGLE_URL, 'https://www.google.com/maps?cid=1', 'https://maps.app.goo.gl/x', 'https://search.google.com/local/reviews?placeid=a'):
+            validate_google_url(ok)
+        for bad in ('http://g.page/x', 'https://google.com.evil.example/x', 'https://evilgoogle.com/x', 'https://example.com', 'javascript:alert(1)'):
+            with self.assertRaises(ValidationError, msg=bad):
+                validate_google_url(bad)
+
+
+class ReviewsSectionTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def section(self, lang='en'):
+        return get_reviews_section(lang, UI[lang])
+
+    def test_seeded_summary_row_and_no_reviews(self):
+        self.assertTrue(ReviewsSummary.objects.filter(pk=1).exists())
+        self.assertIsNone(self.section())
+        html = self.client.get('/').content.decode()
+        self.assertNotIn('class="rv-section"', html)
+        self.assertNotIn('TODO Patient', html)
+        self.assertNotIn('What Our Patients Say', html)
+
+    def test_database_error(self):
+        with mock.patch('landingpage.reviews._raw', side_effect=DatabaseError):
+            self.assertIsNone(self.section())
+
+    def test_order_and_inactive(self):
+        make_review('Old', day=date(2025, 1, 1))
+        make_review('New', day=date(2026, 1, 1))
+        make_review('Hidden', is_active=False)
+        names = [r['name'] for r in self.section()['reviews']]
+        self.assertEqual(names, ['New', 'Old'])   # same sort_order: newest first
+        make_review('Pinned', day=date(2020, 1, 1), sort_order=-1 + 1)
+        GoogleReview.objects.exclude(author_name='Pinned').update(sort_order=5)
+        cache.clear()
+        self.assertEqual([r['name'] for r in self.section()['reviews']], ['Pinned', 'New', 'Old'])
+
+    def test_summary_text_links_and_hiding(self):
+        make_review()
+        s = self.section()
+        self.assertIsNone(s['summary'])
+        self.assertEqual(s['links'], {'google': None, 'write': None})
+        set_summary(rating='3.9', review_count=1800, google_reviews_url=GOOGLE_URL)
+        s = self.section()
+        self.assertEqual(s['summary']['text'], '3.9 out of 5 · 1.8k Google reviews')
+        self.assertEqual(s['summary']['rest'], 'out of 5 · 1.8k Google reviews')
+        self.assertEqual(s['summary']['fill'], 78.0)
+        self.assertEqual(s['links'], {'google': GOOGLE_URL, 'write': None})
+        set_summary(rating='4.0', review_count=1)
+        self.assertEqual(self.section()['summary']['text'], '4.0 out of 5 · 1 Google review')
+        ar = self.section('ar')['summary']['text']
+        self.assertIn('٤٫٠', ar)
+        self.assertIn('Google', ar)
+
+    def test_dates_and_labels(self):
+        make_review(day=date(2026, 3, 12))
+        self.assertEqual(self.section()['reviews'][0]['date'], '12 Mar 2026')
+        self.assertEqual(self.section()['reviews'][0]['rating_label'], 'Rated 5 out of 5')
+        self.assertEqual(self.section('ar')['reviews'][0]['date'], '١٢ مارس ٢٠٢٦')
+
+    def test_cache_cleared_by_either_model(self):
+        r = make_review()
+        self.assertEqual(self.section()['count'], 1)
+        r.is_active = False
+        r.save()
+        self.assertIsNone(self.section())
+        r.is_active = True
+        r.save()
+        self.assertIsNone(self.section()['summary'])
+        set_summary(rating='4.5', review_count=10)
+        self.assertEqual(self.section()['summary']['rating'], '4.5')
+
+    def test_markup_en_ar_and_safety(self):
+        make_review(text='Great <script>alert(1)</script>\nSecond line', name='Mo <b>x</b>')
+        set_summary(rating='3.9', review_count=1800, google_reviews_url=GOOGLE_URL, write_review_url='https://g.page/r/example/write')
+        en = self.client.get('/').content.decode()
+        self.assertEqual(en.count('id="testimonials"'), 1)
+        self.assertIn('>What patients say</h2>', en)
+        self.assertNotIn('<script>alert(1)</script>', en)
+        self.assertIn('&lt;script&gt;', en)
+        self.assertIn('<br>Second line', en)
+        self.assertIn('<strong>3.9</strong> out of 5', en)
+        self.assertIn(f'href="{GOOGLE_URL}" target="_blank" rel="noopener noreferrer"', en)
+        self.assertIn('Write a review', en)
+        self.assertIn('datetime="2026-03-12"', en)
+        self.assertIn('aria-label="Rated 5 out of 5"', en)
+        self.assertNotIn('aggregateRating', en)
+        self.assertNotIn('"@type": "Review"', en)
+        sec = en[en.index('class="rv-section"'):en.index('</section>', en.index('class="rv-section"'))]
+        self.assertNotIn('TODO', sec)
+        self.assertNotIn('data-slider', sec)
+        ar = self.client.get('/ar/').content.decode()
+        self.assertIn('>ماذا يقول مرضانا</h2>', ar)
+        self.assertIn('اقرأ تقييماتنا على Google', ar)
+
+    def test_no_google_link_when_blank_and_slider_from_four(self):
+        for i in range(3):
+            make_review(f'N{i}')
+        html = self.client.get('/').content.decode()
+        self.assertNotIn('rv-google', html)
+        self.assertIn('rv-n3', html)
+        make_review('N3')
+        html = self.client.get('/').content.decode()
+        sec = html[html.index('class="rv-section"'):]
+        self.assertIn('data-slider', sec[:300])
+        self.assertIn('data-viewall', sec)
+        self.assertEqual(sec[:sec.index('</section>')].count('data-card'), 4)
+        self.assertIn('js/slider.js', html)
+
+
+class ReviewsAdminTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client.force_login(get_user_model().objects.create_superuser('radmin', 'r@example.com', 'x'))
+
+    def test_pages_and_add_review(self):
+        for path in ('googlereview/', 'googlereview/add/', 'reviewssummary/'):
+            self.assertEqual(self.client.get(f'/admin/landingpage/{path}').status_code, 200)
+        r = self.client.post('/admin/landingpage/googlereview/add/', {
+            'author_name': 'Huda', 'rating': 5, 'review_date': '2026-02-01', 'text': 'Wonderful', 'is_active': 'on', 'sort_order': 0})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(GoogleReview.objects.get().author_name, 'Huda')
+        self.assertIn('★★★★★', self.client.get('/admin/landingpage/googlereview/').content.decode())
+
+    def test_summary_add_once_no_delete_and_validation(self):
+        self.assertEqual(self.client.get('/admin/landingpage/reviewssummary/add/').status_code, 403)
+        r = self.client.post('/admin/landingpage/reviewssummary/1/change/', {'rating': '3.9', 'review_count': '', 'google_reviews_url': '', 'write_review_url': ''})
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('Fill in both', r.content.decode())
+        self.assertEqual(self.client.post('/admin/landingpage/reviewssummary/1/delete/', {'post': 'yes'}).status_code, 403)
+        r = self.client.post('/admin/landingpage/reviewssummary/1/change/', {'rating': '3.9', 'review_count': '1800', 'google_reviews_url': GOOGLE_URL, 'write_review_url': ''})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(ReviewsSummary.get_solo().review_count, 1800)
+
+    def test_stale_warning_and_delete_permission(self):
+        s = set_summary(rating='3.9', review_count=10)
+        ReviewsSummary.objects.filter(pk=1).update(updated_at=s.updated_at.replace(year=2020))
+        self.assertIn('last edited more than 90 days ago', self.client.get('/admin/landingpage/reviewssummary/1/change/').content.decode())
+        staff = get_user_model().objects.create_user('rstaff', 'rs@example.com', 'x', is_staff=True)
+        from django.contrib.auth.models import Permission
+        staff.user_permissions.set(Permission.objects.filter(codename__in=('delete_googlereview', 'view_googlereview')))
+        self.client.force_login(staff)
+        rv = make_review()
+        self.assertEqual(self.client.post(f'/admin/landingpage/googlereview/{rv.pk}/delete/', {'post': 'yes'}).status_code, 403)

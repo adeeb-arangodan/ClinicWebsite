@@ -9,6 +9,7 @@ from .doctors import get_doctors_section
 from .insurance import get_insurance_section
 from .departments import get_departments_section
 from .gallery import get_gallery_section
+from .reviews import get_reviews_section
 from .packages import get_packages_section
 from .infostrip import get_info_slots
 from .models import PageSeo
@@ -44,11 +45,6 @@ SITE = {
         {'name': 'Facebook', 'url': '#'},
         {'name': 'Instagram', 'url': '#'},
         {'name': 'X (Twitter)', 'url': '#'},
-    ],
-    'testimonials': [
-        {'quote': 'TODO: real patient review goes here.', 'author': 'TODO Patient A'},
-        {'quote': 'TODO: real patient review goes here.', 'author': 'TODO Patient B'},
-        {'quote': 'TODO: real patient review goes here.', 'author': 'TODO Patient C'},
     ],
     'faq': [
         {'q': 'What are the clinic opening hours?', 'a': 'TODO: Safa Makkah Polyclinic 2 is open Saturday to Thursday and on Friday evenings. Confirm the exact hours in the footer and contact section before publishing.'},
@@ -199,6 +195,20 @@ UI = {
         'gl_prev': 'Previous photos',
         'gl_next': 'Next photos',
         'gl_position': 'Showing photos {from} to {to} of {total}',
+        'rv_eyebrow': 'Patient reviews',
+        'rv_heading': 'What patients say',
+        'rv_summary': '{rating} out of 5 \u00b7 {count} Google reviews',
+        'rv_summary_one': '{rating} out of 5 \u00b7 1 Google review',
+        'rv_stars_label': 'Rated {n} out of 5',
+        'rv_read_google': 'Read our Google reviews',
+        'rv_write': 'Write a review',
+        'rv_new_tab': '(opens in a new tab)',
+        'rv_view_all': 'View all reviews',
+        'rv_show_less': 'Show less',
+        'rv_slider_label': 'Patient reviews',
+        'rv_prev': 'Previous reviews',
+        'rv_next': 'Next reviews',
+        'rv_position': 'Showing reviews {from} to {to} of {total}',
         'pk_eyebrow': 'Health checkup packages',
         'pk_heading': 'Make time for your health.',
         'pk_subtitle': 'Choose a package, then ask our team to confirm what it includes and when to visit.',
@@ -299,6 +309,20 @@ UI = {
         'gl_prev': 'الصور السابقة',
         'gl_next': 'الصور التالية',
         'gl_position': 'عرض الصور {from} إلى {to} من {total}',
+        'rv_eyebrow': 'آراء المرضى',
+        'rv_heading': 'ماذا يقول مرضانا',
+        'rv_summary': '{rating} من 5 \u00b7 {count} تقييم على Google',
+        'rv_summary_one': '{rating} من 5 \u00b7 تقييم واحد على Google',
+        'rv_stars_label': 'التقييم {n} من 5',
+        'rv_read_google': 'اقرأ تقييماتنا على Google',
+        'rv_write': 'اكتب تقييماً',
+        'rv_new_tab': '(يفتح في علامة تبويب جديدة)',
+        'rv_view_all': 'عرض كل التقييمات',
+        'rv_show_less': 'عرض أقل',
+        'rv_slider_label': 'آراء المرضى',
+        'rv_prev': 'التقييمات السابقة',
+        'rv_next': 'التقييمات التالية',
+        'rv_position': 'عرض التقييمات {from} إلى {to} من {total}',
         'pk_eyebrow': 'باقات الفحص الصحي',
         'pk_heading': 'خصّص وقتاً لصحتك.',
         'pk_subtitle': 'اختر الباقة، ثم اسأل فريقنا للتأكد من محتوياتها وموعد الزيارة.',
@@ -367,6 +391,7 @@ def index(request, lang='en'):
         'insurance_section': get_insurance_section(lang, UI[lang]),
         'departments_section': get_departments_section(lang, UI[lang]),
         'gallery_section': get_gallery_section(lang, UI[lang]),
+        'reviews_section': get_reviews_section(lang, UI[lang]),
         'packages_section': get_packages_section(lang, UI[lang]),
         'ui': UI[lang],
         'base_url': base_url,

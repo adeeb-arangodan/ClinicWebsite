@@ -89,3 +89,5 @@ from . import admin_insurance  # noqa: E402,F401  (registers the Insurance admin
 from . import admin_packages  # noqa: E402,F401  (registers the Packages admin classes)
 
 from . import admin_gallery  # noqa: E402,F401  (registers the clinic gallery admin classes)
+
+from . import admin_reviews  # noqa: E402,F401  (registers the Google reviews admin classes)
