@@ -91,3 +91,5 @@ from . import admin_packages  # noqa: E402,F401  (registers the Packages admin c
 from . import admin_gallery  # noqa: E402,F401  (registers the clinic gallery admin classes)
 
 from . import admin_reviews  # noqa: E402,F401  (registers the Google reviews admin classes)
+
+from . import admin_faq  # noqa: E402,F401  (registers the FAQ admin class)

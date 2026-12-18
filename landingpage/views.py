@@ -9,6 +9,7 @@ from .doctors import get_doctors_section
 from .insurance import get_insurance_section
 from .departments import get_departments_section
 from .gallery import get_gallery_section
+from .faq import faq_jsonld, get_faq_section
 from .reviews import get_reviews_section
 from .packages import get_packages_section
 from .infostrip import get_info_slots
@@ -46,14 +47,6 @@ SITE = {
         {'name': 'Instagram', 'url': '#'},
         {'name': 'X (Twitter)', 'url': '#'},
     ],
-    'faq': [
-        {'q': 'What are the clinic opening hours?', 'a': 'TODO: Safa Makkah Polyclinic 2 is open Saturday to Thursday and on Friday evenings. Confirm the exact hours in the footer and contact section before publishing.'},
-        {'q': 'Do I need an appointment to see a doctor?', 'a': 'TODO: explain whether walk-ins are accepted and how patients can book by phone.'},
-        {'q': 'Which insurance providers do you accept?', 'a': 'TODO: list accepted insurers and explain how claims and pre-approvals work at the clinic.'},
-        {'q': 'Where is the clinic located in Riyadh?', 'a': 'TODO: describe the location, nearby landmarks and parking so patients can find the clinic easily.'},
-        {'q': 'Do you offer health check-up packages?', 'a': 'TODO: describe the available packages, what each includes and how long results take.'},
-        {'q': 'Are Arabic and English speaking doctors available?', 'a': 'TODO: list the languages spoken by the medical team.'},
-    ],
 }
 
 PAGE = {
@@ -68,7 +61,7 @@ def _jsonld(data):
     return json.dumps(data, ensure_ascii=False, indent=2).replace('</', '<\\/')
 
 
-def _build_jsonld(base_url, doctors=()):
+def _build_jsonld(base_url, doctors=(), faq=None):
     s = SITE
     clinic = {
         '@context': 'https://schema.org',
@@ -107,15 +100,7 @@ def _build_jsonld(base_url, doctors=()):
         }
         for d in doctors
     ]
-    faq = {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        'mainEntity': [
-            {'@type': 'Question', 'name': f['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': f['a']}}
-            for f in s['faq']
-        ],
-    }
-    return [_jsonld(clinic)] + [_jsonld(p) for p in physicians] + [_jsonld(faq)]
+    return [_jsonld(clinic)] + [_jsonld(p) for p in physicians] + ([_jsonld(faq)] if faq else [])
 
 
 UI = {
@@ -209,6 +194,9 @@ UI = {
         'rv_prev': 'Previous reviews',
         'rv_next': 'Next reviews',
         'rv_position': 'Showing reviews {from} to {to} of {total}',
+        'fq_eyebrow': 'Good to know',
+        'fq_heading': 'Before you visit.',
+        'fq_subtitle': 'A few quick answers to help you plan your visit.',
         'pk_eyebrow': 'Health checkup packages',
         'pk_heading': 'Make time for your health.',
         'pk_subtitle': 'Choose a package, then ask our team to confirm what it includes and when to visit.',
@@ -323,6 +311,9 @@ UI = {
         'rv_prev': 'التقييمات السابقة',
         'rv_next': 'التقييمات التالية',
         'rv_position': 'عرض التقييمات {from} إلى {to} من {total}',
+        'fq_eyebrow': 'مفيد أن تعرف',
+        'fq_heading': 'قبل زيارتك.',
+        'fq_subtitle': 'إجابات سريعة تساعدك على التخطيط لزيارتك.',
         'pk_eyebrow': 'باقات الفحص الصحي',
         'pk_heading': 'خصّص وقتاً لصحتك.',
         'pk_subtitle': 'اختر الباقة، ثم اسأل فريقنا للتأكد من محتوياتها وموعد الزيارة.',
@@ -381,6 +372,7 @@ def index(request, lang='en'):
     base_url = settings.SITE_DOMAIN.rstrip('/')
     page, slides = get_page_seo('home', lang)
     doctors_section = get_doctors_section(lang, UI[lang])
+    faq_section = get_faq_section(lang, UI[lang])
     context = {
         'site': SITE,
         'page': page,
@@ -392,6 +384,7 @@ def index(request, lang='en'):
         'departments_section': get_departments_section(lang, UI[lang]),
         'gallery_section': get_gallery_section(lang, UI[lang]),
         'reviews_section': get_reviews_section(lang, UI[lang]),
+        'faq_section': faq_section,
         'packages_section': get_packages_section(lang, UI[lang]),
         'ui': UI[lang],
         'base_url': base_url,
@@ -402,7 +395,7 @@ def index(request, lang='en'):
         'lang': lang,
         'dir': 'rtl' if lang == 'ar' else 'ltr',
         'ga_id': settings.GA_MEASUREMENT_ID,
-        'jsonld_blocks': _build_jsonld(base_url, (doctors_section or {}).get('jsonld', ())),
+        'jsonld_blocks': _build_jsonld(base_url, (doctors_section or {}).get('jsonld', ()), faq_jsonld(faq_section)),
     }
     return render(request, 'index.html', context)
 

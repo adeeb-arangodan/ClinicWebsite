@@ -1165,3 +1165,52 @@ class ReviewsSummary(models.Model):
 @receiver([post_save, post_delete], sender=ReviewsSummary)
 def _clear_reviews_cache(sender, **kwargs):
     cache.delete_many(REVIEWS_CACHE_KEYS)
+
+
+# --- FAQ ("Before you visit.") ---
+FAQ_CACHE_KEYS = [f'faq_raw:{lang}' for lang in ('en', 'ar')]
+FAQ_QUESTION_MAX = 200
+FAQ_ANSWER_MAX = 1200
+
+
+def validate_faq_answer(text):
+    if len(text) > FAQ_ANSWER_MAX:
+        raise ValidationError(f'Keep the answer under {FAQ_ANSWER_MAX} characters.')
+
+
+class FaqItem(models.Model):
+    question_en = models.CharField('question (English)', max_length=FAQ_QUESTION_MAX)
+    question_ar = models.CharField('question (Arabic)', max_length=FAQ_QUESTION_MAX, blank=True)
+    answer_en = models.TextField('answer (English)', blank=True, validators=[validate_faq_answer],
+                                 help_text='Plain text. Keep it short (20 to 80 words). Leave a blank line between paragraphs. State only facts that are on this website.')
+    answer_ar = models.TextField('answer (Arabic)', blank=True, validators=[validate_faq_answer],
+                                 help_text='Plain text. Leave a blank line between paragraphs.')
+    sort_order = models.PositiveIntegerField(default=0, help_text='Lower numbers show first.')
+    is_active = models.BooleanField(default=True, help_text='Untick to hide the question. On the Arabic page, a question without Arabic text is hidden.')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['sort_order', 'id']
+        verbose_name = 'FAQ item'
+
+    def __str__(self):
+        return self.question_en
+
+    def clean(self):
+        for name in ('question_en', 'question_ar', 'answer_en', 'answer_ar'):
+            setattr(self, name, (getattr(self, name) or '').strip())
+        errors = {}
+        if not self.question_en:
+            errors['question_en'] = 'Enter the question.'
+        if self.is_active and not self.answer_en:
+            errors['answer_en'] = 'Enter the answer before showing this question (or untick Is active).'
+        if self.is_active and bool(self.question_ar) != bool(self.answer_ar):
+            errors['answer_ar' if self.question_ar else 'question_ar'] = 'Fill in both the Arabic question and answer, or leave both blank.'
+        if errors:
+            raise ValidationError(errors)
+
+
+@receiver([post_save, post_delete], sender=FaqItem)
+def _clear_faq_cache(sender, **kwargs):
+    cache.delete_many(FAQ_CACHE_KEYS)

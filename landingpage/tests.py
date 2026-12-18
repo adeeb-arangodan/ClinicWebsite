@@ -1621,3 +1621,182 @@ class ReviewsAdminTests(TestCase):
         self.client.force_login(staff)
         rv = make_review()
         self.assertEqual(self.client.post(f'/admin/landingpage/googlereview/{rv.pk}/delete/', {'post': 'yes'}).status_code, 403)
+
+
+# --- FAQ ---
+import json  # noqa: E402
+
+from .faq import faq_jsonld, get_faq_section, paragraphs  # noqa: E402
+from .models import FaqItem  # noqa: E402
+
+
+def make_faq(q='Q?', a='An answer.', q_ar='', a_ar='', **kw):
+    return FaqItem.objects.create(question_en=q, answer_en=a, question_ar=q_ar, answer_ar=a_ar, **kw)
+
+
+def jsonld_types(html):
+    out = []
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        out.append(json.loads(raw))
+    return out
+
+
+class FaqModelAndSeedTests(TestCase):
+    def test_seed_six_reference_questions(self):
+        items = list(FaqItem.objects.all())
+        self.assertEqual(len(items), 6)
+        self.assertEqual(items[0].question_en, 'Do I need an appointment?')
+        self.assertEqual(items[0].answer_en, 'Walk-ins are welcome during opening hours. For a specific doctor, please confirm availability on WhatsApp first.')
+        self.assertEqual([i.is_active for i in items], [True, False, False, True, True, False])
+        for i in items:
+            self.assertNotIn('TODO', i.answer_en + i.answer_ar)
+            if i.is_active:
+                self.assertTrue(i.question_ar and i.answer_ar)
+
+    def test_clean_rules(self):
+        FaqItem(question_en='Q?', answer_en='A').full_clean()
+        FaqItem(question_en='Q?', answer_en='', is_active=False).full_clean()   # an inactive draft may lack an answer
+        for kw in ({'question_en': ' '}, {'answer_en': ' '}, {'question_ar': 'س؟'}, {'answer_ar': 'ج'}, {'answer_en': 'x' * 1201}):
+            with self.assertRaises(ValidationError, msg=str(kw)):
+                FaqItem(**{'question_en': 'Q?', 'answer_en': 'A', **kw}).full_clean()
+        item = FaqItem(question_en=' Q? ', answer_en=' A ')
+        item.clean()
+        self.assertEqual((item.question_en, item.answer_en), ('Q?', 'A'))
+
+
+class FaqBuilderTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        FaqItem.objects.all().delete()
+
+    def section(self, lang='en'):
+        return get_faq_section(lang, UI[lang])
+
+    def test_paragraphs(self):
+        self.assertEqual(paragraphs('One\n\nTwo  words\nsame para'), ['One', 'Two words\nsame para'])
+        self.assertEqual(paragraphs(''), [])
+        self.assertEqual(paragraphs('a\r\n\r\nb'), ['a', 'b'])
+
+    def test_none_when_empty_or_error(self):
+        self.assertIsNone(self.section())
+        make_faq(is_active=False)
+        cache.clear()
+        self.assertIsNone(self.section())
+        with mock.patch('landingpage.faq._raw', side_effect=DatabaseError):
+            cache.clear()
+            self.assertIsNone(self.section())
+
+    def test_order_inactive_and_arabic_never_falls_back(self):
+        a = make_faq('A?', sort_order=2, q_ar='أ؟', a_ar='ج')
+        make_faq('B?', sort_order=1)
+        make_faq('Hidden?', is_active=False)
+        self.assertEqual([i['question'] for i in self.section()['items']], ['B?', 'A?'])
+        self.assertEqual([i['question'] for i in self.section('ar')['items']], ['أ؟'])
+        self.assertEqual(self.section()['items'][1]['id'], a.pk)
+
+    def test_cache_cleared(self):
+        it = make_faq()
+        self.assertEqual(self.section()['count'], 1)
+        it.is_active = False
+        it.save()
+        self.assertIsNone(self.section())
+        it.is_active = True
+        it.save()
+        self.assertEqual(self.section()['count'], 1)
+        it.delete()
+        self.assertIsNone(self.section())
+
+    def test_jsonld_matches_visible_text(self):
+        make_faq('Q1?', 'First para.\n\nSecond para.')
+        sec = self.section()
+        ld = faq_jsonld(sec)
+        self.assertEqual(ld['@type'], 'FAQPage')
+        self.assertEqual(ld['mainEntity'][0]['acceptedAnswer']['text'], 'First para. Second para.')
+        self.assertIsNone(faq_jsonld(None))
+
+
+class FaqPageTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_seeded_page_en_and_ar(self):
+        en = self.client.get('/').content.decode()
+        self.assertEqual(en.count('id="faq"'), 1)
+        self.assertIn('>Before you visit.</h2>', en)
+        self.assertIn('Good to know', en)
+        self.assertNotIn('Frequently Asked Questions', en)
+        sec = en[en.index('id="faq"'):en.index('</section>', en.index('id="faq"'))]
+        self.assertNotIn('TODO', sec)
+        self.assertEqual(sec.count('accordion-item'), 3)   # only the three seeded active items
+        self.assertEqual(sec.count('aria-expanded="true"'), 1)
+        self.assertIn('class="accordion-collapse collapse show"', sec)
+        self.assertEqual(sec.count('accordion-collapse collapse"'), 2)
+        ar = self.client.get('/ar/').content.decode()
+        self.assertIn('>قبل زيارتك.</h2>', ar)
+        self.assertIn('هل أحتاج إلى موعد؟', ar)
+        self.assertNotIn('Do I need an appointment?', ar[ar.index('id="faq"'):ar.index('</section>', ar.index('id="faq"'))])
+
+    def test_hidden_when_empty(self):
+        FaqItem.objects.update(is_active=False)
+        cache.clear()
+        html = self.client.get('/').content.decode()
+        self.assertNotIn('id="faq"', html)
+        self.assertNotIn('FAQPage', html)
+
+    def test_escaping_and_line_breaks(self):
+        FaqItem.objects.all().delete()
+        make_faq('Q <b>x</b>?', 'Hello <script>alert(1)</script>\nsecond line')
+        html = self.client.get('/').content.decode()
+        self.assertNotIn('<script>alert(1)</script>', html)
+        self.assertIn('&lt;script&gt;', html)
+        self.assertIn('<br>second line', html)
+
+    def test_jsonld_same_as_visible_items_per_language(self):
+        for lang, url in (('en', '/'), ('ar', '/ar/')):
+            html = self.client.get(url).content.decode()
+            faq = [b for b in jsonld_types(html) if b.get('@type') == 'FAQPage']
+            self.assertEqual(len(faq), 1)
+            sec = html[html.index('id="faq"'):html.index('</section>', html.index('id="faq"'))]
+            self.assertEqual(len(faq[0]['mainEntity']), sec.count('accordion-item'))
+        ar = [b for b in jsonld_types(self.client.get('/ar/').content.decode()) if b.get('@type') == 'FAQPage'][0]
+        self.assertIn('هل أحتاج إلى موعد؟', ar['mainEntity'][0]['name'])
+
+    def test_site_faq_data_removed(self):
+        from .views import SITE
+        self.assertNotIn('faq', SITE)
+
+
+class FaqAdminTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client.force_login(get_user_model().objects.create_superuser('fadmin', 'f@example.com', 'x'))
+
+    def test_pages_add_and_validation(self):
+        for path in ('faqitem/', 'faqitem/add/'):
+            self.assertEqual(self.client.get(f'/admin/landingpage/{path}').status_code, 200)
+        r = self.client.post('/admin/landingpage/faqitem/add/', {'question_en': 'New?', 'answer_en': 'Yes.', 'question_ar': 'جديد؟', 'answer_ar': '',
+                                                                   'is_active': 'on', 'sort_order': 9})
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('Fill in both the Arabic question and answer', r.content.decode())
+        r = self.client.post('/admin/landingpage/faqitem/add/', {'question_en': 'New?', 'answer_en': 'Yes.', 'question_ar': '', 'answer_ar': '',
+                                                                   'is_active': 'on', 'sort_order': 9})
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(FaqItem.objects.filter(question_en='New?').exists())
+
+    def test_list_edit_of_inactive_blank_answer_row_is_allowed(self):
+        item = FaqItem.objects.get(question_en='How do I receive my lab report?')
+        n = FaqItem.objects.count()
+        r = self.client.get('/admin/landingpage/faqitem/')
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('How do I receive my lab report?', r.content.decode())
+        self.assertEqual(FaqItem.objects.count(), n)
+        item.sort_order = 50
+        item.full_clean()
+
+    def test_only_superuser_deletes(self):
+        staff = get_user_model().objects.create_user('fstaff', 'fs@example.com', 'x', is_staff=True)
+        from django.contrib.auth.models import Permission
+        staff.user_permissions.set(Permission.objects.filter(codename__in=('delete_faqitem', 'view_faqitem')))
+        self.client.force_login(staff)
+        item = FaqItem.objects.first()
+        self.assertEqual(self.client.post(f'/admin/landingpage/faqitem/{item.pk}/delete/', {'post': 'yes'}).status_code, 403)
