@@ -1,0 +1,8 @@
+<li class="gl-card{% if p.featured %} is-featured{% endif %}" data-card>
+  <picture>
+    <source type="image/webp" srcset="{{ p.urls.webp_small }} 640w, {{ p.urls.webp_large }} 1280w" sizes="(min-width: 1200px) 520px, (min-width: 768px) 50vw, 92vw">
+    <img class="gl-img" src="{{ p.urls.jpg_large }}" srcset="{{ p.urls.jpg_small }} 640w, {{ p.urls.jpg_large }} 1280w" sizes="(min-width: 1200px) 520px, (min-width: 768px) 50vw, 92vw"
+         alt="{{ p.alt }}" width="1280" height="720" loading="lazy" decoding="async">
+  </picture>
+  <span class="gl-tag">{{ p.tag }}</span>
+</li>

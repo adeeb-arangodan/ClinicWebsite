@@ -1,0 +1,165 @@
+/* "Your clinic experience" (clinic photo gallery). All design values are variables here. */
+.gl-section {
+  --gl-bg: #f3f9f8;
+  --gl-ink: #0e3550;
+  --gl-muted: #4f6b73;
+  --gl-accent: #0b7f70;
+  --gl-radius: 22px;
+  --gl-gap: 18px;
+  --gl-height: 225px;
+  --gl-pill-bg: #fffaf0;
+  --gl-shadow: 0 10px 30px rgba(14, 53, 80, 0.08);
+  --gl-cols: 1.15;
+  --gl-grid-cols: 1;
+  --gl-flip: 1;
+  padding-block: 56px;
+  background: var(--gl-bg);
+  color: var(--gl-ink);
+  overflow: hidden;
+}
+.gl-section[dir="rtl"] { --gl-flip: -1; }
+@media (min-width: 768px) { .gl-section { --gl-cols: 2; --gl-grid-cols: 2; --gl-height: 240px; padding-block: 80px; } }
+@media (min-width: 1200px) { .gl-section { --gl-cols: 3; --gl-grid-cols: 3; --gl-height: 225px; padding-block: 96px; } }
+.gl-container { max-width: 1240px; }
+
+.gl-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--gl-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.gl-eyebrow::before { content: ""; inline-size: 18px; block-size: 2px; background: currentColor; }
+.gl-section[lang="ar"] .gl-eyebrow { letter-spacing: 0; text-transform: none; }
+.gl-title {
+  margin: 0 0 16px;
+  max-inline-size: 22ch;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--gl-ink);
+}
+.gl-section[lang="ar"] .gl-title { letter-spacing: 0; line-height: 1.3; }
+.gl-subtitle { margin: 0 0 40px; max-inline-size: 60ch; font-size: 1.1rem; line-height: 1.65; color: var(--gl-muted); }
+
+/* Photo card */
+.gl-card {
+  position: relative;
+  overflow: hidden;
+  block-size: var(--gl-height);
+  border-radius: var(--gl-radius);
+  background: #dfeceb;
+  box-shadow: var(--gl-shadow);
+}
+.gl-card picture { display: block; block-size: 100%; }
+.gl-img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform 300ms ease-out; }
+.gl-card:hover .gl-img { transform: scale(1.03); }
+.gl-tag {
+  position: absolute;
+  inset-inline-start: 14px;
+  inset-block-end: 14px;
+  max-inline-size: calc(100% - 28px);
+  padding: 10px 16px;
+  overflow: hidden;
+  background: var(--gl-pill-bg);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(14, 53, 80, 0.16);
+  color: var(--gl-ink);
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Static layouts (three photos or fewer) */
+.gl-grid { display: grid; gap: var(--gl-gap); margin: 0; padding: 0; list-style: none; grid-template-columns: 1fr; }
+@media (min-width: 768px) {
+  .gl-n2, .gl-n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gl-n3 .gl-card:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) {
+  .gl-n2 { grid-template-columns: 1.5fr 1fr; }
+  .gl-n3 { grid-template-columns: 1.5fr 1fr 1fr; }
+  .gl-n3 .gl-card:first-child { grid-column: auto; }
+}
+
+/* Slider (four photos or more) */
+.gl-slider { position: relative; }
+.gl-track {
+  display: flex;
+  gap: var(--gl-gap);
+  margin: -14px 0 -20px;
+  padding: 14px 2px 20px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.gl-track::-webkit-scrollbar { display: none; }
+.gl-track:focus-visible { outline: 3px solid var(--gl-accent); outline-offset: 2px; }
+.gl-track .gl-card { flex: 0 0 calc((100% - var(--gl-gap) * (var(--gl-cols) - 1)) / var(--gl-cols)); scroll-snap-align: start; }
+
+.gl-arrow {
+  position: absolute;
+  inset-block-start: 45%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  background: #fff;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(14, 53, 80, 0.18);
+  color: var(--gl-ink);
+  transition: transform 200ms ease-out, opacity 200ms ease-out;
+}
+.gl-arrow[hidden] { display: none; }
+.gl-arrow:hover:not(:disabled) { transform: scale(1.08); }
+.gl-arrow:disabled { opacity: 0.35; cursor: default; }
+.gl-arrow svg { transform: scaleX(var(--gl-flip)); }
+.gl-prev { inset-inline-start: -8px; }
+.gl-next { inset-inline-end: -8px; }
+@media (min-width: 1200px) { .gl-prev { inset-inline-start: -22px; } .gl-next { inset-inline-end: -22px; } }
+
+.gl-slider[data-mode="grid"] .gl-track {
+  display: grid;
+  grid-template-columns: repeat(var(--gl-grid-cols), minmax(0, 1fr));
+  overflow: visible;
+  scroll-snap-type: none;
+}
+.gl-slider[data-mode="grid"] .gl-card { flex: none; }
+.gl-slider[data-mode="grid"] .gl-arrow { display: none; }
+
+.gl-viewall {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 34px auto 0;
+  min-block-size: 48px;
+  padding: 0 26px;
+  background: #fff;
+  border: 1px solid rgba(14, 53, 80, 0.14);
+  border-radius: 999px;
+  color: var(--gl-ink);
+  font-weight: 600;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.gl-viewall[hidden] { display: none; }
+.gl-viewall:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(14, 53, 80, 0.12); }
+.gl-viewall-icon { transition: transform 250ms ease-out; }
+.gl-viewall[aria-expanded="true"] .gl-viewall-icon { transform: rotate(180deg); }
+.gl-arrow:focus-visible, .gl-viewall:focus-visible { outline: 3px solid var(--gl-accent); outline-offset: 3px; }
+
+@media (max-width: 575.98px) {
+  .gl-arrow { display: none; }   /* phones swipe; the peek of the next photo shows there is more */
+  .gl-card { block-size: auto; aspect-ratio: 4 / 3; }
+}
+/* The motion above always plays: the site ignores the OS reduced-motion setting (product decision). */

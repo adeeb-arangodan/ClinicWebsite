@@ -87,3 +87,5 @@ from . import admin_doctors  # noqa: E402,F401  (registers the Our Doctors admin
 from . import admin_insurance  # noqa: E402,F401  (registers the Insurance admin classes)
 
 from . import admin_packages  # noqa: E402,F401  (registers the Packages admin classes)
+
+from . import admin_gallery  # noqa: E402,F401  (registers the clinic gallery admin classes)

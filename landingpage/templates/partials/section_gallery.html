@@ -1,0 +1,32 @@
+{% if gallery_section %}{% with s=gallery_section %}
+<section id="about" class="gl-section" aria-labelledby="about-title" lang="{{ lang }}" dir="{{ dir }}"{% if s.slider %} data-slider{% endif %}>
+  <div class="container gl-container">
+    <p class="gl-eyebrow">{{ s.eyebrow }}</p>
+    <h2 id="about-title" class="gl-title">{{ s.heading }}</h2>
+    <p class="gl-subtitle">{{ s.subtitle }}</p>
+
+    {% if s.slider %}
+    <div class="gl-slider" data-mode="slider" data-position="{{ s.position_template }}">
+      <button type="button" class="gl-arrow gl-prev" data-prev aria-label="{{ ui.gl_prev }}" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <ul id="gl-track" class="gl-track" data-track role="region" aria-label="{{ ui.gl_slider_label }}" tabindex="0">
+        {% for p in s.photos %}{% include "partials/gallery_photo.html" %}{% endfor %}
+      </ul>
+      <button type="button" class="gl-arrow gl-next" data-next aria-label="{{ ui.gl_next }}" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <p class="visually-hidden" id="gl-status" data-status aria-live="polite"></p>
+    </div>
+    <button type="button" class="gl-viewall" data-viewall aria-expanded="false" aria-controls="gl-track" data-more="{{ ui.gl_view_all }}" data-less="{{ ui.gl_show_less }}" hidden>
+      <span class="gl-viewall-label" data-viewall-label>{{ ui.gl_view_all }}</span>
+      <svg class="gl-viewall-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+    {% else %}
+    <ul class="gl-grid gl-n{{ s.count }}" aria-label="{{ ui.gl_slider_label }}">
+      {% for p in s.photos %}{% include "partials/gallery_photo.html" %}{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>
+{% endwith %}{% endif %}

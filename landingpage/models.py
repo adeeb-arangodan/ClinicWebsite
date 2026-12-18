@@ -403,6 +403,133 @@ def _delete_department_files(sender, instance, **kwargs):
             imaging.remove_variants(f'{instance.image_stem()}-{w}', imaging.AD_FORMATS)
 
 
+# --- Clinic gallery ("Your clinic experience"; replaces the About section) ---
+GALLERY_CACHE_KEYS = [f'gallery_raw:{lang}' for lang in ('en', 'ar')]
+GALLERY_IMAGE_WIDTHS = (640, 1280)
+GALLERY_IMAGE_MAX_BYTES = 3 * 1024 * 1024
+GALLERY_IMAGE_MIN_WIDTH = 1200
+
+
+def validate_gallery_image(f):
+    from PIL import Image, UnidentifiedImageError
+    if f.size > GALLERY_IMAGE_MAX_BYTES:
+        raise ValidationError('The photo is larger than 3 MB.')
+    try:
+        f.seek(0)
+        with Image.open(f) as im:
+            fmt, size = im.format, im.size
+        f.seek(0)
+    except (UnidentifiedImageError, OSError):
+        raise ValidationError('Upload a PNG, JPG or WebP image.')
+    if fmt not in ('PNG', 'JPEG', 'WEBP'):
+        raise ValidationError('Upload a PNG, JPG or WebP image.')
+    if size[0] < GALLERY_IMAGE_MIN_WIDTH:
+        raise ValidationError(f'The photo is too narrow ({size[0]} px). Minimum width {GALLERY_IMAGE_MIN_WIDTH} px.')
+    if size[0] < size[1]:
+        raise ValidationError(f'Use a landscape photo (wider than tall); this one is {size[0]} x {size[1]}.')
+
+
+class ClinicPhotoTag(models.Model):
+    """The short label shown on a clinic photo (Reception, Laboratory, ...). Reusable across photos."""
+    name_en = models.CharField('name (English)', max_length=60)
+    name_ar = models.CharField('name (Arabic)', max_length=60)
+    slug = models.SlugField(unique=True, blank=True, help_text='Filled in from the English name.')
+    sort_order = models.PositiveIntegerField(default=0, help_text='Lower numbers show first in lists.')
+    is_active = models.BooleanField(default=True, help_text='Inactive tags are hidden from the tag list; photos already using one keep showing.')
+
+    class Meta:
+        ordering = ['sort_order', 'id']
+
+    def __str__(self):
+        return self.name_en
+
+    def _unique_slug(self):
+        base = slugify(self.name_en)[:50] or 'tag'
+        slug, n = base, 2
+        while ClinicPhotoTag.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+            slug, n = f'{base}-{n}', n + 1
+        return slug
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = self._unique_slug()
+        super().save(*args, **kwargs)
+
+
+class ClinicPhoto(models.Model):
+    image = models.ImageField(upload_to='gallery/originals/', validators=[validate_gallery_image],
+                              help_text='Landscape photo, PNG, JPG or WebP, at least 1200 px wide, up to 3 MB. '
+                                        'Do not show identifiable patients without their written consent.')
+    tag = models.ForeignKey(ClinicPhotoTag, on_delete=models.PROTECT, related_name='photos',
+                            help_text='The label shown on the photo, e.g. Reception.')
+    title_en = models.CharField('title (English)', max_length=120, blank=True)
+    title_ar = models.CharField('title (Arabic)', max_length=120, blank=True)
+    alt_en = models.CharField('alt text (English)', max_length=160,
+                              help_text='Describe the photo for people who cannot see it, e.g. "Reception desk with staff welcoming patients".')
+    alt_ar = models.CharField('alt text (Arabic)', max_length=160, blank=True)
+    featured = models.BooleanField(default=False, help_text='Shown first and wider. Without one, the first photo is the wide one.')
+    sort_order = models.PositiveIntegerField(default=0, help_text='Lower numbers show first.')
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['sort_order', '-created_at']
+
+    def __str__(self):
+        return f'{self.tag} - {self.alt_en[:40]}'
+
+    def clean(self):
+        if self.is_active and not (self.alt_ar or '').strip():
+            raise ValidationError({'alt_ar': 'The Arabic alt text is required for a photo shown on the website.'})
+
+    def image_stem(self, tag_slug=None):
+        return str(settings.MEDIA_ROOT / 'gallery' / f'{tag_slug or self.tag.slug}-{self.pk}')
+
+    def image_urls(self):
+        """URLs of the generated sizes, or None without an image."""
+        if not self.image or not self.pk:
+            return None
+        base = f'{settings.MEDIA_URL}gallery/{self.tag.slug}-{self.pk}'
+        small, large = GALLERY_IMAGE_WIDTHS
+        return {'webp_small': f'{base}-{small}.webp', 'jpg_small': f'{base}-{small}.jpg',
+                'webp_large': f'{base}-{large}.webp', 'jpg_large': f'{base}-{large}.jpg'}
+
+    def _remove_variants(self, tag_slug):
+        for w in GALLERY_IMAGE_WIDTHS:
+            imaging.remove_variants(f'{self.image_stem(tag_slug)}-{w}', imaging.AD_FORMATS)
+
+    def save(self, *args, **kwargs):
+        old = ClinicPhoto.objects.select_related('tag').filter(pk=self.pk).first() if self.pk else None
+        super().save(*args, **kwargs)   # the primary key is part of the file name
+        if old and old.image and (old.tag.slug != self.tag.slug or old.image.name != self.image.name or not self.image):
+            old._remove_variants(old.tag.slug)
+            if old.image.name != self.image.name:
+                old.image.storage.delete(old.image.name)   # the replaced original
+        if not self.image:
+            return
+        stems = [f'{self.image_stem()}-{w}' for w in GALLERY_IMAGE_WIDTHS]
+        changed = old is None or old.image.name != self.image.name or old.tag.slug != self.tag.slug
+        if changed or not all(imaging.variants_exist(st, imaging.AD_FORMATS) for st in stems):
+            imaging.make_ad_variants(self.image.path, self.image_stem(), GALLERY_IMAGE_WIDTHS)
+
+
+@receiver(post_delete, sender=ClinicPhoto)
+def _delete_gallery_files(sender, instance, **kwargs):
+    if instance.image:
+        instance._remove_variants(instance.tag.slug)
+        try:
+            instance.image.delete(save=False)
+        except OSError:
+            pass
+
+
+@receiver([post_save, post_delete], sender=ClinicPhoto)
+@receiver([post_save, post_delete], sender=ClinicPhotoTag)
+def _clear_gallery_cache(sender, **kwargs):
+    cache.delete_many(GALLERY_CACHE_KEYS)
+
+
 class Doctor(models.Model):
     name_en = models.CharField('name (English)', max_length=100, help_text='Without "Dr."')
     name_ar = models.CharField('name (Arabic)', max_length=100, blank=True, help_text='Without the Arabic "Dr." prefix')

@@ -1229,3 +1229,193 @@ class DepartmentAdminTests(TestCase):
         html = self.client.get(f'/admin/landingpage/department/{d.pk}/change/').content.decode()
         for text in ('Card on the home page', 'Department page (coming later)', 'Contact', 'show_in_services', 'sub_description_en'):
             self.assertIn(text, html)
+
+
+# --- Clinic gallery ---
+from .gallery import get_gallery_section  # noqa: E402
+from .models import ClinicPhoto, ClinicPhotoTag, validate_gallery_image  # noqa: E402
+from django.db.models import ProtectedError  # noqa: E402
+
+GL_MEDIA = Path(tempfile.mkdtemp(prefix='gl-media-'))
+
+
+def photo_file(name='p.jpg', size=(1300, 800), fmt='JPEG'):
+    buf = io.BytesIO()
+    Image.new('RGB', size, (30, 120, 140)).save(buf, fmt)
+    return SimpleUploadedFile(name, buf.getvalue())
+
+
+def make_photo(tag='reception', alt='Reception desk', alt_ar='مكتب الاستقبال', **kw):
+    p = ClinicPhoto(image=photo_file(), tag=ClinicPhotoTag.objects.get(slug=tag), alt_en=alt, alt_ar=alt_ar, **kw)
+    p.save()
+    return p
+
+
+@override_settings(MEDIA_ROOT=GL_MEDIA)
+class GalleryTests(TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        shutil.rmtree(GL_MEDIA, ignore_errors=True)
+
+    def setUp(self):
+        cache.clear()
+
+    def section(self, lang='en'):
+        return get_gallery_section(lang, UI[lang])
+
+    # model
+    def test_starter_tags_seeded_and_no_photos(self):
+        self.assertTrue(ClinicPhotoTag.objects.filter(slug='reception').exists())
+        self.assertEqual(ClinicPhoto.objects.count(), 0)
+        self.assertIsNone(self.section())
+
+    def test_validator(self):
+        for f, msg in ((photo_file(size=(900, 600)), 'too narrow'), (photo_file(size=(1300, 1600)), 'landscape'),
+                       (SimpleUploadedFile('x.png', b'not an image'), 'PNG, JPG or WebP')):
+            with self.assertRaisesMessage(ValidationError, msg):
+                validate_gallery_image(f)
+        big = photo_file()
+        big.size = 4 * 1024 * 1024
+        with self.assertRaisesMessage(ValidationError, '3 MB'):
+            validate_gallery_image(big)
+        validate_gallery_image(photo_file(fmt='PNG'))
+
+    def test_variants_created_replaced_and_deleted(self):
+        p = make_photo()
+        stems = [f'{p.image_stem()}-{w}' for w in (640, 1280)]
+        self.assertTrue(all(Path(f'{s}.{e}').exists() for s in stems for e in ('webp', 'jpg')))
+        old_original = p.image.name
+        p.tag = ClinicPhotoTag.objects.get(slug='laboratory')
+        p.save()
+        self.assertFalse(Path(f'{stems[0]}.webp').exists())
+        self.assertTrue(Path(f'{p.image_stem()}-640.webp').exists())
+        new = [f'{p.image_stem()}-{w}' for w in (640, 1280)]
+        p.image.save('q.jpg', photo_file('q.jpg'), save=False)
+        p.save()
+        self.assertFalse(Path(settings_media(old_original)).exists())
+        p.delete()
+        self.assertFalse(any(Path(f'{s}.{e}').exists() for s in new for e in ('webp', 'jpg')))
+
+    def test_tag_protect_and_unique_slug(self):
+        make_photo()
+        with self.assertRaises(ProtectedError):
+            ClinicPhotoTag.objects.get(slug='reception').delete()
+        a = ClinicPhotoTag.objects.create(name_en='Reception', name_ar='س')
+        self.assertEqual(a.slug, 'reception-2')
+
+    def test_alt_ar_required_when_active(self):
+        p = ClinicPhoto(tag=ClinicPhotoTag.objects.get(slug='reception'), alt_en='x', is_active=True)
+        with self.assertRaises(ValidationError) as ctx:
+            p.clean()
+        self.assertIn('alt_ar', ctx.exception.message_dict)
+        p.is_active = False
+        p.clean()
+
+    # builder
+    def test_order_featured_first_and_inactive_hidden(self):
+        make_photo(alt='A', sort_order=1)
+        make_photo(alt='B', sort_order=2, featured=True)
+        make_photo(alt='C', sort_order=3, is_active=False)
+        s = self.section()
+        self.assertEqual([p['alt'] for p in s['photos']], ['B', 'A'])
+        self.assertEqual(s['count'], 2)
+        self.assertFalse(s['slider'])
+
+    def test_language_text_and_fallback(self):
+        make_photo(alt='Reception desk', alt_ar='مكتب الاستقبال')
+        self.assertEqual(self.section('ar')['photos'][0]['tag'], 'الاستقبال')
+        self.assertEqual(self.section('en')['photos'][0]['tag'], 'Reception')
+        self.assertEqual(self.section('ar')['photos'][0]['alt'], 'مكتب الاستقبال')
+
+    def test_cache_cleared_on_photo_and_tag_change(self):
+        p = make_photo()
+        self.assertEqual(self.section()['photos'][0]['tag'], 'Reception')
+        t = p.tag
+        t.name_en = 'Front desk'
+        t.save()
+        self.assertEqual(self.section()['photos'][0]['tag'], 'Front desk')
+        p.is_active = False
+        p.save()
+        self.assertIsNone(self.section())
+
+    def test_missing_file_skipped_and_database_error(self):
+        p = make_photo()
+        Path(f'{p.image_stem()}-640.webp').unlink()
+        self.assertIsNone(self.section())
+        cache.clear()
+        with mock.patch('landingpage.gallery._raw', side_effect=DatabaseError):
+            self.assertIsNone(self.section())
+
+    def test_slider_from_four_photos(self):
+        for i in range(3):
+            make_photo(alt=f'P{i}')
+        self.assertFalse(self.section()['slider'])
+        make_photo(alt='P3')
+        self.assertTrue(self.section()['slider'])
+
+    # page
+    def test_page_hidden_without_photos_and_about_gone(self):
+        for url in ('/', '/ar/'):
+            html = self.client.get(url).content.decode()
+            self.assertNotIn('class="gl-section"', html)
+            self.assertNotIn('About Safa Makkah', html)
+            self.assertNotIn('polyclinic-2-reception.jpg', html)
+
+    def test_page_markup_static_en_and_ar(self):
+        for i in range(3):
+            make_photo(alt=f'P{i}', alt_ar=f'ص{i}')
+        en = self.client.get('/').content.decode()
+        self.assertIn('id="about"', en)
+        self.assertEqual(en.count('id="about"'), 1)
+        self.assertIn('>A welcoming space for care.</h2>', en)
+        self.assertIn('gl-n3', en)
+        self.assertNotIn('data-slider data-mode', en)
+        self.assertIn('class="gl-tag">Reception<', en)
+        self.assertIn('loading="lazy"', en)
+        self.assertNotIn('TODO', en[en.index('gl-section'):en.index('</section>', en.index('gl-section'))])
+        ar = self.client.get('/ar/').content.decode()
+        self.assertIn('مساحة مرحّبة للرعاية.', ar)
+        self.assertIn('class="gl-tag">الاستقبال<', ar)
+
+    def test_page_markup_slider(self):
+        for i in range(4):
+            make_photo(alt=f'P{i}')
+        html = self.client.get('/').content.decode()
+        sec = html[html.index('class="gl-section"'):]
+        self.assertIn('data-slider', sec[:200])
+        self.assertIn('data-viewall', sec)
+        self.assertEqual(sec[:sec.index('</section>')].count('data-card'), 4)
+        self.assertIn('js/slider.js', html)
+
+
+def settings_media(name):
+    return str(GL_MEDIA / name)
+
+
+@override_settings(MEDIA_ROOT=GL_MEDIA)
+class GalleryAdminTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client.force_login(get_user_model().objects.create_superuser('gadmin', 'g@example.com', 'x'))
+
+    def test_pages_load_and_add_photo(self):
+        for path in ('clinicphoto/', 'clinicphoto/add/', 'clinicphototag/', 'clinicphototag/add/'):
+            self.assertEqual(self.client.get(f'/admin/landingpage/{path}').status_code, 200)
+        tag = ClinicPhotoTag.objects.get(slug='pharmacy')
+        r = self.client.post('/admin/landingpage/clinicphoto/add/', {
+            'image': photo_file(), 'tag': tag.pk, 'alt_en': 'Pharmacy counter', 'alt_ar': 'ص',
+            'title_en': '', 'title_ar': '', 'is_active': 'on', 'sort_order': 0})
+        self.assertEqual(r.status_code, 302)
+        p = ClinicPhoto.objects.get()
+        self.assertTrue(Path(f'{p.image_stem()}-640.webp').exists())
+        self.assertIn('<img', self.client.get('/admin/landingpage/clinicphoto/').content.decode())
+
+    def test_only_superuser_deletes(self):
+        staff = get_user_model().objects.create_user('gstaff', 'gs@example.com', 'x', is_staff=True)
+        from django.contrib.auth.models import Permission
+        staff.user_permissions.set(Permission.objects.filter(codename__in=('delete_clinicphoto', 'view_clinicphoto')))
+        self.client.force_login(staff)
+        p = make_photo()
+        self.assertEqual(self.client.post(f'/admin/landingpage/clinicphoto/{p.pk}/delete/', {'post': 'yes'}).status_code, 403)
+        self.assertTrue(ClinicPhoto.objects.filter(pk=p.pk).exists())

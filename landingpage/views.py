@@ -8,6 +8,7 @@ from django.shortcuts import render
 from .doctors import get_doctors_section
 from .insurance import get_insurance_section
 from .departments import get_departments_section
+from .gallery import get_gallery_section
 from .packages import get_packages_section
 from .infostrip import get_info_slots
 from .models import PageSeo
@@ -189,6 +190,15 @@ UI = {
         'dp_prev': 'Previous services',
         'dp_next': 'Next services',
         'dp_position': 'Showing services {from} to {to} of {total}',
+        'gl_eyebrow': 'Your clinic experience',
+        'gl_heading': 'A welcoming space for care.',
+        'gl_subtitle': 'Take a look inside Safa Makkah Polyclinic 2 in Riyadh: a calm reception, a modern laboratory and a pharmacy under one roof.',
+        'gl_slider_label': 'Clinic photos',
+        'gl_view_all': 'View all photos',
+        'gl_show_less': 'Show less',
+        'gl_prev': 'Previous photos',
+        'gl_next': 'Next photos',
+        'gl_position': 'Showing photos {from} to {to} of {total}',
         'pk_eyebrow': 'Health checkup packages',
         'pk_heading': 'Make time for your health.',
         'pk_subtitle': 'Choose a package, then ask our team to confirm what it includes and when to visit.',
@@ -280,6 +290,15 @@ UI = {
         'dp_prev': 'الخدمات السابقة',
         'dp_next': 'الخدمات التالية',
         'dp_position': 'عرض الخدمات {from} إلى {to} من {total}',
+        'gl_eyebrow': 'تجربتك في العيادة',
+        'gl_heading': 'مساحة مرحّبة للرعاية.',
+        'gl_subtitle': 'ألقِ نظرة داخل عيادات صفا مكة 2 في الرياض: استقبال هادئ ومختبر حديث وصيدلية تحت سقف واحد.',
+        'gl_slider_label': 'صور العيادة',
+        'gl_view_all': 'عرض كل الصور',
+        'gl_show_less': 'عرض أقل',
+        'gl_prev': 'الصور السابقة',
+        'gl_next': 'الصور التالية',
+        'gl_position': 'عرض الصور {from} إلى {to} من {total}',
         'pk_eyebrow': 'باقات الفحص الصحي',
         'pk_heading': 'خصّص وقتاً لصحتك.',
         'pk_subtitle': 'اختر الباقة، ثم اسأل فريقنا للتأكد من محتوياتها وموعد الزيارة.',
@@ -347,6 +366,7 @@ def index(request, lang='en'):
         'doctors_section': doctors_section,
         'insurance_section': get_insurance_section(lang, UI[lang]),
         'departments_section': get_departments_section(lang, UI[lang]),
+        'gallery_section': get_gallery_section(lang, UI[lang]),
         'packages_section': get_packages_section(lang, UI[lang]),
         'ui': UI[lang],
         'base_url': base_url,
