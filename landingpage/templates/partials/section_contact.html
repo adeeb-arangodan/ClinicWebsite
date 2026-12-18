@@ -1,33 +1,80 @@
-{% load static %}
-<section id="contact" class="py-5 bg-light" aria-labelledby="contact-title">
-  <div class="container">
-    {# TODO: real NAP in views.SITE (single source for footer, contact and JSON-LD) #}
-    <h2 id="contact-title" class="mb-4">Contact and Find Us in {{ site.city }}</h2>
-    <div class="row g-4">
-      <div class="col-12 col-lg-5">
-        <h3 class="h5">Address</h3>
-        <address>
-          <strong>{{ site.name }}</strong><br>
-          {{ site.street }}<br>
-          {{ site.city }}, {{ site.country }}
-        </address>
-        <h3 class="h5">Phone</h3>
-        <p><a href="tel:{{ site.phone_href }}">{{ site.phone }}</a></p>
-        <h3 class="h5">Opening Hours</h3>
-        <ul class="list-unstyled">
-          {% for h in site.hours %}<li>{{ h.label }}: {{ h.text }}</li>{% endfor %}
-        </ul>
-        <p>
-          <a class="btn btn-primary" href="{{ site.directions_url }}" rel="noopener">Get directions to the clinic</a>
-          <a class="btn btn-outline-primary" href="{{ site.gbp_url }}" rel="noopener">View us on Google Maps</a>
-        </p>
-      </div>
-      <div class="col-12 col-lg-7">
-        <div class="ratio ratio-16x9">
-          <iframe src="{{ site.map_embed_url }}" title="Map showing the location of {{ site.name }} in {{ site.city }}"
-                  loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+{% with s=contact_section %}
+<section id="contact" class="ct-section" aria-label="{{ ui.contact }}" lang="{{ lang }}" dir="{{ dir }}">
+  <div class="container ct-container">
+    <div class="ct-grid">
+      {% if s.has_form %}
+      <form class="ct-panel" aria-labelledby="ct-form-title" novalidate data-contact
+            data-wa-default="{{ s.wa_default }}" data-mail-to="{{ s.mail_to }}" data-lang="{{ lang }}"
+            data-intro="{{ ui.ct_wa_intro }}" data-subject="{{ ui.ct_mail_subject }}"
+            data-l-name="{{ ui.ct_line_name }}" data-l-mobile="{{ ui.ct_line_mobile }}" data-l-about="{{ ui.ct_line_about }}"
+            data-l-day="{{ ui.ct_line_day }}" data-l-time="{{ ui.ct_line_time }}" data-l-message="{{ ui.ct_line_message }}"
+            data-am="{{ ui.ct_am }}" data-pm="{{ ui.ct_pm }}" data-status-wa="{{ ui.ct_status_wa }}" data-status-mail="{{ ui.ct_status_mail }}">
+        <p class="ct-eyebrow">{{ ui.ct_form_eyebrow }}</p>
+        <h2 id="ct-form-title" class="ct-form-title">{{ ui.ct_form_heading }}</h2>
+        <div class="ct-fields">
+          <div class="ct-field">
+            <label for="ct-name">{{ ui.ct_name }}</label>
+            <input id="ct-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="{{ ui.ct_name_ph }}" dir="auto" aria-describedby="ct-err-name" required>
+            <p class="ct-error" id="ct-err-name" hidden>{{ ui.ct_err_name }}</p>
+          </div>
+          <div class="ct-field">
+            <label for="ct-mobile">{{ ui.ct_mobile }}</label>
+            <input id="ct-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="{{ ui.ct_mobile_ph }}" dir="auto" aria-describedby="ct-err-mobile" required>
+            <p class="ct-error" id="ct-err-mobile" hidden>{{ ui.ct_err_mobile }}</p>
+          </div>
+          <div class="ct-field ct-wide">
+            <label for="ct-about">{{ ui.ct_about }}</label>
+            <select id="ct-about" name="about">
+              {% for svc in s.services %}<option value="{{ svc.name }}" data-number="{{ svc.number }}">{{ svc.name }}</option>{% endfor %}
+              <option value="{{ ui.ct_other }}" data-number="{{ s.wa_default }}">{{ ui.ct_other }}</option>
+            </select>
+          </div>
+          <div class="ct-field">
+            <label for="ct-day">{{ ui.ct_day }}</label>
+            <input id="ct-day" name="day" type="date" min="{{ s.today }}">
+          </div>
+          <div class="ct-field">
+            <label for="ct-time">{{ ui.ct_time }}</label>
+            <input id="ct-time" name="time" type="time">
+          </div>
+          <div class="ct-field ct-wide">
+            <label for="ct-message">{{ ui.ct_message }}</label>
+            <textarea id="ct-message" name="message" rows="4" maxlength="300" placeholder="{{ ui.ct_message_ph }}" dir="auto"></textarea>
+          </div>
         </div>
+        <div class="ct-buttons">
+          {% if s.wa_default %}<a class="ct-btn ct-btn-wa" href="https://wa.me/{{ s.wa_default }}" target="_blank" rel="noopener noreferrer" data-wa><span>{{ ui.ct_btn_wa }}</span>{% include "partials/ct_icon.html" with name="ext" %}</a>{% endif %}
+          {% if s.mail_to %}<a class="ct-btn ct-btn-mail" href="mailto:{{ s.mail_to }}" data-mail><span>{{ ui.ct_btn_mail }}</span>{% include "partials/ct_icon.html" with name="ext" %}</a>{% endif %}
+        </div>
+        <p class="ct-note">{{ ui.ct_note }}</p>
+        <p class="visually-hidden" aria-live="polite" data-status></p>
+      </form>
+      {% endif %}
+
+      <div class="ct-info">
+        <p class="ct-eyebrow">{{ ui.ct_find_eyebrow }}</p>
+        <h2 id="contact-title" class="ct-title">{{ s.heading }}</h2>
+        {% if s.address %}<address class="ct-address">{{ s.address }}</address>{% endif %}
+        <ul class="ct-rows">
+          {% if s.phone %}<li><span class="ct-ico">{% include "partials/ct_icon.html" with name="phone" %}</span><div><strong>{{ ui.ct_call }}</strong>
+            <span>{% for p in s.phone %}{% if p.href %}<a href="{{ p.href }}"><bdi dir="ltr">{{ p.text }}</bdi></a>{% else %}<bdi dir="ltr">{{ p.text }}</bdi>{% endif %}{% if not forloop.last %} &middot; {% endif %}{% endfor %}</span></div></li>{% endif %}
+          {% if s.whatsapp %}<li><span class="ct-ico">{% include "partials/ct_icon.html" with name="whatsapp" %}</span><div><strong>{{ ui.ct_whatsapp }}</strong>
+            <span><a href="{{ s.whatsapp.href }}" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{{ s.whatsapp.text }}</bdi><span class="visually-hidden"> {{ ui.ct_new_tab }}</span></a></span></div></li>{% endif %}
+          {% if s.email %}<li><span class="ct-ico">{% include "partials/ct_icon.html" with name="mail" %}</span><div><strong>{{ ui.ct_email }}</strong>
+            <span>{% for p in s.email %}<a href="{{ p.href }}"><bdi dir="ltr">{{ p.text }}</bdi></a>{% endfor %}</span></div></li>{% endif %}
+          {% if s.hours %}<li><span class="ct-ico">{% include "partials/ct_icon.html" with name="clock" %}</span><div><strong>{{ ui.ct_hours }}</strong>
+            <span>{% for p in s.hours %}{{ p.text }}{% endfor %}</span></div></li>{% endif %}
+        </ul>
+        {% if s.area or s.maps_url %}
+        {% if s.maps_url %}<a class="ct-map" href="{{ s.maps_url }}" target="_blank" rel="noopener noreferrer">{% else %}<div class="ct-map">{% endif %}
+          <span class="ct-map-pin">{% include "partials/ct_icon.html" with name="pin" %}</span>
+          {% if s.area %}<span class="ct-map-area">{{ s.area }}</span>{% endif %}
+          {% if s.maps_url %}<span class="ct-map-cta">{{ ui.ct_map_cta }}<span class="visually-hidden"> {{ ui.ct_new_tab }}</span></span>{% endif %}
+        {% if s.maps_url %}</a>{% else %}</div>{% endif %}
+        {% endif %}
+        {% if s.directions_url %}<a class="ct-directions" href="{{ s.directions_url }}" target="_blank" rel="noopener noreferrer"><span>{{ ui.ct_directions }}</span>{% include "partials/ct_icon.html" with name="ext" %}<span class="visually-hidden"> {{ ui.ct_new_tab }}</span></a>{% endif %}
       </div>
     </div>
   </div>
 </section>
+{% endwith %}

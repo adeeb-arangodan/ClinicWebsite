@@ -1800,3 +1800,237 @@ class FaqAdminTests(TestCase):
         self.client.force_login(staff)
         item = FaqItem.objects.first()
         self.assertEqual(self.client.post(f'/admin/landingpage/faqitem/{item.pk}/delete/', {'post': 'yes'}).status_code, 403)
+
+
+# --- Contact section ---
+from .contact import format_intl, get_contact_section, nap as contact_nap_data  # noqa: E402
+from .models import ContactSettings  # noqa: E402
+
+
+def set_slot(key, value='', enabled=True, value_ar=''):
+    InfoSlot.objects.update_or_create(key=key, defaults={'value': value, 'value_ar': value_ar, 'is_enabled': enabled})
+    cache.clear()
+
+
+class ContactModelTests(TestCase):
+    def test_seeded_row_and_singleton(self):
+        s = ContactSettings.get_solo()
+        self.assertEqual(s.pk, 1)
+        self.assertIn('Batha', s.area_en)
+        self.assertEqual(s.maps_url, '')
+        ContactSettings(area_en='A', area_ar='ا', address_en='x', address_ar='س').save()
+        self.assertEqual(ContactSettings.objects.count(), 1)
+
+    def test_clean_rules(self):
+        base = dict(area_en='A', area_ar='ا', address_en='x', address_ar='س')
+        ContactSettings(**base).full_clean()
+        for kw in ({'latitude': Decimal('24.7')}, {'longitude': Decimal('46.7')}, {'latitude': Decimal('95'), 'longitude': Decimal('46')},
+                   {'maps_url': 'https://example.com/map'}, {'directions_url': 'http://g.page/x'}, {'area_en': ''}, {'address_ar': ''}):
+            with self.assertRaises(ValidationError, msg=str(kw)):
+                ContactSettings(**{**base, **kw}).full_clean()
+        ContactSettings(**base, latitude=Decimal('24.7'), longitude=Decimal('46.7'), maps_url='https://maps.app.goo.gl/abc').full_clean()
+
+
+class ContactBuilderTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def section(self, lang='en'):
+        return get_contact_section(lang, UI[lang])
+
+    def test_format_intl(self):
+        self.assertEqual(format_intl('966566331262', 'en'), '+966 56 633 1262')
+        self.assertEqual(format_intl('966566331262', 'ar'), '+٩٦٦ ٥٦ ٦٣٣ ١٢٦٢')
+        self.assertEqual(format_intl('4915112345678', 'en'), '+4915112345678')
+
+    def test_rows_come_from_info_strip(self):
+        set_slot('phone', '011 404 0188 · 056 998 6270')
+        set_slot('email', 'hello@example.com')
+        set_slot('hours', '7 AM - 12 AM, every day')
+        s = self.section()
+        self.assertEqual([p['text'] for p in s['phone']], ['011 404 0188', '056 998 6270'])
+        self.assertTrue(s['phone'][0]['href'].startswith('tel:+966'))
+        self.assertEqual(s['email'][0]['href'], 'mailto:hello@example.com')
+        self.assertEqual(s['hours'][0]['text'], '7 AM - 12 AM, every day')
+        self.assertEqual(s['mail_to'], 'hello@example.com')
+
+    def test_disabled_slot_row_skipped(self):
+        set_slot('email', 'hello@example.com', enabled=False)
+        self.assertEqual(self.section()['email'], [])
+
+    def test_whatsapp_from_slot_else_phone(self):
+        set_slot('whatsapp', '+966 56 184 1555')
+        self.assertEqual(self.section()['whatsapp']['text'], '+966 56 184 1555')
+        self.assertEqual(self.section()['wa_default'], '966561841555')
+        InfoSlot.objects.filter(key='whatsapp').delete()
+        set_slot('phone', '+966 56 633 1262')
+        self.assertEqual(self.section()['wa_default'], '966566331262')
+        self.assertIn('٩٦٦', self.section('ar')['whatsapp']['text'])
+
+    def test_services_and_own_number(self):
+        set_slot('whatsapp', '+966 56 184 1555')
+        item = ServiceEnquiryItem.objects.get(name_en='New Iqama')
+        item.whatsapp_number = '966555000111'
+        item.save()
+        by_name = {x['name']: x['number'] for x in self.section()['services']}
+        self.assertEqual(by_name['New Iqama'], '966555000111')
+        self.assertEqual(by_name['Doctor Consultation'], '966561841555')
+        item.is_active = False
+        item.save()
+        self.assertNotIn('New Iqama', [x['name'] for x in self.section()['services']])
+
+    def test_heading_area_directions_and_cache(self):
+        s = self.section()
+        self.assertEqual(s['heading'], 'Right here in Batha, Riyadh.')
+        self.assertEqual(self.section('ar')['heading'], 'في قلب البطحاء، الرياض.')
+        self.assertIsNone(s['directions_url'])
+        c = ContactSettings.get_solo()
+        c.latitude, c.longitude = Decimal('24.6'), Decimal('46.7')
+        c.save()
+        self.assertEqual(self.section()['directions_url'], 'https://www.google.com/maps/dir/?api=1&destination=24.600000,46.700000')
+        c.directions_url = 'https://maps.app.goo.gl/own'
+        c.save()
+        self.assertEqual(self.section()['directions_url'], 'https://maps.app.goo.gl/own')
+        c.maps_url = 'https://maps.app.goo.gl/map'
+        c.area_en = 'Olaya, Riyadh'
+        c.save()
+        self.assertEqual(self.section()['maps_url'], 'https://maps.app.goo.gl/map')
+        self.assertEqual(self.section()['heading'], 'Right here in Olaya, Riyadh.')
+
+    def test_email_recipient_override_and_has_form(self):
+        set_slot('email', 'slot@example.com')
+        c = ContactSettings.get_solo()
+        c.email_to = 'staff@example.com'
+        c.save()
+        self.assertEqual(self.section()['mail_to'], 'staff@example.com')
+        self.assertTrue(self.section()['has_form'])
+
+    def test_database_error_returns_minimal_section(self):
+        with mock.patch('landingpage.contact._raw', side_effect=DatabaseError):
+            s = self.section()
+        self.assertFalse(s['has_form'])
+        self.assertEqual(s['phone'], [])
+        self.assertTrue(s['heading'])
+
+    def test_nap(self):
+        set_slot('phone', '+966 56 633 1262')
+        n = contact_nap_data('en', UI['en'])
+        self.assertEqual(n['phone_href'], '+966566331262')
+        self.assertIn('Batha', n['address_en'])
+        self.assertIsNone(n['geo'])
+
+
+class ContactPageTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        set_slot('whatsapp', '+966 56 184 1555')
+        set_slot('email', 'hello@example.com')
+
+    def sec(self, url='/'):
+        html = self.client.get(url).content.decode()
+        i = html.index('id="contact"')
+        return html, html[i:html.index('</section>', i)]
+
+    def test_section_en_and_ar(self):
+        html, en = self.sec()
+        self.assertEqual(html.count('id="contact"'), 1)
+        self.assertIn('>Request an appointment or enquiry.</h2>', en)
+        self.assertIn('>Right here in Batha, Riyadh.</h2>', en)
+        self.assertIn('This form prepares a WhatsApp message; it does not confirm an appointment.', en)
+        self.assertNotIn('Contact and Find Us', html)
+        self.assertNotIn('TODO', en)
+        _, ar = self.sec('/ar/')
+        self.assertIn('اطلب موعداً أو استفساراً.', ar)
+        self.assertIn('في قلب البطحاء، الرياض.', ar)
+
+    def test_form_has_no_server_endpoint(self):
+        _, en = self.sec()
+        form = en[en.index('<form'):en.index('</form>')]
+        self.assertNotIn('action=', form)
+        self.assertNotIn('csrfmiddlewaretoken', form)
+        self.assertIn('href="https://wa.me/966561841555"', form)
+        self.assertIn('href="mailto:hello@example.com"', form)
+        self.assertIn('data-number="966561841555"', form)
+        self.assertIn('<option value="Other"', form)
+        self.assertIn('novalidate', form)
+
+    def test_no_iframe_and_external_links_safe(self):
+        c = ContactSettings.get_solo()
+        c.maps_url = 'https://maps.app.goo.gl/map'
+        c.directions_url = 'https://maps.app.goo.gl/dir'
+        c.save()
+        html, en = self.sec()
+        self.assertNotIn('<iframe', html)
+        for url in ('https://maps.app.goo.gl/map', 'https://maps.app.goo.gl/dir'):
+            self.assertIn(f'href="{url}" target="_blank" rel="noopener noreferrer"', en)
+        self.assertIn('Get directions', en)
+
+    def test_directions_and_map_link_hidden_without_links(self):
+        _, en = self.sec()
+        self.assertNotIn('ct-directions', en)
+        self.assertNotIn('<a class="ct-map"', en)
+        self.assertIn('class="ct-map"', en)
+
+    def test_rows_and_escaping(self):
+        set_slot('phone', '011 404 0188 · 056 998 6270')
+        c = ContactSettings.get_solo()
+        c.address_en = 'Near <b>Metro</b>'
+        c.save()
+        _, en = self.sec()
+        self.assertIn('href="tel:+966114040188"', en)
+        self.assertIn('href="tel:+966569986270"', en)
+        self.assertIn('Near &lt;b&gt;Metro&lt;/b&gt;', en)
+
+    def test_form_hidden_without_any_number_or_email(self):
+        InfoSlot.objects.filter(key__in=('phone', 'whatsapp', 'email')).delete()
+        cache.clear()
+        html, en = self.sec()
+        self.assertNotIn('<form', en)
+        self.assertNotIn('js/contact.js', html)
+        self.assertIn('ct-title', en)
+
+    def test_footer_and_jsonld_use_database_values(self):
+        set_slot('phone', '+966 56 633 1262')
+        html = self.client.get('/').content.decode()
+        footer = html[html.index('<footer'):]
+        self.assertIn('Near Batha Metro Station', footer)
+        self.assertIn('tel:+966566331262', footer)
+        clinic = [b for b in jsonld_types(html) if 'MedicalClinic' in (b.get('@type') if isinstance(b.get('@type'), list) else [b.get('@type')])][0]
+        self.assertEqual(clinic['telephone'], '+966566331262')
+        self.assertIn('Batha', clinic['address']['streetAddress'])
+        self.assertNotIn('geo', clinic)
+        self.assertTrue(clinic['openingHoursSpecification'])
+        c = ContactSettings.get_solo()
+        c.latitude, c.longitude = Decimal('24.6'), Decimal('46.7')
+        c.save()
+        html = self.client.get('/').content.decode()
+        clinic = [b for b in jsonld_types(html) if 'MedicalClinic' in (b.get('@type') if isinstance(b.get('@type'), list) else [b.get('@type')])][0]
+        self.assertEqual(clinic['geo']['latitude'], '24.600000')
+
+    def test_site_dict_contact_keys_removed(self):
+        from .views import SITE
+        for key in ('street', 'phone', 'phone_href', 'email', 'geo', 'gbp_url', 'map_embed_url', 'directions_url'):
+            self.assertNotIn(key, SITE)
+
+
+class ContactAdminTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client.force_login(get_user_model().objects.create_superuser('cadmin', 'c@example.com', 'x'))
+
+    def test_pages_single_row_and_validation(self):
+        r = self.client.get('/admin/landingpage/contactsettings/')
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(self.client.get('/admin/landingpage/contactsettings/add/').status_code, 403)
+        change = '/admin/landingpage/contactsettings/1/change/'
+        html = self.client.get(change).content.decode()
+        self.assertIn('Right here in Batha, Riyadh.', html)
+        self.assertEqual(self.client.post('/admin/landingpage/contactsettings/1/delete/', {'post': 'yes'}).status_code, 403)
+        base = {'area_en': 'Batha, Riyadh', 'area_ar': 'البطحاء', 'address_en': 'x', 'address_ar': 'س', 'maps_url': '', 'directions_url': '',
+                'latitude': '24.6', 'longitude': '', 'email_to': ''}
+        r = self.client.post(change, base)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('Fill in both the latitude and the longitude', r.content.decode())
+        r = self.client.post(change, {**base, 'longitude': '46.7', 'maps_url': 'https://maps.app.goo.gl/x'})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(ContactSettings.get_solo().maps_url, 'https://maps.app.goo.gl/x')

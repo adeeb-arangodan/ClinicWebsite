@@ -23,6 +23,7 @@
   {% if gallery_section %}<link rel="stylesheet" href="{% static 'css/gallery.css' %}">{% endif %}
   {% if reviews_section %}<link rel="stylesheet" href="{% static 'css/reviews.css' %}">{% endif %}
   {% if faq_section %}<link rel="stylesheet" href="{% static 'css/faq.css' %}">{% endif %}
+  {% if contact_section %}<link rel="stylesheet" href="{% static 'css/contact.css' %}">{% endif %}
   {% block jsonld %}{% endblock %}
   {% block extra_head %}{% endblock %}
 </head>
@@ -51,6 +52,7 @@
   {% if insurance_section.animate %}<script src="{% static 'js/insurance.js' %}" defer></script>{% endif %}
   {% if packages_section or departments_section or gallery_section.slider or reviews_section.slider %}<script src="{% static 'js/slider.js' %}" defer></script>{% endif %}
   {% if packages_section %}<script src="{% static 'js/packages.js' %}" defer></script>{% endif %}
+  {% if contact_section.has_form %}<script src="{% static 'js/contact.js' %}" defer></script>{% endif %}
   {% endblock %}
 </body>
 </html>

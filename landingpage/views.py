@@ -9,6 +9,7 @@ from .doctors import get_doctors_section
 from .insurance import get_insurance_section
 from .departments import get_departments_section
 from .gallery import get_gallery_section
+from .contact import get_contact_section, nap as contact_nap
 from .faq import faq_jsonld, get_faq_section
 from .reviews import get_reviews_section
 from .packages import get_packages_section
@@ -25,13 +26,9 @@ SITE = {
     'city': 'Riyadh',
     'country': 'Saudi Arabia',
     'country_code': 'SA',
-    'street': 'TODO Street Address',
     'region': 'Riyadh Province',
     'postal_code': '00000',
-    'phone': '+966 56 633 1262',
-    'phone_href': '+966566331262',
-    'email': 'info@example.com',
-    'geo': {'lat': '24.7136', 'lng': '46.6753'},  # TODO: placeholder (Riyadh centre); use the exact clinic location
+    # TODO: these structured hours feed only the JSON-LD; the visible hours come from the Info strip. Confirm or drop (contact spec Q2).
     'hours': [
         {'label': 'Saturday - Thursday', 'text': '9:00 AM - 11:00 PM',
          'days': ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
@@ -39,9 +36,6 @@ SITE = {
         {'label': 'Friday', 'text': '4:00 PM - 11:00 PM',
          'days': ['Friday'], 'opens': '16:00', 'closes': '23:00'},
     ],
-    'gbp_url': 'https://www.google.com/maps?cid=TODO',
-    'map_embed_url': 'https://www.google.com/maps?q=24.7136,46.6753&output=embed',
-    'directions_url': 'https://www.google.com/maps/dir/?api=1&destination=24.7136,46.6753',
     'social': [
         {'name': 'Facebook', 'url': '#'},
         {'name': 'Instagram', 'url': '#'},
@@ -61,8 +55,9 @@ def _jsonld(data):
     return json.dumps(data, ensure_ascii=False, indent=2).replace('</', '<\\/')
 
 
-def _build_jsonld(base_url, doctors=(), faq=None):
+def _build_jsonld(base_url, doctors=(), faq=None, nap=None):
     s = SITE
+    nap = nap or {}
     clinic = {
         '@context': 'https://schema.org',
         '@type': ['MedicalClinic', 'LocalBusiness'],
@@ -71,23 +66,23 @@ def _build_jsonld(base_url, doctors=(), faq=None):
         'url': f'{base_url}/',
         'logo': f'{base_url}/static/img/logo/safa-makkah-polyclinic-2-logo.svg',
         'image': f'{base_url}/static/img/og/og-share-1200x630.jpg',
-        'telephone': s['phone'],
         'address': {
             '@type': 'PostalAddress',
-            'streetAddress': s['street'],
+            **({'streetAddress': nap['address_en']} if nap.get('address_en') else {}),
             'addressLocality': s['city'],
             'addressRegion': s['region'],
             'postalCode': s['postal_code'],
             'addressCountry': s['country_code'],
         },
-        'geo': {'@type': 'GeoCoordinates', 'latitude': s['geo']['lat'], 'longitude': s['geo']['lng']},
+        **({'geo': {'@type': 'GeoCoordinates', 'latitude': nap['geo']['lat'], 'longitude': nap['geo']['lng']}} if nap.get('geo') else {}),
+        **({'telephone': nap['phone_href']} if nap.get('phone_href') else {}),
         'openingHoursSpecification': [
             {'@type': 'OpeningHoursSpecification', 'dayOfWeek': h['days'], 'opens': h['opens'], 'closes': h['closes']}
             for h in s['hours']
         ],
         'areaServed': s['city'],
         'medicalSpecialty': list(dict.fromkeys(d['specialty'] for d in doctors)),
-        'sameAs': [s['gbp_url']] + [x['url'] for x in s['social'] if x['url'] != '#'],
+        'sameAs': ([nap['maps_url']] if nap.get('maps_url') else []) + [x['url'] for x in s['social'] if x['url'] != '#'],
     }
     physicians = [
         {
@@ -197,6 +192,45 @@ UI = {
         'fq_eyebrow': 'Good to know',
         'fq_heading': 'Before you visit.',
         'fq_subtitle': 'A few quick answers to help you plan your visit.',
+        'ct_form_eyebrow': 'Get in touch',
+        'ct_form_heading': 'Request an appointment or enquiry.',
+        'ct_name': 'Your name',
+        'ct_name_ph': 'Full name',
+        'ct_mobile': 'Mobile number',
+        'ct_mobile_ph': '05XX XXX XXX',
+        'ct_about': 'I am enquiring about',
+        'ct_other': 'Other',
+        'ct_day': 'Preferred day (optional)',
+        'ct_time': 'Preferred time (optional)',
+        'ct_message': 'Message (optional)',
+        'ct_message_ph': 'Please share only general appointment details.',
+        'ct_btn_wa': 'Continue to WhatsApp',
+        'ct_btn_mail': 'Continue by Email',
+        'ct_note': 'This form prepares a WhatsApp message; it does not confirm an appointment. Please do not enter symptoms, medical records or other sensitive health information.',
+        'ct_err_name': 'Enter your name.',
+        'ct_err_mobile': 'Enter a valid mobile number.',
+        'ct_status_wa': 'Opening WhatsApp in a new tab.',
+        'ct_status_mail': 'Opening your email app.',
+        'ct_find_eyebrow': 'Find us',
+        'ct_find_heading': 'Right here in {area}.',
+        'ct_find_heading_plain': 'Find us',
+        'ct_call': 'Call our clinic',
+        'ct_whatsapp': 'WhatsApp',
+        'ct_email': 'Email',
+        'ct_hours': 'Opening hours',
+        'ct_map_cta': 'View the clinic area on Google Maps',
+        'ct_directions': 'Get directions',
+        'ct_new_tab': '(opens in a new tab)',
+        'ct_wa_intro': 'Hello, I would like to request an appointment or make an enquiry.',
+        'ct_line_name': 'Name',
+        'ct_line_mobile': 'Mobile',
+        'ct_line_about': 'Enquiry about',
+        'ct_line_day': 'Preferred day',
+        'ct_line_time': 'Preferred time',
+        'ct_line_message': 'Message',
+        'ct_mail_subject': 'Appointment or enquiry request',
+        'ct_am': 'AM',
+        'ct_pm': 'PM',
         'pk_eyebrow': 'Health checkup packages',
         'pk_heading': 'Make time for your health.',
         'pk_subtitle': 'Choose a package, then ask our team to confirm what it includes and when to visit.',
@@ -314,6 +348,45 @@ UI = {
         'fq_eyebrow': 'مفيد أن تعرف',
         'fq_heading': 'قبل زيارتك.',
         'fq_subtitle': 'إجابات سريعة تساعدك على التخطيط لزيارتك.',
+        'ct_form_eyebrow': 'تواصل معنا',
+        'ct_form_heading': 'اطلب موعداً أو استفساراً.',
+        'ct_name': 'الاسم',
+        'ct_name_ph': 'الاسم الكامل',
+        'ct_mobile': 'رقم الجوال',
+        'ct_mobile_ph': '05XX XXX XXX',
+        'ct_about': 'استفساري عن',
+        'ct_other': 'أخرى',
+        'ct_day': 'اليوم المفضل (اختياري)',
+        'ct_time': 'الوقت المفضل (اختياري)',
+        'ct_message': 'الرسالة (اختياري)',
+        'ct_message_ph': 'يرجى كتابة تفاصيل عامة عن الموعد فقط.',
+        'ct_btn_wa': 'المتابعة عبر واتساب',
+        'ct_btn_mail': 'المتابعة عبر البريد الإلكتروني',
+        'ct_note': 'يجهّز هذا النموذج رسالة واتساب ولا يؤكد الموعد. يرجى عدم كتابة الأعراض أو السجلات الطبية أو أي معلومات صحية حساسة.',
+        'ct_err_name': 'أدخل اسمك.',
+        'ct_err_mobile': 'أدخل رقم جوال صحيحاً.',
+        'ct_status_wa': 'جارٍ فتح واتساب في علامة تبويب جديدة.',
+        'ct_status_mail': 'جارٍ فتح تطبيق البريد.',
+        'ct_find_eyebrow': 'موقعنا',
+        'ct_find_heading': 'في قلب {area}.',
+        'ct_find_heading_plain': 'موقعنا',
+        'ct_call': 'اتصل بالعيادة',
+        'ct_whatsapp': 'واتساب',
+        'ct_email': 'البريد الإلكتروني',
+        'ct_hours': 'ساعات العمل',
+        'ct_map_cta': 'عرض موقع العيادة على خرائط Google',
+        'ct_directions': 'احصل على الاتجاهات',
+        'ct_new_tab': '(يفتح في علامة تبويب جديدة)',
+        'ct_wa_intro': 'مرحباً، أود طلب موعد أو الاستفسار.',
+        'ct_line_name': 'الاسم',
+        'ct_line_mobile': 'الجوال',
+        'ct_line_about': 'الاستفسار عن',
+        'ct_line_day': 'اليوم المفضل',
+        'ct_line_time': 'الوقت المفضل',
+        'ct_line_message': 'الرسالة',
+        'ct_mail_subject': 'طلب موعد أو استفسار',
+        'ct_am': 'ص',
+        'ct_pm': 'م',
         'pk_eyebrow': 'باقات الفحص الصحي',
         'pk_heading': 'خصّص وقتاً لصحتك.',
         'pk_subtitle': 'اختر الباقة، ثم اسأل فريقنا للتأكد من محتوياتها وموعد الزيارة.',
@@ -373,6 +446,7 @@ def index(request, lang='en'):
     page, slides = get_page_seo('home', lang)
     doctors_section = get_doctors_section(lang, UI[lang])
     faq_section = get_faq_section(lang, UI[lang])
+    nap = contact_nap(lang, UI[lang])
     context = {
         'site': SITE,
         'page': page,
@@ -385,6 +459,8 @@ def index(request, lang='en'):
         'gallery_section': get_gallery_section(lang, UI[lang]),
         'reviews_section': get_reviews_section(lang, UI[lang]),
         'faq_section': faq_section,
+        'contact_section': get_contact_section(lang, UI[lang]),
+        'contact_nap': nap,
         'packages_section': get_packages_section(lang, UI[lang]),
         'ui': UI[lang],
         'base_url': base_url,
@@ -395,7 +471,7 @@ def index(request, lang='en'):
         'lang': lang,
         'dir': 'rtl' if lang == 'ar' else 'ltr',
         'ga_id': settings.GA_MEASUREMENT_ID,
-        'jsonld_blocks': _build_jsonld(base_url, (doctors_section or {}).get('jsonld', ()), faq_jsonld(faq_section)),
+        'jsonld_blocks': _build_jsonld(base_url, (doctors_section or {}).get('jsonld', ()), faq_jsonld(faq_section), nap),
     }
     return render(request, 'index.html', context)
 

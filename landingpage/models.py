@@ -1214,3 +1214,59 @@ class FaqItem(models.Model):
 @receiver([post_save, post_delete], sender=FaqItem)
 def _clear_faq_cache(sender, **kwargs):
     cache.delete_many(FAQ_CACHE_KEYS)
+
+
+# --- Contact section ("Get in touch" + "Find us") ---
+CONTACT_CACHE_KEYS = [f'contact_raw:{lang}' for lang in ('en', 'ar')]
+
+
+class ContactSettings(models.Model):
+    """What the Info strip slots do not hold: the area, the address and the map links (a single row).
+    Phone, WhatsApp, email and opening hours come from the Info strip slots (InfoSlot)."""
+    area_en = models.CharField('area (English)', max_length=80, help_text='Neighbourhood and city for the heading, e.g. "Batha, Riyadh".')
+    area_ar = models.CharField('area (Arabic)', max_length=80, help_text='e.g. البطحاء، الرياض')
+    address_en = models.CharField('address (English)', max_length=300)
+    address_ar = models.CharField('address (Arabic)', max_length=300)
+    maps_url = models.URLField('Google Maps link', max_length=500, blank=True, validators=[validate_google_url],
+                               help_text='Opened by the map card. Blank shows the card without a link.')
+    directions_url = models.URLField('directions link', max_length=500, blank=True, validators=[validate_google_url],
+                                     help_text='Optional. Blank builds one from the coordinates; with neither, the "Get directions" button is hidden.')
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    email_to = models.EmailField('email recipient', blank=True,
+                                 help_text='Who "Continue by Email" writes to. Blank uses the Email slot of the Info strip.')
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'contact settings'
+        verbose_name_plural = 'contact settings'
+
+    def __str__(self):
+        return 'Contact settings'
+
+    @classmethod
+    def get_solo(cls):
+        return cls.objects.filter(pk=1).first() or cls(pk=1)
+
+    def clean(self):
+        errors = {}
+        if (self.latitude is None) != (self.longitude is None):
+            errors['longitude' if self.longitude is None else 'latitude'] = 'Fill in both the latitude and the longitude, or leave both blank.'
+        elif self.latitude is not None:
+            if not -90 <= self.latitude <= 90:
+                errors['latitude'] = 'The latitude must be between -90 and 90.'
+            if not -180 <= self.longitude <= 180:
+                errors['longitude'] = 'The longitude must be between -180 and 180.'
+        if errors:
+            raise ValidationError(errors)
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+
+@receiver([post_save, post_delete], sender=ContactSettings)
+@receiver([post_save, post_delete], sender=InfoSlot)
+@receiver([post_save, post_delete], sender=ServiceEnquiryItem)
+def _clear_contact_cache(sender, **kwargs):
+    cache.delete_many(CONTACT_CACHE_KEYS)

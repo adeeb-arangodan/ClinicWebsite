@@ -1,0 +1,142 @@
+/* "Get in touch" + "Find us" (contact). All design values are variables here. */
+.ct-section {
+  --ct-bg: #fff;
+  --ct-ink: #0e3550;
+  --ct-muted: #4f6b73;
+  --ct-accent: #0b7f70;
+  --ct-panel: #f1f8f8;
+  --ct-border: rgba(14, 53, 80, 0.16);
+  --ct-radius: 28px;
+  --ct-grad: linear-gradient(135deg, #0a6f8a, #0d8f6e);
+  --ct-flip: 1;
+  padding-block: 56px;
+  background: var(--ct-bg);
+  color: var(--ct-ink);
+}
+.ct-section[dir="rtl"] { --ct-flip: -1; }
+@media (min-width: 768px) { .ct-section { padding-block: 80px; } }
+@media (min-width: 1200px) { .ct-section { padding-block: 96px; } }
+.ct-container { max-width: 1240px; }
+.ct-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+@media (min-width: 992px) { .ct-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; } }
+
+.ct-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--ct-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ct-eyebrow::before { content: ""; inline-size: 18px; block-size: 2px; background: currentColor; }
+.ct-section[lang="ar"] .ct-eyebrow { letter-spacing: 0; text-transform: none; }
+
+/* Form panel */
+.ct-panel { padding: 28px 24px; background: var(--ct-panel); border-radius: var(--ct-radius); }
+@media (min-width: 576px) { .ct-panel { padding: 32px; } }
+.ct-form-title { margin: 0 0 22px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--ct-ink); }
+.ct-section[lang="ar"] .ct-form-title { letter-spacing: 0; line-height: 1.35; }
+.ct-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 576px) { .ct-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct-wide { grid-column: 1 / -1; } }
+.ct-field label { display: block; margin-bottom: 6px; font-size: 0.9rem; font-weight: 600; color: #3a5560; }
+.ct-field input, .ct-field select, .ct-field textarea {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--ct-border);
+  border-radius: 14px;
+  color: var(--ct-ink);
+  font: inherit;
+}
+.ct-field textarea { min-block-size: 96px; resize: vertical; }
+.ct-field input::placeholder, .ct-field textarea::placeholder { color: #8a9ca3; }
+.ct-field input:focus-visible, .ct-field select:focus-visible, .ct-field textarea:focus-visible { outline: 3px solid var(--ct-accent); outline-offset: 1px; border-color: var(--ct-accent); }
+.ct-field [aria-invalid="true"] { border-color: #b3402a; }
+.ct-error { margin: 6px 0 0; color: #a1321f; font-size: 0.85rem; }
+.ct-error[hidden] { display: none; }
+
+.ct-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 20px; }
+.ct-btn {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 50px;
+  padding: 6px 16px;
+  font-size: 0.95rem;
+  text-align: center;
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.ct-btn > span { white-space: nowrap; }
+.ct-btn-wa { background: var(--ct-grad); color: #fff; box-shadow: 0 10px 22px rgba(13, 143, 110, 0.28); }
+.ct-btn-mail { background: #fff; color: var(--ct-ink); border: 1px solid var(--ct-border); }
+.ct-btn:hover { transform: translateY(-2px); color: inherit; }
+.ct-btn-wa:hover { color: #fff; box-shadow: 0 14px 28px rgba(13, 143, 110, 0.34); }
+.ct-btn:focus-visible, .ct-directions:focus-visible, .ct-map:focus-visible, .ct-rows a:focus-visible { outline: 3px solid var(--ct-accent); outline-offset: 3px; }
+.ct-ext { transform: scaleX(var(--ct-flip)); }
+.ct-note { margin: 14px 0 0; color: #5d727a; font-size: 0.82rem; line-height: 1.6; }
+
+/* Find us */
+.ct-title { margin: 0 0 18px; font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; color: var(--ct-ink); }
+.ct-section[lang="ar"] .ct-title { letter-spacing: 0; line-height: 1.35; }
+.ct-address { margin: 0 0 26px; max-inline-size: 52ch; color: var(--ct-muted); font-size: 1.05rem; line-height: 1.7; font-style: normal; }
+.ct-rows { display: grid; gap: 18px; margin: 0 0 28px; padding: 0; list-style: none; }
+.ct-rows li { display: flex; align-items: flex-start; gap: 12px; }
+.ct-ico { display: inline-flex; flex: none; padding-block-start: 2px; color: var(--ct-ink); }
+.ct-rows strong { display: block; color: var(--ct-ink); font-weight: 700; }
+.ct-rows span { color: var(--ct-muted); }
+.ct-rows a { color: var(--ct-muted); text-decoration: none; }
+.ct-rows a:hover { color: var(--ct-accent); text-decoration: underline; }
+.ct-rows .ct-ico { color: var(--ct-ink); }
+
+.ct-map {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 168px;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, rgba(14, 53, 80, 0.05) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(90deg, rgba(14, 53, 80, 0.05) 0 1px, transparent 1px 36px),
+    linear-gradient(135deg, #e3f4ef, #dfeaf3);
+  border: 1px solid rgba(14, 53, 80, 0.08);
+  border-radius: 22px;
+  color: var(--ct-ink);
+  text-align: center;
+  text-decoration: none;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+a.ct-map:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(14, 53, 80, 0.12); color: var(--ct-ink); }
+.ct-map-pin { display: inline-flex; color: var(--ct-accent); }
+.ct-map-area { font-weight: 600; }
+.ct-map-cta { font-size: 0.88rem; color: var(--ct-muted); }
+.ct-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 18px;
+  min-block-size: 48px;
+  padding: 0 24px;
+  background: #fff;
+  border: 1px solid var(--ct-border);
+  border-radius: 999px;
+  color: var(--ct-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.ct-directions:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(14, 53, 80, 0.12); color: var(--ct-ink); }
+/* The motion above always plays: the site ignores the OS reduced-motion setting (product decision). */
