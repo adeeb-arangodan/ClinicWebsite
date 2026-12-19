@@ -140,3 +140,9 @@ a.ct-map:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(14, 5
 }
 .ct-directions:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(14, 53, 80, 0.12); color: var(--ct-ink); }
 /* The motion above always plays: the site ignores the OS reduced-motion setting (product decision). */
+
+/* Live embedded map */
+.ct-map-live { display: block; padding: 0; min-block-size: 0; block-size: 280px; background: #e3eef0; }
+.ct-map-live iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+.ct-map-link { display: inline-block; margin-block-start: 10px; color: var(--ct-accent); font-weight: 600; text-decoration: none; }
+.ct-map-link:hover { text-decoration: underline; }

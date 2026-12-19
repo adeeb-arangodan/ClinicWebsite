@@ -163,8 +163,21 @@ section[id] { scroll-margin-top: var(--nav-height); }
 
 .accordion-button { min-height: 48px; }
 
-.site-footer { background: #0f2a30; color: #e6eef0; }
-.site-footer a { color: #fff; }
+.site-footer { background: #072b45; color: #9fb8c8; padding-block: 28px 22px; }
+.site-footer a { color: #fff; text-decoration: none; }
+.ft-container { max-width: 1040px; }
+.ft-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; }
+.ft-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.98rem; }
+.ft-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 0.88rem; }
+.ft-nav a { color: #cfe3f0; }
+.ft-nav a:hover, .ft-brand:hover { color: #fff; text-decoration: underline; }
+.ft-social { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ft-social a { display: inline-flex; align-items: center; justify-content: center; inline-size: 36px; block-size: 36px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 50%; color: #fff; transition: background 200ms ease-out; }
+.ft-social a:hover { background: rgba(255, 255, 255, 0.12); }
+.ft-nav a:focus-visible, .ft-social a:focus-visible, .ft-brand:focus-visible { outline: 3px solid #7fd6c2; outline-offset: 3px; }
+.ft-rule { margin: 20px 0 14px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); opacity: 1; }
+.ft-copy { margin: 0; font-size: 0.82rem; color: #8fb0c4; }
+@media (max-width: 767px) { .ft-row { justify-content: center; } }
 
 .back-to-top {
   position: fixed;

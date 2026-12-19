@@ -1954,13 +1954,14 @@ class ContactPageTests(TestCase):
         self.assertIn('<option value="Other"', form)
         self.assertIn('novalidate', form)
 
-    def test_no_iframe_and_external_links_safe(self):
+    def test_embedded_map_and_external_links_safe(self):
         c = ContactSettings.get_solo()
         c.maps_url = 'https://maps.app.goo.gl/map'
         c.directions_url = 'https://maps.app.goo.gl/dir'
         c.save()
         html, en = self.sec()
-        self.assertNotIn('<iframe', html)
+        self.assertEqual(html.count('<iframe'), 1)
+        self.assertIn('src="https://maps.google.com/maps?q=Near+Batha+Metro+Station', en)
         for url in ('https://maps.app.goo.gl/map', 'https://maps.app.goo.gl/dir'):
             self.assertIn(f'href="{url}" target="_blank" rel="noopener noreferrer"', en)
         self.assertIn('Get directions', en)
@@ -1968,8 +1969,14 @@ class ContactPageTests(TestCase):
     def test_directions_and_map_link_hidden_without_links(self):
         _, en = self.sec()
         self.assertNotIn('ct-directions', en)
-        self.assertNotIn('<a class="ct-map"', en)
-        self.assertIn('class="ct-map"', en)
+        self.assertNotIn('ct-map-link', en)
+        self.assertIn('class="ct-map ct-map-live"', en)
+
+    def test_embed_prefers_coordinates(self):
+        c = ContactSettings.get_solo()
+        c.latitude, c.longitude = Decimal('24.6'), Decimal('46.7')
+        c.save()
+        self.assertIn('q=24.600000%2C46.700000', self.sec()[1])
 
     def test_rows_and_escaping(self):
         set_slot('phone', '011 404 0188 · 056 998 6270')
@@ -1989,12 +1996,13 @@ class ContactPageTests(TestCase):
         self.assertNotIn('js/contact.js', html)
         self.assertIn('ct-title', en)
 
-    def test_footer_and_jsonld_use_database_values(self):
+    def test_footer_links_and_jsonld_use_database_values(self):
         set_slot('phone', '+966 56 633 1262')
         html = self.client.get('/').content.decode()
         footer = html[html.index('<footer'):]
-        self.assertIn('Near Batha Metro Station', footer)
-        self.assertIn('tel:+966566331262', footer)
+        self.assertIn('href="#faq"', footer)
+        self.assertEqual(footer.count('<li><a href='), 3)
+        self.assertNotIn('Near Batha Metro Station', footer)
         clinic = [b for b in jsonld_types(html) if 'MedicalClinic' in (b.get('@type') if isinstance(b.get('@type'), list) else [b.get('@type')])][0]
         self.assertEqual(clinic['telephone'], '+966566331262')
         self.assertIn('Batha', clinic['address']['streetAddress'])

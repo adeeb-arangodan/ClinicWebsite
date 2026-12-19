@@ -1,4 +1,5 @@
 import logging
+from urllib.parse import quote_plus
 
 from django.core.cache import cache
 from django.db import DatabaseError
@@ -37,6 +38,15 @@ def _directions(s):
     return None
 
 
+def _embed(s):
+    """Keyless Google Maps embed: the coordinates when set, otherwise a search for the address."""
+    if s.latitude is not None and s.longitude is not None:
+        q = f'{s.latitude},{s.longitude}'
+    else:
+        q = s.address_en or s.area_en
+    return f'https://maps.google.com/maps?q={quote_plus(q)}&z=16&output=embed' if q else None
+
+
 def _raw(lang, ui):
     s = ContactSettings.get_solo()
     slots = {slot['key']: slot['parts'] for slot in get_info_slots(lang, ui)}
@@ -52,6 +62,7 @@ def _raw(lang, ui):
         'address': _pick(lang, s.address_en, s.address_ar),
         'address_en': s.address_en,
         'maps_url': s.maps_url or None,
+        'embed_url': _embed(s),
         'directions_url': _directions(s),
         'phone': slots.get(InfoSlot.PHONE) or [],
         'email': slots.get(InfoSlot.EMAIL) or [],
@@ -73,7 +84,7 @@ def get_contact_section(lang, ui):
             data = _raw(lang, ui)
         except DatabaseError:
             logger.exception('Could not load the contact section')
-            return {'area': '', 'address': '', 'address_en': '', 'geo': None, 'maps_url': None, 'directions_url': None, 'phone': [], 'email': [], 'hours': [],
+            return {'area': '', 'address': '', 'address_en': '', 'geo': None, 'maps_url': None, 'embed_url': None, 'directions_url': None, 'phone': [], 'email': [], 'hours': [],
                     'whatsapp': None, 'wa_default': '', 'mail_to': '', 'services': [], 'heading': ui['ct_find_heading_plain'],
                     'has_form': False, 'today': riyadh_today().isoformat()}
         cache.set(key, data, CACHE_SECONDS)

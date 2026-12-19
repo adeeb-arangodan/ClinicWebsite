@@ -39,7 +39,7 @@ SITE = {
     'social': [
         {'name': 'Facebook', 'url': '#'},
         {'name': 'Instagram', 'url': '#'},
-        {'name': 'X (Twitter)', 'url': '#'},
+        {'name': 'TikTok', 'url': '#'},
     ],
 }
 
@@ -189,6 +189,7 @@ UI = {
         'rv_prev': 'Previous reviews',
         'rv_next': 'Next reviews',
         'rv_position': 'Showing reviews {from} to {to} of {total}',
+        'faq': 'FAQ', 'ft_nav': 'Footer', 'ft_social': 'Follow us on {name}', 'ft_rights': 'All rights reserved.',
         'fq_eyebrow': 'Good to know',
         'fq_heading': 'Before you visit.',
         'fq_subtitle': 'A few quick answers to help you plan your visit.',
@@ -345,6 +346,7 @@ UI = {
         'rv_prev': 'التقييمات السابقة',
         'rv_next': 'التقييمات التالية',
         'rv_position': 'عرض التقييمات {from} إلى {to} من {total}',
+        'faq': 'الأسئلة الشائعة', 'ft_nav': 'التذييل', 'ft_social': 'تابعنا على {name}', 'ft_rights': 'جميع الحقوق محفوظة.',
         'fq_eyebrow': 'مفيد أن تعرف',
         'fq_heading': 'قبل زيارتك.',
         'fq_subtitle': 'إجابات سريعة تساعدك على التخطيط لزيارتك.',

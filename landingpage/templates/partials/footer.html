@@ -1,28 +1,28 @@
-<footer class="site-footer py-4">
-  <div class="container">
-    <div class="row g-4">
-      <div class="col-12 col-md-6">
-        <p class="fw-semibold mb-2">{{ site.name }}</p>
-        <address class="mb-2">
-          {{ contact_nap.address }}{% if contact_nap.phone_href %}<br>
-          Phone: <a href="tel:{{ contact_nap.phone_href }}"><bdi dir="ltr">{{ contact_nap.phone_display }}</bdi></a>{% endif %}
-        </address>
-        {% if contact_nap.maps_url %}<p class="mb-0"><a href="{{ contact_nap.maps_url }}" rel="noopener">Find us on Google Maps</a></p>{% endif %}
-      </div>
-      <div class="col-6 col-md-3">
-        <p class="fw-semibold mb-2">Opening Hours</p>
-        <ul class="list-unstyled mb-0">
-          {% for part in contact_nap.hours %}<li>{{ part.text }}</li>{% endfor %}
-        </ul>
-      </div>
-      <div class="col-6 col-md-3">
-        <p class="fw-semibold mb-2">Follow Us</p>
-        <ul class="list-unstyled mb-0">
-          {# TODO: real social URLs #}
-          {% for s in site.social %}<li><a href="{{ s.url }}" rel="noopener">{{ s.name }}</a></li>{% endfor %}
-        </ul>
-      </div>
+{% load static %}
+<footer class="site-footer" lang="{{ lang }}" dir="{{ dir }}">
+  <div class="container ft-container">
+    <div class="ft-row">
+      <a class="ft-brand" href="#top">
+        <img src="{% static 'img/logo/safa-makkah-polyclinic-2-logo.svg' %}" alt="" width="32" height="34" loading="lazy">
+        <span>{{ ui.brand_name }}</span>
+      </a>
+      <nav class="ft-nav" aria-label="{{ ui.ft_nav }}">
+        <a href="#doctors">{{ ui.doctors }}</a>
+        <a href="#services">{{ ui.services }}</a>
+        <a href="#packages">{{ ui.packages }}</a>
+        <a href="#faq">{{ ui.faq }}</a>
+        <a href="#contact">{{ ui.contact }}</a>
+      </nav>
+      <ul class="ft-social">
+        {# TODO: real social URLs in SITE['social'] (views.py) #}
+        {% for s in site.social %}<li><a href="{{ s.url }}" rel="noopener" target="_blank" aria-label="{{ s.name }}" title="{{ s.name }}">
+          {% if s.name == "Facebook" %}<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>
+          {% elif s.name == "Instagram" %}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          {% else %}<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 3c.3 2.2 1.6 3.6 3.8 3.8v3a6.8 6.8 0 0 1-3.7-1.1v6.2a5.8 5.8 0 1 1-5-5.7v3.1a2.8 2.8 0 1 0 2 2.7V3z"/></svg>{% endif %}
+        </a></li>{% endfor %}
+      </ul>
     </div>
-    <p class="small mt-4 mb-0">&copy; {% now "Y" %} {{ site.name }}. All rights reserved.</p>
+    <hr class="ft-rule">
+    <p class="ft-copy">&copy; {% now "Y" %} {{ ui.brand_name }}. {{ ui.ft_rights }}</p>
   </div>
 </footer>

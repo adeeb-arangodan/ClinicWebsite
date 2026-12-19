@@ -65,12 +65,9 @@
           {% if s.hours %}<li><span class="ct-ico">{% include "partials/ct_icon.html" with name="clock" %}</span><div><strong>{{ ui.ct_hours }}</strong>
             <span>{% for p in s.hours %}{{ p.text }}{% endfor %}</span></div></li>{% endif %}
         </ul>
-        {% if s.area or s.maps_url %}
-        {% if s.maps_url %}<a class="ct-map" href="{{ s.maps_url }}" target="_blank" rel="noopener noreferrer">{% else %}<div class="ct-map">{% endif %}
-          <span class="ct-map-pin">{% include "partials/ct_icon.html" with name="pin" %}</span>
-          {% if s.area %}<span class="ct-map-area">{{ s.area }}</span>{% endif %}
-          {% if s.maps_url %}<span class="ct-map-cta">{{ ui.ct_map_cta }}<span class="visually-hidden"> {{ ui.ct_new_tab }}</span></span>{% endif %}
-        {% if s.maps_url %}</a>{% else %}</div>{% endif %}
+        {% if s.embed_url %}
+        <div class="ct-map ct-map-live" style="display:block;padding:0;height:280px;min-height:0"><iframe style="display:block;width:100%;height:100%;border:0" width="600" height="280" src="{{ s.embed_url }}" title="{{ s.area }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        {% if s.maps_url %}<a class="ct-map-link" href="{{ s.maps_url }}" target="_blank" rel="noopener noreferrer">{{ ui.ct_map_cta }}<span class="visually-hidden"> {{ ui.ct_new_tab }}</span></a>{% endif %}
         {% endif %}
         {% if s.directions_url %}<a class="ct-directions" href="{{ s.directions_url }}" target="_blank" rel="noopener noreferrer"><span>{{ ui.ct_directions }}</span>{% include "partials/ct_icon.html" with name="ext" %}<span class="visually-hidden"> {{ ui.ct_new_tab }}</span></a>{% endif %}
       </div>
