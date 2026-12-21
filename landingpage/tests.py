@@ -2042,3 +2042,83 @@ class ContactAdminTests(TestCase):
         r = self.client.post(change, {**base, 'longitude': '46.7', 'maps_url': 'https://maps.app.goo.gl/x'})
         self.assertEqual(r.status_code, 302)
         self.assertEqual(ContactSettings.get_solo().maps_url, 'https://maps.app.goo.gl/x')
+
+
+# --- Floating contact buttons ---
+from .contact import get_floating_contacts  # noqa: E402
+
+
+class FloatingContactTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        InfoSlot.objects.filter(key__in=('phone', 'whatsapp')).delete()
+
+    def floating(self, lang='en'):
+        return get_floating_contacts(lang, UI[lang])
+
+    def test_numbers_from_info_strip(self):
+        set_slot('phone', '011 404 0188')
+        set_slot('whatsapp', '+966 56 184 1555')
+        f = self.floating()
+        self.assertEqual(f['phone_href'], 'tel:+966114040188')
+        self.assertTrue(f['wa_href'].startswith('https://wa.me/966561841555?text=Hello%2C%20I%20would%20like'))
+        self.assertNotEqual(f['wa_href'], self.floating('ar')['wa_href'])
+        self.assertFalse(f['chat'])
+
+    def test_whatsapp_falls_back_to_phone(self):
+        set_slot('phone', '+966 56 633 1262')
+        self.assertTrue(self.floating()['wa_href'].startswith('https://wa.me/966566331262?'))
+
+    def test_nothing_to_show(self):
+        self.assertIsNone(self.floating())
+
+    def test_chat_only_and_cache_invalidation(self):
+        c = ContactSettings.get_solo()
+        c.chat_agent_enabled = True
+        c.save()
+        self.assertEqual(self.floating(), {'phone_href': '', 'wa_href': '', 'chat': True})
+        set_slot('phone', '011 404 0188')
+        self.assertEqual(self.floating()['phone_href'], 'tel:+966114040188')
+
+    def test_page_en_and_ar(self):
+        set_slot('phone', '011 404 0188')
+        for url in ('/', '/ar/'):
+            html = self.client.get(url).content.decode()
+            self.assertEqual(html.count('class="fc-stack"'), 1)
+            self.assertIn('href="tel:+966114040188"', html)
+            self.assertIn('css/floating.css', html)
+            self.assertNotIn('data-chat-agent', html)
+        self.assertIn('aria-label="Call the clinic"', self.client.get('/').content.decode())
+        self.assertIn('aria-label="اتصل بالعيادة"', self.client.get('/ar/').content.decode())
+
+    def test_no_stack_without_numbers(self):
+        html = self.client.get('/').content.decode()
+        self.assertNotIn('fc-stack', html)
+        self.assertNotIn('floating.css', html)
+
+    def test_chat_button_only_when_enabled(self):
+        set_slot('phone', '011 404 0188')
+        c = ContactSettings.get_solo()
+        c.chat_agent_enabled = True
+        c.save()
+        html = self.client.get('/').content.decode()
+        self.assertEqual(html.count('data-chat-agent'), 1)
+        self.assertLess(html.index('fc-chat'), html.index('fc-wa'))
+
+    def test_back_to_top_moved_to_opposite_corner(self):
+        from django.contrib.staticfiles import finders
+        css = open(finders.find('css/site.css'), encoding='utf-8').read()
+        rule = css[css.index('.back-to-top {'):]
+        rule = rule[:rule.index('}')]
+        self.assertIn('inset-inline-start', rule)
+        self.assertNotIn('inset-inline-end', rule)
+
+    def test_admin_checkbox(self):
+        self.client.force_login(get_user_model().objects.create_superuser('fadmin', 'f@example.com', 'x'))
+        change = '/admin/landingpage/contactsettings/1/change/'
+        self.assertIn('chat_agent_enabled', self.client.get(change).content.decode())
+        c = ContactSettings.get_solo()
+        r = self.client.post(change, {'area_en': c.area_en, 'area_ar': c.area_ar, 'address_en': c.address_en, 'address_ar': c.address_ar,
+                                      'maps_url': '', 'directions_url': '', 'latitude': '', 'longitude': '', 'email_to': '', 'chat_agent_enabled': 'on'})
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(ContactSettings.get_solo().chat_agent_enabled)

@@ -1,3 +1,8 @@
+// Hook for the chat-with-agent button (hidden until enabled in Contact settings): a chat integration listens for 'chat-agent:open'.
+document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-chat-agent]')) document.dispatchEvent(new CustomEvent('chat-agent:open'));
+});
+
 (function () {
   var btn = document.getElementById('backToTop');
   if (btn) {

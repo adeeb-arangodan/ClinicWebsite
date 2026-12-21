@@ -1,5 +1,5 @@
 import logging
-from urllib.parse import quote_plus
+from urllib.parse import quote, quote_plus
 
 from django.core.cache import cache
 from django.db import DatabaseError
@@ -71,6 +71,7 @@ def _raw(lang, ui):
         'wa_default': number or '',
         'mail_to': mail,
         'services': services,
+        'chat_enabled': s.chat_agent_enabled,
         'geo': {'lat': str(s.latitude), 'lng': str(s.longitude)} if s.latitude is not None and s.longitude is not None else None,
     }
 
@@ -84,7 +85,7 @@ def get_contact_section(lang, ui):
             data = _raw(lang, ui)
         except DatabaseError:
             logger.exception('Could not load the contact section')
-            return {'area': '', 'address': '', 'address_en': '', 'geo': None, 'maps_url': None, 'embed_url': None, 'directions_url': None, 'phone': [], 'email': [], 'hours': [],
+            return {'area': '', 'address': '', 'address_en': '', 'geo': None, 'maps_url': None, 'embed_url': None, 'directions_url': None, 'phone': [], 'email': [], 'hours': [], 'chat_enabled': False,
                     'whatsapp': None, 'wa_default': '', 'mail_to': '', 'services': [], 'heading': ui['ct_find_heading_plain'],
                     'has_form': False, 'today': riyadh_today().isoformat()}
         cache.set(key, data, CACHE_SECONDS)
@@ -93,6 +94,17 @@ def get_contact_section(lang, ui):
             'heading': ui['ct_find_heading'].format(area=area) if area else ui['ct_find_heading_plain'],
             'has_form': bool(data['wa_default'] or data['mail_to']),
             'today': riyadh_today().isoformat()}   # the earliest date the form offers; never cached
+
+
+def get_floating_contacts(lang, ui):
+    """Call / WhatsApp / chat buttons that float on every page; numbers come from the Info strip."""
+    data = get_contact_section(lang, ui)
+    phone = (data['phone'] or [{}])[0].get('href') or ''
+    number = data['wa_default'] or ''
+    wa_href = f"https://wa.me/{number}?text={quote(ui['fc_wa_text'], safe='')}" if number else ''
+    if not (phone or wa_href or data['chat_enabled']):
+        return None
+    return {'phone_href': phone, 'wa_href': wa_href, 'chat': data['chat_enabled']}
 
 
 def nap(lang, ui):

@@ -146,3 +146,6 @@ a.ct-map:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(14, 5
 .ct-map-live iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
 .ct-map-link { display: inline-block; margin-block-start: 10px; color: var(--ct-accent); font-weight: 600; text-decoration: none; }
 .ct-map-link:hover { text-decoration: underline; }
+
+/* Keep the floating buttons clear of the form on small screens */
+@media (max-width: 575px) { .ct-section { padding-block-end: 150px; } }

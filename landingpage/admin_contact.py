@@ -12,6 +12,8 @@ class ContactSettingsAdmin(admin.ModelAdmin):
                                     'and they also show here in the Contact section.'}),
         ('Map links', {'fields': ('maps_url', 'directions_url', ('latitude', 'longitude'))}),
         ('Email', {'fields': ('email_to',)}),
+        ('Floating buttons', {'fields': ('chat_agent_enabled',),
+                              'description': 'The Call and WhatsApp buttons use the numbers in the Info strip.'}),
     )
 
     @admin.display(description='Heading preview')

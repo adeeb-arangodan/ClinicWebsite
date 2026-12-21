@@ -1,0 +1,5 @@
+<div class="fc-stack" role="group" aria-label="{{ ui.fc_label }}">
+  {% if floating.chat %}<button type="button" class="fc-btn fc-chat" data-chat-agent aria-label="{{ ui.fc_chat }}">{% include "partials/fc_icon.html" with name="chat" %}</button>{% endif %}
+  {% if floating.wa_href %}<a class="fc-btn fc-wa" href="{{ floating.wa_href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.fc_whatsapp }} {{ ui.fc_new_tab }}">{% include "partials/fc_icon.html" with name="whatsapp" %}</a>{% endif %}
+  {% if floating.phone_href %}<a class="fc-btn fc-call" href="{{ floating.phone_href }}" aria-label="{{ ui.fc_call }}">{% include "partials/fc_icon.html" with name="phone" %}</a>{% endif %}
+</div>

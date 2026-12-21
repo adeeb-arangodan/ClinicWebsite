@@ -1235,6 +1235,8 @@ class ContactSettings(models.Model):
     longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     email_to = models.EmailField('email recipient', blank=True,
                                  help_text='Who "Continue by Email" writes to. Blank uses the Email slot of the Info strip.')
+    chat_agent_enabled = models.BooleanField('show the Chat with agent button', default=False,
+                                             help_text='Leave off until the chat service is ready.')
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

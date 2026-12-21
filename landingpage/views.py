@@ -9,7 +9,7 @@ from .doctors import get_doctors_section
 from .insurance import get_insurance_section
 from .departments import get_departments_section
 from .gallery import get_gallery_section
-from .contact import get_contact_section, nap as contact_nap
+from .contact import get_contact_section, get_floating_contacts, nap as contact_nap
 from .faq import faq_jsonld, get_faq_section
 from .reviews import get_reviews_section
 from .packages import get_packages_section
@@ -190,6 +190,8 @@ UI = {
         'rv_next': 'Next reviews',
         'rv_position': 'Showing reviews {from} to {to} of {total}',
         'faq': 'FAQ', 'ft_nav': 'Footer', 'ft_social': 'Follow us on {name}', 'ft_rights': 'All rights reserved.',
+        'fc_label': 'Quick contact', 'fc_whatsapp': 'Chat on WhatsApp', 'fc_call': 'Call the clinic', 'fc_chat': 'Chat with an agent',
+        'fc_wa_text': 'Hello, I would like to ask about an appointment.', 'fc_new_tab': '(opens in a new tab)',
         'fq_eyebrow': 'Good to know',
         'fq_heading': 'Before you visit.',
         'fq_subtitle': 'A few quick answers to help you plan your visit.',
@@ -347,6 +349,8 @@ UI = {
         'rv_next': 'التقييمات التالية',
         'rv_position': 'عرض التقييمات {from} إلى {to} من {total}',
         'faq': 'الأسئلة الشائعة', 'ft_nav': 'التذييل', 'ft_social': 'تابعنا على {name}', 'ft_rights': 'جميع الحقوق محفوظة.',
+        'fc_label': 'تواصل سريع', 'fc_whatsapp': 'تواصل عبر واتساب', 'fc_call': 'اتصل بالعيادة', 'fc_chat': 'تحدث مع موظف',
+        'fc_wa_text': 'مرحباً، أود الاستفسار عن موعد.', 'fc_new_tab': '(يفتح في علامة تبويب جديدة)',
         'fq_eyebrow': 'مفيد أن تعرف',
         'fq_heading': 'قبل زيارتك.',
         'fq_subtitle': 'إجابات سريعة تساعدك على التخطيط لزيارتك.',
@@ -463,6 +467,7 @@ def index(request, lang='en'):
         'faq_section': faq_section,
         'contact_section': get_contact_section(lang, UI[lang]),
         'contact_nap': nap,
+        'floating': get_floating_contacts(lang, UI[lang]),
         'packages_section': get_packages_section(lang, UI[lang]),
         'ui': UI[lang],
         'base_url': base_url,
