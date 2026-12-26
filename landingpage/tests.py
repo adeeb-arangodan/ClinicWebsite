@@ -2122,3 +2122,68 @@ class FloatingContactTests(TestCase):
                                       'maps_url': '', 'directions_url': '', 'latitude': '', 'longitude': '', 'email_to': '', 'chat_agent_enabled': 'on'})
         self.assertEqual(r.status_code, 302)
         self.assertTrue(ContactSettings.get_solo().chat_agent_enabled)
+
+
+class InfoSlotPhoneLinkTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def parts(self):
+        return [s for s in get_info_slots('en', UI['en']) if s['key'] == 'phone'][0]['parts']
+
+    def test_pasted_tel_prefix_is_not_shown(self):
+        set_slot('phone', 'tel:+966566331262')
+        p = self.parts()[0]
+        self.assertEqual(p['text'], '+966566331262')
+        self.assertEqual(p['href'], 'tel:+966566331262')
+
+    def test_phone_link_overrides_first_number_only(self):
+        set_slot('phone', '011 404 0188 · 056 998 6270')
+        InfoSlot.objects.filter(key='phone').update(link_href='tel:+966566331262')
+        cache.clear()
+        p = self.parts()
+        self.assertEqual(p[0]['href'], 'tel:+966566331262')
+        self.assertEqual(p[1]['href'], 'tel:+966569986270')
+
+    def test_phone_link_validation(self):
+        slot = InfoSlot(key='phone', value='011 404 0188', link_href='tel:+966566331262')
+        slot.full_clean()
+        for bad in ('https://x.com', 'tel:0566331262', 'tel:+96'):
+            with self.assertRaises(ValidationError, msg=bad):
+                InfoSlot(key='phone', value='011 404 0188', link_href=bad).full_clean()
+        with self.assertRaises(ValidationError):
+            InfoSlot(key='email', value='a@b.com', link_href='tel:+966566331262').full_clean()
+
+
+class InfoSlotEmailWhatsappLinkTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        InfoSlot.objects.filter(key__in=('phone', 'whatsapp', 'email')).delete()
+
+    def part(self, key):
+        return [s for s in get_info_slots('en', UI['en']) if s['key'] == key][0]['parts'][0]
+
+    def test_email_link_override_and_default(self):
+        set_slot('email', 'hello@example.com')
+        self.assertEqual(self.part('email')['href'], 'mailto:hello@example.com')
+        InfoSlot.objects.filter(key='email').update(link_href='mailto:hello@example.com?subject=Hi')
+        cache.clear()
+        self.assertEqual(self.part('email')['href'], 'mailto:hello@example.com?subject=Hi')
+
+    def test_whatsapp_link_override_in_strip_contact_and_floating(self):
+        set_slot('whatsapp', '+966 56 184 1555')
+        self.assertEqual(self.part('whatsapp')['href'], 'https://wa.me/966561841555')
+        InfoSlot.objects.filter(key='whatsapp').update(link_href='https://wa.me/966561841555?text=Hi')
+        cache.clear()
+        self.assertEqual(self.part('whatsapp')['href'], 'https://wa.me/966561841555?text=Hi')
+        self.assertEqual(get_contact_section('en', UI['en'])['whatsapp']['href'], 'https://wa.me/966561841555?text=Hi')
+        self.assertEqual(get_floating_contacts('en', UI['en'])['wa_href'], 'https://wa.me/966561841555?text=Hi')
+
+    def test_validation(self):
+        InfoSlot(key='email', value='a@b.com', link_href='mailto:a@b.com').full_clean()
+        InfoSlot(key='whatsapp', value='+966 56 184 1555', link_href='https://wa.me/966561841555').full_clean()
+        for key, value, bad in (('email', 'a@b.com', 'https://x.com'), ('email', 'a@b.com', 'mailto:nope'),
+                                ('whatsapp', '+966 56 184 1555', 'https://example.com/966561841555'),
+                                ('whatsapp', '+966 56 184 1555', 'wa.me/966561841555'), ('packages', '', 'https://x.com')):
+            with self.assertRaises(ValidationError, msg=bad):
+                InfoSlot(key=key, value=value, link_href=bad).full_clean()

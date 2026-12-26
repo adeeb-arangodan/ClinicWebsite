@@ -54,18 +54,20 @@ def _parts(slot, lang, ui):
     if slot.key == InfoSlot.PHONE:
         parts = []
         for piece in PHONE_SPLIT.split(value):
-            piece = piece.strip()
+            piece = re.sub(r'^\s*tel:', '', piece, flags=re.I).strip()   # a pasted tel: prefix is not part of the visible number
             if piece:
                 parts.append({'text': _localised(piece, lang), 'href': tel_href(piece), 'ltr': True})
+        if parts and slot.link_href:
+            parts[0]['href'] = slot.link_href.strip()
         return parts
     if slot.key == InfoSlot.WHATSAPP:
         try:
             href = f'https://wa.me/{normalize_whatsapp(value)}'
         except ValidationError:
             href = None
-        return [{'text': _localised(value.strip(), lang), 'href': href, 'ltr': True}]
+        return [{'text': _localised(value.strip(), lang), 'href': slot.link_href.strip() or href, 'ltr': True}]
     if slot.key == InfoSlot.EMAIL:
-        return [{'text': value.strip(), 'href': f'mailto:{value.strip()}', 'ltr': True}]
+        return [{'text': value.strip(), 'href': slot.link_href.strip() or f'mailto:{value.strip()}', 'ltr': True}]
     return [{'text': _localised(value.strip(), lang), 'href': slot.link_href or None, 'ltr': False}]
 
 

@@ -147,7 +147,8 @@ class InfoSlot(models.Model):
     value_ar = models.CharField('value (Arabic)', max_length=300, blank=True,
                                 help_text='Optional. Leave blank for phone and email. Digits are shown as Arabic-Indic automatically.')
     link_href = models.CharField('link', max_length=300, blank=True,
-                                 help_text='Location only: an optional https:// maps link around the text.')
+                                 help_text='Location: an optional https:// maps link around the text. Phone: an optional tel: link (tel:+966566331262) for the first number. '
+                                            'Email: an optional mailto: link. WhatsApp: an optional https://wa.me/ link. Leave blank to make it from the value.')
 
     class Meta:
         ordering = ['order', 'id']
@@ -166,8 +167,22 @@ class InfoSlot(models.Model):
                 normalize_whatsapp(self.value)
             except ValidationError as e:
                 errors['value'] = e.messages
-        if self.link_href and (self.key != self.LOCATION or not self.link_href.startswith('https://')):
-            errors['link_href'] = 'Only the location slot can have a link, and it must start with https://'
+        link = self.link_href.strip()
+        if link:
+            if self.key == self.LOCATION:
+                if not link.startswith('https://'):
+                    errors['link_href'] = 'The location link must start with https://'
+            elif self.key == self.PHONE:
+                if not re.fullmatch(r'tel:\+\d{8,15}', link):
+                    errors['link_href'] = 'The phone link must look like tel:+966566331262 (digits only after the +).'
+            elif self.key == self.EMAIL:
+                if not re.fullmatch(r'mailto:[^\s@?]+@[^\s@?]+(\?\S*)?', link):
+                    errors['link_href'] = 'The email link must look like mailto:info@example.com'
+            elif self.key == self.WHATSAPP:
+                if not re.fullmatch(r'https://wa\.me/\d{8,15}(\?\S*)?', link):
+                    errors['link_href'] = 'The WhatsApp link must look like https://wa.me/966566331262'
+            else:
+                errors['link_href'] = 'The packages slot cannot have a link.'
         if errors:
             raise ValidationError(errors)
 

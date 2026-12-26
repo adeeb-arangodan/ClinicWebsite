@@ -51,6 +51,7 @@ def _raw(lang, ui):
     s = ContactSettings.get_solo()
     slots = {slot['key']: slot['parts'] for slot in get_info_slots(lang, ui)}
     number = default_whatsapp()
+    wa_link = (InfoSlot.objects.filter(key=InfoSlot.WHATSAPP, is_enabled=True).values_list('link_href', flat=True).first() or '').strip()
     mail = (s.email_to or '').strip()
     if not mail:
         email_parts = slots.get(InfoSlot.EMAIL) or []
@@ -67,7 +68,8 @@ def _raw(lang, ui):
         'phone': slots.get(InfoSlot.PHONE) or [],
         'email': slots.get(InfoSlot.EMAIL) or [],
         'hours': slots.get(InfoSlot.HOURS) or [],
-        'whatsapp': {'text': format_intl(number, lang), 'href': f'https://wa.me/{number}'} if number else None,
+        'whatsapp': {'text': format_intl(number, lang), 'href': wa_link or f'https://wa.me/{number}'} if number else None,
+        'wa_link': wa_link,
         'wa_default': number or '',
         'mail_to': mail,
         'services': services,
@@ -85,7 +87,7 @@ def get_contact_section(lang, ui):
             data = _raw(lang, ui)
         except DatabaseError:
             logger.exception('Could not load the contact section')
-            return {'area': '', 'address': '', 'address_en': '', 'geo': None, 'maps_url': None, 'embed_url': None, 'directions_url': None, 'phone': [], 'email': [], 'hours': [], 'chat_enabled': False,
+            return {'area': '', 'address': '', 'address_en': '', 'geo': None, 'maps_url': None, 'embed_url': None, 'directions_url': None, 'phone': [], 'email': [], 'hours': [], 'chat_enabled': False, 'wa_link': '',
                     'whatsapp': None, 'wa_default': '', 'mail_to': '', 'services': [], 'heading': ui['ct_find_heading_plain'],
                     'has_form': False, 'today': riyadh_today().isoformat()}
         cache.set(key, data, CACHE_SECONDS)
@@ -101,7 +103,7 @@ def get_floating_contacts(lang, ui):
     data = get_contact_section(lang, ui)
     phone = (data['phone'] or [{}])[0].get('href') or ''
     number = data['wa_default'] or ''
-    wa_href = f"https://wa.me/{number}?text={quote(ui['fc_wa_text'], safe='')}" if number else ''
+    wa_href = data['wa_link'] or (f"https://wa.me/{number}?text={quote(ui['fc_wa_text'], safe='')}" if number else '')
     if not (phone or wa_href or data['chat_enabled']):
         return None
     return {'phone_href': phone, 'wa_href': wa_href, 'chat': data['chat_enabled']}
