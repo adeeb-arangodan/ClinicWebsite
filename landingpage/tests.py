@@ -2187,3 +2187,19 @@ class InfoSlotEmailWhatsappLinkTests(TestCase):
                                 ('whatsapp', '+966 56 184 1555', 'wa.me/966561841555'), ('packages', '', 'https://x.com')):
             with self.assertRaises(ValidationError, msg=bad):
                 InfoSlot(key=key, value=value, link_href=bad).full_clean()
+
+
+class ContentExportImportTests(TestCase):
+    def test_round_trip(self):
+        import os
+        import tempfile
+        from django.core.management import call_command
+        path = os.path.join(tempfile.mkdtemp(), 'content.json')
+        before = (Doctor.objects.count(), DoctorScheduleSlot.objects.count(), InfoSlot.objects.count(), Department.objects.count())
+        call_command('export_content', path, stdout=io.StringIO())
+        Doctor.objects.all().delete()
+        InfoSlot.objects.all().delete()
+        call_command('import_content', path, yes=True, stdout=io.StringIO())
+        after = (Doctor.objects.count(), DoctorScheduleSlot.objects.count(), InfoSlot.objects.count(), Department.objects.count())
+        self.assertEqual(before, after)
+        self.assertGreater(after[0], 0)
