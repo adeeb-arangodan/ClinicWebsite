@@ -729,6 +729,7 @@ class InsuranceAdminTests(TestCase):
         self.assertEqual(self.client.get(reverse('admin:landingpage_insurancesettings_add')).status_code, 403)
 
     def test_warning_above_24_active(self):
+        InsuranceProvider.objects.all().delete()  # drop the providers seeded by migration 0028
         for i in range(25):
             InsuranceProvider.objects.create(name_en=f'P{i}', name_ar=f'ش{i}')
         response = self.client.get(reverse('admin:landingpage_insuranceprovider_changelist'))
