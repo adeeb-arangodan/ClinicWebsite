@@ -25,15 +25,15 @@ def make_variants(src, dest_stem, width):
 LOGO_FORMATS = ('webp', 'png')
 
 
-def make_logo_variants(src, dest_stem, size=120):
-    """Write <dest_stem>.webp/.png: the logo fitted into a transparent size x size square (alpha kept)."""
+def make_logo_variants(src, dest_stem, width=300, height=150):
+    """Write <dest_stem>.webp/.png: the logo fitted into a transparent width x height box (alpha kept)."""
     dest_stem = Path(dest_stem)
     dest_stem.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(src) as im:
         im = im.convert('RGBA')
-        im.thumbnail((size, size), Image.LANCZOS)
-        canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-        canvas.paste(im, ((size - im.width) // 2, (size - im.height) // 2), im)
+        im.thumbnail((width, height), Image.LANCZOS)
+        canvas = Image.new('RGBA', (width, height), (0, 0, 0, 0))
+        canvas.paste(im, ((width - im.width) // 2, (height - im.height) // 2), im)
     canvas.save(f'{dest_stem}.webp', 'WEBP', quality=85)
     canvas.save(f'{dest_stem}.png', 'PNG', optimize=True)
 

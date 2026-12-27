@@ -13,8 +13,8 @@ logger = logging.getLogger(__name__)
 CACHE_SECONDS = 3600
 MISSING = object()
 ANIMATE_FROM = 5          # this many providers or more: the strip moves; fewer are shown still
-SECONDS_PER_CARD = 3.1    # per column: (tile width + gap) / speed = (96 + 14) px / 35 px/s; keep in step with insurance.css
-TILE_PX = 110             # tile width + gap
+SECONDS_PER_CARD = 3.1    # per column: (tile width + gap) / speed = (150 + 14) px / 35 px/s; keep in step with insurance.css
+TILE_PX = 164             # tile width + gap
 MAX_STRIP_PX = 1240       # widest strip (full card width on tablets)
 
 

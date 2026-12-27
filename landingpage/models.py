@@ -812,7 +812,8 @@ def _clear_doctors_cache_m2m(sender, **kwargs):
 
 
 INSURANCE_CACHE_KEYS = [f'insurance_section:{lang}' for lang in ('en', 'ar')]
-LOGO_SIZE = 120
+LOGO_W, LOGO_H = 300, 150   # generated logo box (2x the 150 x 75 px shown on the tile)
+LOGO_MIN_W, LOGO_MIN_H = 120, 60
 LOGO_MAX_BYTES = 200 * 1024
 LOGO_FORMATS = ('PNG', 'JPEG', 'WEBP')
 
@@ -830,16 +831,16 @@ def validate_insurance_logo(f):
         raise ValidationError('Upload a PNG, JPG or WebP image (SVG is not allowed).')
     if fmt not in LOGO_FORMATS:
         raise ValidationError('Upload a PNG, JPG or WebP image (SVG is not allowed).')
-    if size[0] < LOGO_SIZE or size[1] < LOGO_SIZE:
-        raise ValidationError(f'The logo is too small ({size[0]} x {size[1]}). Minimum {LOGO_SIZE} x {LOGO_SIZE}.')
+    if size[0] < LOGO_MIN_W or size[1] < LOGO_MIN_H:
+        raise ValidationError(f'The logo is too small ({size[0]} x {size[1]}). Minimum {LOGO_MIN_W} x {LOGO_MIN_H}.')
 
 
 class InsuranceProvider(models.Model):
     name_en = models.CharField('name (English)', max_length=80)
     name_ar = models.CharField('name (Arabic)', max_length=80, blank=True, help_text='Required while the provider is active.')
     logo = models.ImageField(upload_to='insurance/originals/', blank=True, validators=[validate_insurance_logo],
-                             help_text='PNG, JPG or WebP up to 200 KB, at least 120 x 120 px, ideally square with a transparent '
-                                       'background (240 x 240). Use only logos you are authorized to display.')
+                             help_text='PNG, JPG or WebP up to 200 KB, at least 120 x 60 px, ideally wide (about 2:1) with a transparent '
+                                       'background (300 x 150). Use only logos you are authorized to display.')
     logo_alt_en = models.CharField('logo alt text (English)', max_length=120, blank=True, help_text='Blank uses "<name> insurance logo".')
     logo_alt_ar = models.CharField('logo alt text (Arabic)', max_length=120, blank=True)
     sort_order = models.PositiveIntegerField(default=0, help_text='Lower numbers show first.')
@@ -854,14 +855,14 @@ class InsuranceProvider(models.Model):
         return self.name_en
 
     def _stem(self):
-        return settings.MEDIA_ROOT / 'insurance' / f'{slugify(self.name_en) or "provider"}-{self.pk}-{LOGO_SIZE}'
+        return settings.MEDIA_ROOT / 'insurance' / f'{slugify(self.name_en) or "provider"}-{self.pk}-{LOGO_W}'
 
     def logo_urls(self):
         """{webp, png, width, height} of the generated logo, or None without a logo."""
         if not self.logo or not self.pk:
             return None
-        base = f'{settings.MEDIA_URL}insurance/{slugify(self.name_en) or "provider"}-{self.pk}-{LOGO_SIZE}'
-        return {'webp': f'{base}.webp', 'png': f'{base}.png', 'width': LOGO_SIZE, 'height': LOGO_SIZE}
+        base = f'{settings.MEDIA_URL}insurance/{slugify(self.name_en) or "provider"}-{self.pk}-{LOGO_W}'
+        return {'webp': f'{base}.webp', 'png': f'{base}.png', 'width': LOGO_W, 'height': LOGO_H}
 
     def clean(self):
         if self.is_active and not self.name_ar.strip():
@@ -877,7 +878,7 @@ class InsuranceProvider(models.Model):
             return
         changed = old is None or old.logo.name != self.logo.name or old._stem() != self._stem()
         if changed or not imaging.variants_exist(self._stem(), imaging.LOGO_FORMATS):
-            imaging.make_logo_variants(self.logo.path, self._stem(), LOGO_SIZE)
+            imaging.make_logo_variants(self.logo.path, self._stem(), LOGO_W, LOGO_H)
 
 
 @receiver(post_delete, sender=InsuranceProvider)

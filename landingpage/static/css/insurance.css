@@ -8,11 +8,11 @@
   --ins-eyebrow: #8ff0d2;
   --ins-text: #fff;
   --ins-muted: rgba(255, 255, 255, 0.88);
-  --ins-tile-w: 96px;
-  --ins-tile-h: 150px;
+  --ins-tile-w: 150px;
+  --ins-tile-h: 164px;
   --ins-tile-gap: 14px;
   --ins-tile-radius: 14px;
-  --ins-logo-bg: #e9f7f3;
+  --ins-logo-bg: #fff;
   --ins-name-bg: linear-gradient(135deg, #0b7f9a, #0b8a6a);
   --ins-btn-grad: linear-gradient(135deg, #0b7f9a, #0b8a6a);
   --ins-transition: 180ms;
@@ -110,10 +110,10 @@
   transition: transform var(--ins-transition) ease-out, box-shadow var(--ins-transition) ease-out;
 }
 .ins-tile:hover { transform: translateY(calc(-1 * var(--ins-lift))); box-shadow: 0 12px 24px rgba(5, 25, 40, 0.32); }
-/* Top half: the logo. Bottom half: the name on a colour band. */
+/* Upper part: the logo. Lower part: the name on a colour band. */
 .ins-badge {
   display: flex;
-  flex: 1 1 50%;
+  flex: 1 1 55%;
   align-items: center;
   justify-content: center;
   min-block-size: 0;
@@ -126,7 +126,7 @@
 .ins-shield { inline-size: 34px; block-size: 34px; }
 .ins-name {
   display: flex;
-  flex: 1 1 50%;
+  flex: 1 1 45%;
   align-items: center;
   justify-content: center;
   min-block-size: 0;
@@ -208,13 +208,13 @@
 
 /* The motion above always plays: the site ignores the OS reduced-motion setting (product decision). */
 @media (max-width: 991.98px) {
-  .insurance { --ins-tile-w: 88px; --ins-tile-h: 140px; }
+  .insurance { --ins-tile-w: 132px; --ins-tile-h: 160px; }
   .ins-card { grid-template-columns: 1fr; gap: 24px; }
   .ins-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
   .ins-btn { min-inline-size: 240px; }
 }
 @media (max-width: 575.98px) {
-  .insurance { --ins-tile-w: 80px; --ins-tile-h: 130px; padding-block: 40px; }
+  .insurance { --ins-tile-w: 124px; --ins-tile-h: 164px; padding-block: 40px; }
   .ins-card { padding: 20px; }
   .ins-actions { flex-direction: column; }
   .ins-btn { inline-size: 100%; min-inline-size: 0; }

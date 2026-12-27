@@ -640,7 +640,7 @@ class InsuranceSectionTests(TestCase):
         webp = INS_MEDIA / 'insurance' / p.logo_urls()['webp'].rsplit('/', 1)[1]
         self.assertTrue(webp.exists())
         with Image.open(webp) as im:
-            self.assertEqual(im.size, (120, 120))
+            self.assertEqual(im.size, (300, 150))
         p.delete()
         self.assertFalse(webp.exists())
 
