@@ -2,6 +2,7 @@ import re
 from datetime import date, datetime, time, timezone
 from unittest import mock
 
+from django.apps import apps
 from django.core.cache import cache
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
@@ -2204,3 +2205,21 @@ class ContentExportImportTests(TestCase):
         after = (Doctor.objects.count(), DoctorScheduleSlot.objects.count(), InfoSlot.objects.count(), Department.objects.count())
         self.assertEqual(before, after)
         self.assertGreater(after[0], 0)
+
+
+class SeedContentTests(TestCase):
+    """The content stored for migration 0030 must be readable and its photos must be in the seed folder."""
+
+    def test_seed_file_and_photos_are_consistent(self):
+        import json
+        from pathlib import Path
+        seed = Path(__file__).resolve().parent / 'seed'
+        records = json.loads((seed / 'landingpage_data.json').read_text(encoding='utf-8'))
+        self.assertTrue(records)
+        known = {m._meta.label_lower for m in apps.get_app_config('landingpage').get_models()}
+        for rec in records:
+            self.assertIn(rec['model'], known)
+            for name in ('photo', 'logo', 'image', 'ad_image_en', 'ad_image_ar'):
+                value = rec['fields'].get(name)
+                if value:
+                    self.assertTrue((seed / 'files' / value).exists(), value)

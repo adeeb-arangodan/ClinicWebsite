@@ -120,6 +120,11 @@ STATIC_URL = 'static/'
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+# Migration 0030 loads the clinic content stored in landingpage/seed/ into a brand new database.
+# The test runner keeps the plain starter rows, so the tests do not depend on the clinic data.
+import sys  # noqa: E402
+LOAD_SEED_CONTENT = 'test' not in sys.argv
+
 # Landing page (TODO: set real values, see spec section 13)
 SITE_DOMAIN = 'https://example.com'
 GA_MEASUREMENT_ID = ''

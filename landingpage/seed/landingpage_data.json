@@ -1,0 +1,4452 @@
+[
+{
+ "model": "landingpage.pageseo",
+ "pk": 1,
+ "fields": {
+  "key": "home",
+  "path": "/",
+  "title": "Polyclinic in Makkah | Safa Makkah Polyclinic 2",
+  "description": "Safa Makkah Polyclinic 2: doctors, dental, pediatrics and health check-ups in Makkah. Insurance accepted. Call or visit us today.",
+  "h1": "Safa Makkah Polyclinic 2: trusted polyclinic and family doctors in Makkah",
+  "title_ar": "عيادات صفا مكة 2 | مجمع عيادات في مكة المكرمة",
+  "description_ar": "عيادات صفا مكة 2: أطباء وأسنان وأطفال وفحوصات طبية شاملة في مكة المكرمة. نقبل التأمين الطبي. اتصل بنا أو زرنا اليوم.",
+  "h1_ar": "عيادات صفا مكة 2: مجمع عيادات وأطباء عائلة موثوقون في مكة المكرمة",
+  "robots": "index,follow",
+  "is_published": true
+ }
+},
+{
+ "model": "landingpage.slide",
+ "pk": 1,
+ "fields": {
+  "page": 1,
+  "order": 1,
+  "is_active": true,
+  "slug": "SafaMakkah2-Riyadh-Bathah",
+  "alt": "Safa Makkah Polyclinic 2 in Batha Riyadh - Near Batha Metro Station",
+  "alt_ar": "شركة عيادات صفا مكه-٢ - في البطحاء الرياض - بالقرب من محطة مترو البطحاء",
+  "desktop_image": "carousel/originals/Carousel-Desktop-Clinic-English_LZcWU8O.jpg",
+  "mobile_image": "carousel/originals/Carousel-Mobile-Clinic-English_sk70YRc.jpg",
+  "desktop_image_ar": "carousel/originals/Carousel-Desktop-Clinic-Arabic_5hsqTD5.jpg",
+  "mobile_image_ar": "carousel/originals/Carousel-Mobile-Clinic-Arabic_mJ46xpn.jpg"
+ }
+},
+{
+ "model": "landingpage.slide",
+ "pk": 2,
+ "fields": {
+  "page": 1,
+  "order": 2,
+  "is_active": true,
+  "slug": "Safa-Makkah-2-iqama-baladiya-medical-center",
+  "alt": "Iqama and Baladiya Medical Center - Complete medical fitness services in at Safa Makkah Polyclinic 2 Batha Riyadh",
+  "alt_ar": "مركز الفحص الطبي للإقامة والبلدية - خدمات متكاملة للياقة الطبية في شركة عيادات صفا مكه-٢، البطحاء، الرياض",
+  "desktop_image": "carousel/originals/Carousel-Desktop-MedicalCenter-English_cK7Q5DA.jpg",
+  "mobile_image": "carousel/originals/Carousel-Mobile-MedicalCenter-English_OnF3Gdv.jpg",
+  "desktop_image_ar": "carousel/originals/Carousel-Desktop-MedicalCenter-Arabic_Y1HfYiy.jpg",
+  "mobile_image_ar": "carousel/originals/Carousel-Mobile-MedicalCenter-Arabic_kwSA5VM.jpg"
+ }
+},
+{
+ "model": "landingpage.slide",
+ "pk": 3,
+ "fields": {
+  "page": 1,
+  "order": 3,
+  "is_active": true,
+  "slug": "senior-doctors-riyadh",
+  "alt": "Well Experienced Senior Doctors with 20+ years of experience from India, Bangladesh and Pakistan",
+  "alt_ar": "أطباء كبار ذوو خبرة واسعة تزيد عن 20 عامًا من الهند وبنغلاديش وباكستان في شركة عيادات صفا مكه-٢، الرياض",
+  "desktop_image": "carousel/originals/Carousel-Desktop-Doctors-English.jpg",
+  "mobile_image": "carousel/originals/Carousel-Mobile-Doctors-English.jpg",
+  "desktop_image_ar": "carousel/originals/Carousel-Desktop-Doctors-Arabic_yeTBL1h.jpg",
+  "mobile_image_ar": "carousel/originals/Carousel-Mobile-Doctors-Arabic_cJQaRj0.jpg"
+ }
+},
+{
+ "model": "landingpage.infoslot",
+ "pk": 1,
+ "fields": {
+  "key": "packages",
+  "is_enabled": true,
+  "order": 1,
+  "value": "",
+  "value_ar": "",
+  "link_href": ""
+ }
+},
+{
+ "model": "landingpage.infoslot",
+ "pk": 2,
+ "fields": {
+  "key": "hours",
+  "is_enabled": true,
+  "order": 2,
+  "value": "07:00 AM - 11:59 PM, every day",
+  "value_ar": "من ٧:٠٠ صباحًا إلى ١١:٥٩ مساءً، يوميًا",
+  "link_href": ""
+ }
+},
+{
+ "model": "landingpage.infoslot",
+ "pk": 3,
+ "fields": {
+  "key": "location",
+  "is_enabled": true,
+  "order": 3,
+  "value": "Near Batha Metro Station      &      Bangladeshi Market - Batha, Riyadh",
+  "value_ar": "بالقرب من محطة مترو البطحاء – السوق البنغالي، البطحاء، الرياض",
+  "link_href": "https://maps.app.goo.gl/VqHVd5p1EYeiCos6A"
+ }
+},
+{
+ "model": "landingpage.infoslot",
+ "pk": 4,
+ "fields": {
+  "key": "phone",
+  "is_enabled": true,
+  "order": 4,
+  "value": "+966 56 633 1262",
+  "value_ar": "٠٠٩٦٦٥٦٦٣٣١٢٦٢",
+  "link_href": "tel:+966566331262"
+ }
+},
+{
+ "model": "landingpage.infoslot",
+ "pk": 5,
+ "fields": {
+  "key": "email",
+  "is_enabled": true,
+  "order": 6,
+  "value": "info@safamakkah.com",
+  "value_ar": "info@safamakkah.com",
+  "link_href": "mailto:info@safamakkah.com"
+ }
+},
+{
+ "model": "landingpage.infoslot",
+ "pk": 6,
+ "fields": {
+  "key": "whatsapp",
+  "is_enabled": false,
+  "order": 5,
+  "value": "+966 56 633 1262",
+  "value_ar": "",
+  "link_href": ""
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 1,
+ "fields": {
+  "name_en": "Doctor Consultation",
+  "name_ar": "استشارة طبيب",
+  "whatsapp_number": "",
+  "message_en": "Hi, I’d like to check the doctor’s available appointment times.",
+  "message_ar": "مرحباً، أود الاستفسار عن المواعيد المتاحة للطبيب",
+  "sort_order": 10,
+  "is_active": true,
+  "updated_at": "2026-12-21T18:00:13.716Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 2,
+ "fields": {
+  "name_en": "New Iqama Medical",
+  "name_ar": "الفحص الطبي للإقامة الجديدة",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for the Iqama medical test?",
+  "message_ar": "مرحباً، ممكن تفاصيل ومتطلبات الفحص الطبي للإقامة؟",
+  "sort_order": 20,
+  "is_active": true,
+  "updated_at": "2026-12-25T14:30:52.275Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 3,
+ "fields": {
+  "name_en": "Iqama Renewal Medical",
+  "name_ar": "الفحص الطبي لتجديد الإقامة",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for the Iqama renewal medical test?",
+  "message_ar": "مرحباً، هل يمكنك مشاركة تفاصيل ومتطلبات الفحص الطبي لتجديد الإقامة؟",
+  "sort_order": 40,
+  "is_active": true,
+  "updated_at": "2026-12-25T17:10:18.959Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 4,
+ "fields": {
+  "name_en": "Baladiya Medical",
+  "name_ar": "الفحص الطبي للبلدية",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for the Baladiya medical test?",
+  "message_ar": "مرحباً، هل يمكنك مشاركة تفاصيل ومتطلبات الفحص الطبي للبلدية؟",
+  "sort_order": 50,
+  "is_active": false,
+  "updated_at": "2026-12-25T17:10:18.959Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 5,
+ "fields": {
+  "name_en": "Job Fitness Medical",
+  "name_ar": "شهادة اللياقة الطبية للعمل",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for the Job fitness medical test?",
+  "message_ar": "رحباً، هل يمكنك مشاركة تفاصيل ومتطلبات الفحص الطبي للياقة الوظيفية؟",
+  "sort_order": 90,
+  "is_active": true,
+  "updated_at": "2026-12-25T17:10:18.963Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 6,
+ "fields": {
+  "name_en": "Visa Fitness Medical",
+  "name_ar": "الفحص الطبي للتأشيرة",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for visa fitness medical test for going to other countries?",
+  "message_ar": "مرحباً، هل يمكنك مشاركة تفاصيل ومتطلبات الفحص الطبي للتأشيرة للسفر إلى دول أخرى؟",
+  "sort_order": 100,
+  "is_active": true,
+  "updated_at": "2026-12-25T17:10:18.964Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 7,
+ "fields": {
+  "name_en": "School teachers medical",
+  "name_ar": "الفحص الطبي لمعلمي المدارس",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for school teachers medical test?",
+  "message_ar": "مرحباً، هل يمكنك مشاركة تفاصيل ومتطلبات الفحص الطبي لمعلمي المدارس؟",
+  "sort_order": 110,
+  "is_active": true,
+  "updated_at": "2026-12-25T17:10:18.965Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 8,
+ "fields": {
+  "name_en": "University Students Medical",
+  "name_ar": "الفحص الطبي لطلاب الجامعة",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for the university students fitness medical test?",
+  "message_ar": "مرحباً، هل يمكنك مشاركة تفاصيل ومتطلبات فحص اللياقة الطبية للطلاب الجامعيين؟",
+  "sort_order": 120,
+  "is_active": true,
+  "updated_at": "2026-12-25T17:10:18.966Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 9,
+ "fields": {
+  "name_en": "Other General Medical Fitness",
+  "name_ar": "اللياقة الطبية العامة (أخرى)",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for this medical fitness test",
+  "message_ar": "مرحباً، هل يمكنك مشاركة تفاصيل ومتطلبات فحص اللياقة الطبية هذا؟",
+  "sort_order": 130,
+  "is_active": true,
+  "updated_at": "2026-12-25T17:10:18.967Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 10,
+ "fields": {
+  "name_en": "Premium Iqama Medical",
+  "name_ar": "الفحص الطبي للإقامة المميزة",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for the Premium Iqama medical test?",
+  "message_ar": "مرحباً، ممكن تفاصيل ومتطلبات الفحص الطبي للإقامة المميزة؟",
+  "sort_order": 30,
+  "is_active": true,
+  "updated_at": "2026-12-25T17:10:18.957Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 11,
+ "fields": {
+  "name_en": "Food Delivery Medical",
+  "name_ar": "الفحص الطبي لمندوبي توصيل الطعام",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for the food delivery medical test?",
+  "message_ar": "مرحباً، هل يمكنك مشاركة تفاصيل ومتطلبات الفحص الطبي لمندوبي توصيل الطعام؟",
+  "sort_order": 60,
+  "is_active": false,
+  "updated_at": "2026-12-25T17:10:18.960Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 12,
+ "fields": {
+  "name_en": "New Driving License Medical",
+  "name_ar": "الفحص الطبي لرخصة القيادة الجديدة",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for new driving license medical test?",
+  "message_ar": "مرحباً، هل يمكنك مشاركة تفاصيل ومتطلبات الفحص الطبي لرخصة القيادة الجديدة؟",
+  "sort_order": 80,
+  "is_active": true,
+  "updated_at": "2026-12-25T17:10:18.962Z"
+ }
+},
+{
+ "model": "landingpage.serviceenquiryitem",
+ "pk": 13,
+ "fields": {
+  "name_en": "Driving License Renewal Medical",
+  "name_ar": "الفحص الطبي لتجديد رخصة القيادة",
+  "whatsapp_number": "966561841555",
+  "message_en": "Hi, can you share the details and requirements for the driving license renewal medical test?",
+  "message_ar": "مرحباً، هل يمكنك مشاركة تفاصيل ومتطلبات الفحص الطبي لتجديد رخصة القيادة؟",
+  "sort_order": 70,
+  "is_active": true,
+  "updated_at": "2026-12-25T17:10:18.961Z"
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 1,
+ "fields": {
+  "name_en": "General Medicine",
+  "name_ar": "الطب العام",
+  "slug": "general-medicine",
+  "sort_order": 4,
+  "is_active": true,
+  "show_in_services": true,
+  "main_description_en": "Everyday family healthcare for common illnesses such as fever, cough and cold, infections, stomach upset, headaches and minor injuries, plus routine checkups.",
+  "main_description_ar": "رعاية صحية يومية للأسرة للأمراض الشائعة مثل الحمى والسعال والزكام والالتهابات واضطرابات المعدة والصداع والإصابات البسيطة، إضافة إلى الفحوصات الدورية.",
+  "sub_description_en": "Our General Medicine Department is your first point of care for a wide range of common health concerns for adults and children. Our doctors assess your symptoms, provide accurate diagnosis and treatment, and advise on healthy living and prevention. They also provide routine checkups, medical certificates and vaccinations where applicable, and refer you to a specialist when needed. We aim to give you clear guidance and caring, convenient healthcare close to home.",
+  "sub_description_ar": "يُعد قسم الطب العام نقطة الرعاية الأولى لمجموعة واسعة من المشكلات الصحية الشائعة للبالغين والأطفال. يقوم أطباؤنا بتقييم الأعراض وتقديم التشخيص الدقيق والعلاج المناسب، وتقديم النصائح للحياة الصحية والوقاية. كما يقدمون الفحوصات الدورية والشهادات الطبية والتطعيمات عند توفرها، ويحوّلونك إلى الأخصائي عند الحاجة. هدفنا أن نقدم لك إرشادًا واضحًا ورعاية صحية مريحة وقريبة منك.",
+  "icon": "stethoscope",
+  "accent": "",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 2,
+ "fields": {
+  "name_en": "Internal Medicine",
+  "name_ar": "الباطنية",
+  "slug": "internal-medicine",
+  "sort_order": 3,
+  "is_active": true,
+  "show_in_services": true,
+  "main_description_en": "Comprehensive adult care for diabetes, high blood pressure, heart, kidney and digestive disorders, and infections, from diagnosis to long-term management.",
+  "main_description_ar": "رعاية شاملة للبالغين لمرضى السكري وارتفاع ضغط الدم وأمراض القلب والكلى والجهاز الهضمي والالتهابات، من التشخيص حتى المتابعة طويلة الأمد",
+  "sub_description_en": "Our Internal Medicine Department diagnoses, treats and manages a wide range of adult conditions, including diabetes, high blood pressure, heart, lung, digestive, kidney and thyroid disorders, and infections. Our physicians take a whole-patient approach, looking at your full medical history and coordinating with other specialties when needed. We focus on accurate diagnosis, effective treatment and preventive care, with regular follow-up to keep chronic conditions under control and support lasting health.",
+  "sub_description_ar": "يقوم قسم الطب الباطني بتشخيص وعلاج ومتابعة مجموعة واسعة من أمراض البالغين، ومنها السكري وارتفاع ضغط الدم وأمراض القلب والرئة والجهاز الهضمي والكلى والغدة الدرقية والالتهابات. يتبع أطباؤنا نهجًا شاملًا يراعي التاريخ المرضي الكامل للمريض، ويتعاونون مع التخصصات الأخرى عند الحاجة. نركز على التشخيص الدقيق والعلاج الفعال والرعاية الوقائية، مع متابعة منتظمة للسيطرة على الأمراض المزمنة ودعم الصحة على المدى الطويل",
+  "icon": "heart",
+  "accent": "",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 4,
+ "fields": {
+  "name_en": "Dental Clinic",
+  "name_ar": "صحة الأسنان",
+  "slug": "dental-clinic",
+  "sort_order": 5,
+  "is_active": true,
+  "show_in_services": true,
+  "main_description_en": "Complete dental care for cavities, gum disease, toothache, tooth loss and crooked teeth, from routine checkups to cosmetic smiles.",
+  "main_description_ar": "رعاية أسنان متكاملة لعلاج التسوس وأمراض اللثة وآلام الأسنان وفقدان الأسنان وتزاحمها، من الفحوصات الدورية حتى الابتسامة التجميلية.",
+  "sub_description_en": "Our Dental Department offers a full range of treatments for the whole family, including cleaning and scaling, fillings, root canal treatment, extractions, crowns and bridges, dentures, orthodontics and teeth whitening. Our dentists focus on gentle, pain-conscious care and use clean, sterile techniques for every patient. We explain each treatment plan clearly and encourage regular checkups to prevent problems early. Our aim is a healthy, confident smile for every patient.",
+  "sub_description_ar": "يقدم قسم الأسنان مجموعة كاملة من العلاجات لجميع أفراد الأسرة، ومنها التنظيف وإزالة الجير والحشوات وعلاج الجذور وخلع الأسنان والتيجان والجسور وأطقم الأسنان وتقويم الأسنان وتبييض الأسنان. يركز أطباء الأسنان لدينا على رعاية لطيفة مع مراعاة الألم، ويتبعون تقنيات نظيفة ومعقمة لكل مريض. نشرح خطة العلاج بوضوح ونشجع على الفحوصات الدورية للوقاية من المشكلات مبكرًا. هدفنا ابتسامة صحية وواثقة لكل مريض.",
+  "icon": "tooth",
+  "accent": "",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 6,
+ "fields": {
+  "name_en": "Orthopedic Department",
+  "name_ar": "قسم جراحة العظام",
+  "slug": "orthopedic",
+  "sort_order": 1,
+  "is_active": true,
+  "show_in_services": true,
+  "main_description_en": "Expert care for fractures, joint and back pain, arthritis and sports injuries, helping you move freely and live without pain.",
+  "main_description_ar": "رعاية متخصصة للكسور وآلام المفاصل والظهر والتهاب المفاصل وإصابات الرياضة، لتتحرك بحرية وتعيش دون ألم.",
+  "sub_description_en": "Our Orthopedic Department diagnoses and treats injuries and conditions of the bones, joints, ligaments and muscles. This includes fractures, sports injuries, arthritis, back and neck pain, and joint problems. Our specialists create a personalized treatment plan for each patient, using non-surgical options where possible and surgical care when needed. Our goal is to relieve pain, restore mobility and support a safe, lasting recovery.",
+  "sub_description_ar": "يقوم قسم جراحة العظام بتشخيص وعلاج إصابات وأمراض العظام والمفاصل والأربطة والعضلات، ومنها الكسور وإصابات الرياضة والتهاب المفاصل وآلام الظهر والرقبة ومشاكل المفاصل. يضع أخصائيونا خطة علاجية مخصصة لكل مريض، مع استخدام الخيارات غير الجراحية كلما أمكن، والتدخل الجراحي عند الحاجة. هدفنا تخفيف الألم واستعادة الحركة ودعم تعافٍ آمن ودائم.",
+  "icon": "xray",
+  "accent": "",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 7,
+ "fields": {
+  "name_en": "General Surgery Department",
+  "name_ar": "قسم الجراحة العامة",
+  "slug": "general-surgery",
+  "sort_order": 2,
+  "is_active": true,
+  "show_in_services": true,
+  "main_description_en": "Safe, skilled surgical care for hernias, appendicitis, gallbladder stones, thyroid and soft tissue conditions, from diagnosis through recovery.",
+  "main_description_ar": "رعاية جراحية آمنة وماهرة للفتق والزائدة الدودية وحصى المرارة وأمراض الغدة الدرقية والأنسجة الرخوة، من التشخيص حتى التعافي",
+  "sub_description_en": "Our General Surgery Department diagnoses and treats conditions of the abdomen, digestive system, hernias, gallbladder, appendix, thyroid, breast and soft tissue. Our surgeons use modern, proven techniques, including minimally invasive options where suitable, to reduce pain and speed recovery. Each patient receives a thorough assessment, a clear treatment plan and attentive follow-up care. Our aim is a safe procedure and a smooth return to everyday life.",
+  "sub_description_ar": "يقوم قسم الجراحة العامة بتشخيص وعلاج أمراض البطن والجهاز الهضمي والفتق والمرارة والزائدة الدودية والغدة الدرقية والثدي والأنسجة الرخوة. يستخدم جراحونا تقنيات حديثة ومعتمدة، بما فيها خيارات التدخل الجراحي المحدود عند الملاءمة، لتقليل الألم وتسريع التعافي. يحصل كل مريض على تقييم شامل وخطة علاج واضحة ومتابعة دقيقة بعد العملية. هدفنا إجراء آمن وعودة سلسة إلى الحياة اليومية.",
+  "icon": "certificate",
+  "accent": "",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 10,
+ "fields": {
+  "name_en": "Pathologist",
+  "name_ar": "أخصائي علم الأمراض",
+  "slug": "pathologist",
+  "sort_order": 11,
+  "is_active": true,
+  "show_in_services": false,
+  "main_description_en": "",
+  "main_description_ar": "",
+  "sub_description_en": "",
+  "sub_description_ar": "",
+  "icon": "heart",
+  "accent": "",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 11,
+ "fields": {
+  "name_en": "Emergency Care & Observation",
+  "name_ar": "لطوارئ والملاحظة",
+  "slug": "emergency-care-observation",
+  "sort_order": 6,
+  "is_active": true,
+  "show_in_services": true,
+  "main_description_en": "Immediate care for sudden illness, fever, chest or abdominal pain, minor injuries and allergic reactions, with close monitoring until you are stable.",
+  "main_description_ar": "رعاية فورية للأمراض المفاجئة والحمى وآلام الصدر والبطن والإصابات البسيطة والحساسية، مع مراقبة دقيقة حتى استقرار الحالة.",
+  "sub_description_en": "Our Emergency Care and Observation department provides immediate assessment and treatment for sudden illness and minor injuries. Our medical and nursing team stabilizes each patient and monitors their condition closely under observation. This lets doctors track progress, adjust treatment and decide safely on discharge or further referral. Patients receive compassionate, efficient care in a comfortable setting.",
+  "sub_description_ar": "يقدم قسم الرعاية الطارئة والمراقبة تقييمًا وعلاجًا فوريًا للأمراض المفاجئة والإصابات البسيطة. يعمل فريقنا الطبي والتمريضي على استقرار حالة كل مريض ومتابعتها عن كثب تحت الملاحظة. وهذا يتيح للأطباء متابعة التحسن وتعديل العلاج واتخاذ القرار المناسب بأمان بشأن الخروج أو التحويل. يحصل المرضى على رعاية رحيمة وفعالة في بيئة مريحة.",
+  "icon": "heart",
+  "accent": "green",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 12,
+ "fields": {
+  "name_en": "Pharmacy",
+  "name_ar": "الصيدلية",
+  "slug": "pharmacy",
+  "sort_order": 9,
+  "is_active": true,
+  "show_in_services": true,
+  "main_description_en": "rusted pharmacy care for prescription and over-the-counter medicines, chronic disease medications, vitamins, baby care and first aid supplies.",
+  "main_description_ar": "رعاية صيدلانية موثوقة للأدوية بوصفة طبية وبدونها وأدوية الأمراض المزمنة والفيتامينات ومنتجات الأطفال ومستلزمات الإسعافات الأولية.",
+  "sub_description_en": "Our Pharmacy dispenses prescribed and over-the-counter medicines with accuracy and care, in coordination with our clinic doctors. Our pharmacists explain how to take each medicine safely, check for interactions and answer your questions on dosage and side effects. We also offer medicines for chronic conditions such as diabetes and high blood pressure, along with vitamins, supplements, baby products and personal care items. Our aim is to give you safe, genuine medicines and clear guidance, all in one convenient place.",
+  "sub_description_ar": "تصرف الصيدلية الأدوية الموصوفة والأدوية بدون وصفة بدقة وعناية، بالتنسيق مع أطباء العيادة. يشرح صيادلتنا طريقة تناول كل دواء بأمان، ويتحققون من التداخلات الدوائية، ويجيبون عن أسئلتك حول الجرعات والآثار الجانبية. كما نوفر أدوية الأمراض المزمنة مثل السكري وارتفاع ضغط الدم، إضافة إلى الفيتامينات والمكملات ومنتجات الأطفال والعناية الشخصية. هدفنا أن نقدم لك أدوية أصلية وآمنة وإرشادًا واضحًا في مكان واحد ومريح.",
+  "icon": "sparkle",
+  "accent": "blue",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 13,
+ "fields": {
+  "name_en": "Laboratory",
+  "name_ar": "قسم المختبرات",
+  "slug": "laboratory",
+  "sort_order": 7,
+  "is_active": true,
+  "show_in_services": true,
+  "main_description_en": "Accurate, fast lab testing for blood sugar, cholesterol, liver and kidney function, thyroid, vitamin levels, infections and routine health checkups.",
+  "main_description_ar": "فحوصات مخبرية دقيقة وسريعة للسكر والكوليسترول ووظائف الكبد والكلى والغدة الدرقية ومستويات الفيتامينات والالتهابات والفحوصات الدورية.",
+  "sub_description_en": "Our Laboratory provides a full range of diagnostic tests to support doctors in diagnosing, treating and monitoring health conditions. Tests include complete blood count, blood sugar and HbA1c, lipid profile, liver and kidney function, thyroid, vitamins, urine and stool analysis, and tests for infections. Our modern analyzers and trained technicians follow strict quality control and hygiene standards to give reliable results. Samples are collected gently and results are delivered promptly, so you and your doctor can act with confidence.",
+  "sub_description_ar": "يقدم المختبر مجموعة كاملة من الفحوصات التشخيصية لدعم الأطباء في تشخيص الحالات الصحية وعلاجها ومتابعتها. وتشمل الفحوصات صورة الدم الكاملة والسكر والسكر التراكمي ودهون الدم ووظائف الكبد والكلى والغدة الدرقية والفيتامينات وتحليل البول والبراز وفحوصات الالتهابات. تعمل أجهزتنا الحديثة وفنيونا المدربون وفق معايير صارمة لمراقبة الجودة والنظافة لضمان نتائج موثوقة. يتم سحب العينات بلطف وتسليم النتائج بسرعة، لتتمكن أنت وطبيبك من اتخاذ القرار بثقة.",
+  "icon": "person-hand",
+  "accent": "orange",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 16,
+ "fields": {
+  "name_en": "Opticals",
+  "name_ar": "البصريات",
+  "slug": "opticals",
+  "sort_order": 10,
+  "is_active": true,
+  "show_in_services": true,
+  "main_description_en": "Complete eye care for vision testing, eyeglasses, contact lenses and stylish frames, helping you see clearly and comfortably.",
+  "main_description_ar": "رعاية متكاملة للعيون تشمل فحص النظر والنظارات الطبية والعدسات اللاصقة وإطارات أنيقة، لتبصر بوضوح وراحة.",
+  "sub_description_en": "Our Opticals department offers professional eye examinations to check for short sight, long sight, astigmatism and other common vision problems. Our optometrists prescribe the right lenses and help you choose from a wide selection of frames, prescription glasses, sunglasses and contact lenses. We provide accurate fitting and adjustment so your glasses sit comfortably and give you the best vision. Our aim is to combine good vision, comfort and style, with friendly guidance at every step.",
+  "sub_description_ar": "يقدم قسم البصريات فحوصات احترافية للعين للكشف عن قصر النظر وطول النظر والاستجماتيزم وغيرها من مشكلات الإبصار الشائعة. يصف أخصائيو البصريات لدينا العدسات المناسبة ويساعدونك على الاختيار من مجموعة واسعة من الإطارات والنظارات الطبية والنظارات الشمسية والعدسات اللاصقة. نوفر قياسًا وتعديلًا دقيقًا لتكون نظارتك مريحة وتمنحك أفضل رؤية. هدفنا الجمع بين وضوح الرؤية والراحة والأناقة، مع إرشاد ودود في كل خطوة.",
+  "icon": "heart",
+  "accent": "",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.department",
+ "pk": 17,
+ "fields": {
+  "name_en": "Radiology",
+  "name_ar": "",
+  "slug": "radiology",
+  "sort_order": 8,
+  "is_active": true,
+  "show_in_services": false,
+  "main_description_en": "Accurate imaging with X-ray and ultrasound to help diagnose fractures, chest infections, kidney stones, gallbladder problems and pregnancy concerns.",
+  "main_description_ar": "تصوير دقيق بالأشعة السينية والموجات فوق الصوتية للمساعدة في تشخيص الكسور والتهابات الصدر وحصى الكلى ومشكلات المرارة ومتابعة الحمل.",
+  "sub_description_en": "Our Radiology Department provides diagnostic imaging to help doctors find the cause of symptoms and plan the right treatment. Services include X-rays of the chest, bones and joints, and ultrasound scans of the abdomen, pelvis, thyroid and pregnancy. Our trained radiographers follow strict safety standards to keep radiation exposure as low as possible, and they guide you through each scan so you feel comfortable. Images are reviewed promptly and reports are shared with your doctor, so diagnosis and follow-up are not delayed.",
+  "sub_description_ar": "يقدم قسم الأشعة خدمات التصوير التشخيصي لمساعدة الأطباء في معرفة سبب الأعراض ووضع العلاج المناسب. وتشمل الخدمات الأشعة السينية للصدر والعظام والمفاصل، والفحص بالموجات فوق الصوتية للبطن والحوض والغدة الدرقية والحمل. يلتزم فنيو الأشعة المدربون لدينا بمعايير السلامة الصارمة لإبقاء التعرض للإشعاع في أدنى حد ممكن، ويرشدونك خلال كل فحص لتشعر بالراحة. تتم مراجعة الصور بسرعة ومشاركة التقارير مع طبيبك، حتى لا يتأخر التشخيص والمتابعة.",
+  "icon": "heart",
+  "accent": "",
+  "whatsapp_number": "",
+  "image": "",
+  "image_alt_en": "",
+  "image_alt_ar": ""
+ }
+},
+{
+ "model": "landingpage.clinicphototag",
+ "pk": 1,
+ "fields": {
+  "name_en": "Clinic environment",
+  "name_ar": "بيئة العيادة",
+  "slug": "clinic-environment",
+  "sort_order": 1,
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.clinicphototag",
+ "pk": 2,
+ "fields": {
+  "name_en": "Reception",
+  "name_ar": "الاستقبال",
+  "slug": "reception",
+  "sort_order": 2,
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.clinicphototag",
+ "pk": 3,
+ "fields": {
+  "name_en": "Waiting area",
+  "name_ar": "منطقة الانتظار",
+  "slug": "waiting-area",
+  "sort_order": 3,
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.clinicphototag",
+ "pk": 4,
+ "fields": {
+  "name_en": "Consultation room",
+  "name_ar": "غرفة الاستشارة",
+  "slug": "consultation-room",
+  "sort_order": 4,
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.clinicphototag",
+ "pk": 5,
+ "fields": {
+  "name_en": "Laboratory",
+  "name_ar": "المختبر",
+  "slug": "laboratory",
+  "sort_order": 5,
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.clinicphototag",
+ "pk": 6,
+ "fields": {
+  "name_en": "Pharmacy",
+  "name_ar": "الصيدلية",
+  "slug": "pharmacy",
+  "sort_order": 6,
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.clinicphototag",
+ "pk": 7,
+ "fields": {
+  "name_en": "Opticals",
+  "name_ar": "البصريات",
+  "slug": "opticals",
+  "sort_order": 7,
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.clinicphototag",
+ "pk": 8,
+ "fields": {
+  "name_en": "Dental clinic",
+  "name_ar": "عيادة الأسنان",
+  "slug": "dental-clinic",
+  "sort_order": 8,
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.clinicphototag",
+ "pk": 9,
+ "fields": {
+  "name_en": "Treatment room",
+  "name_ar": "غرفة العلاج",
+  "slug": "treatment-room",
+  "sort_order": 9,
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.clinicphototag",
+ "pk": 10,
+ "fields": {
+  "name_en": "Building exterior",
+  "name_ar": "مبنى العيادة من الخارج",
+  "slug": "building-exterior",
+  "sort_order": 10,
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.clinicphoto",
+ "pk": 6,
+ "fields": {
+  "image": "gallery/originals/sample-clinic-environment.jpg",
+  "tag": 1,
+  "title_en": "",
+  "title_ar": "",
+  "alt_en": "SAMPLE placeholder for Clinic environment (replace with a real photo)",
+  "alt_ar": "صورة تجريبية: بيئة العيادة (استبدلها بصورة حقيقية)",
+  "featured": false,
+  "sort_order": 0,
+  "is_active": false,
+  "created_at": "2026-12-18T14:38:55.365Z",
+  "updated_at": "2026-12-27T19:14:21.945Z"
+ }
+},
+{
+ "model": "landingpage.clinicphoto",
+ "pk": 7,
+ "fields": {
+  "image": "gallery/originals/Observation.jpeg",
+  "tag": 9,
+  "title_en": "",
+  "title_ar": "",
+  "alt_en": "SAMPLE placeholder for Laboratory (replace with a real photo)",
+  "alt_ar": "صورة تجريبية: المختبر (استبدلها بصورة حقيقية)",
+  "featured": false,
+  "sort_order": 1,
+  "is_active": true,
+  "created_at": "2026-12-18T14:38:57.446Z",
+  "updated_at": "2026-12-27T19:12:51.352Z"
+ }
+},
+{
+ "model": "landingpage.clinicphoto",
+ "pk": 8,
+ "fields": {
+  "image": "gallery/originals/Recepion_Dl1IuSZ.jpeg",
+  "tag": 6,
+  "title_en": "",
+  "title_ar": "",
+  "alt_en": "SAMPLE placeholder for Pharmacy (replace with a real photo)",
+  "alt_ar": "صورة تجريبية: الصيدلية (استبدلها بصورة حقيقية)",
+  "featured": false,
+  "sort_order": 2,
+  "is_active": false,
+  "created_at": "2026-12-18T14:38:59.482Z",
+  "updated_at": "2026-12-27T19:14:21.949Z"
+ }
+},
+{
+ "model": "landingpage.clinicphoto",
+ "pk": 9,
+ "fields": {
+  "image": "gallery/originals/Recepion.jpeg",
+  "tag": 2,
+  "title_en": "",
+  "title_ar": "",
+  "alt_en": "SAMPLE placeholder for Reception (replace with a real photo)",
+  "alt_ar": "صورة تجريبية: الاستقبال (استبدلها بصورة حقيقية)",
+  "featured": false,
+  "sort_order": 3,
+  "is_active": true,
+  "created_at": "2026-12-18T14:43:00.981Z",
+  "updated_at": "2026-12-27T19:13:54.287Z"
+ }
+},
+{
+ "model": "landingpage.clinicphoto",
+ "pk": 10,
+ "fields": {
+  "image": "gallery/originals/sample-waiting-area.jpg",
+  "tag": 3,
+  "title_en": "",
+  "title_ar": "",
+  "alt_en": "SAMPLE placeholder for Waiting area (replace with a real photo)",
+  "alt_ar": "صورة تجريبية: منطقة الانتظار (استبدلها بصورة حقيقية)",
+  "featured": false,
+  "sort_order": 4,
+  "is_active": false,
+  "created_at": "2026-12-18T14:43:03.050Z",
+  "updated_at": "2026-12-27T19:14:21.951Z"
+ }
+},
+{
+ "model": "landingpage.clinicphoto",
+ "pk": 11,
+ "fields": {
+  "image": "gallery/originals/OP.jpeg",
+  "tag": 4,
+  "title_en": "",
+  "title_ar": "",
+  "alt_en": "SAMPLE placeholder for Consultation room (replace with a real photo)",
+  "alt_ar": "صورة تجريبية: غرفة الاستشارة (استبدلها بصورة حقيقية)",
+  "featured": false,
+  "sort_order": 5,
+  "is_active": true,
+  "created_at": "2026-12-18T14:43:05.078Z",
+  "updated_at": "2026-12-27T19:11:51.069Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 1,
+ "fields": {
+  "name_en": "Ayub Nawaz Khan",
+  "name_ar": "أيوب نواز خان",
+  "slug": "ayub-nawaz-khan",
+  "department": 6,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior Orthopedic Surgeon",
+  "qualification_ar": "أخصائي جراحة العظام (مسجل)",
+  "display_note_en": "Pakistan (Speaks Pashtun - Urdu - Hindi - English -  Arabic)",
+  "display_note_ar": "باكستان (يتحدث البشتو - الأردية - الهندية - الإنجليزية - العربية)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Ayub.jpg",
+  "photo_alt_en": "Dr Ayub Nawaz Khan",
+  "photo_alt_ar": "أيوب نواز خان",
+  "sort_order": 1,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-05T10:08:01.382Z",
+  "updated_at": "2026-12-27T17:49:05.488Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 7,
+ "fields": {
+  "name_en": "Imthithal",
+  "name_ar": "امتثال",
+  "slug": "emthithal",
+  "department": 10,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior Pathologist",
+  "qualification_ar": "خصائي أول علم الأمراض",
+  "display_note_en": "",
+  "display_note_ar": "",
+  "is_published": false,
+  "photo": "",
+  "photo_alt_en": "",
+  "photo_alt_ar": "",
+  "sort_order": 12,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-07T08:47:53.987Z",
+  "updated_at": "2026-12-27T17:52:16.549Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 9,
+ "fields": {
+  "name_en": "Reji Kurian",
+  "name_ar": "رجي كوريان",
+  "slug": "reji-kurian",
+  "department": 7,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior General Surgeon",
+  "qualification_ar": "أخصائي أول جراحة عامة",
+  "display_note_en": "Kerala - India (Speaks Malayalam - Hindi - Arabic - English)",
+  "display_note_ar": "كيرالا - الهند (يتحدث المالايالامية - الهندية - الإنجليزية - العربية)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Reji.jpg",
+  "photo_alt_en": "Reji Kurian",
+  "photo_alt_ar": "رجي كوريان",
+  "sort_order": 2,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-26T15:46:26.193Z",
+  "updated_at": "2026-12-27T17:49:28.814Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 10,
+ "fields": {
+  "name_en": "Syed Nadeem",
+  "name_ar": "سيد نديم",
+  "slug": "syed-nadeem",
+  "department": 2,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior Internist",
+  "qualification_ar": "أخصائي أول باطني",
+  "display_note_en": "Pakistan (Speaks Pashtun - Urdu - Hindi - Arabic - English)",
+  "display_note_ar": "باكستان (يتحدث البشتو - الأردية - الهندية - الإنجليزية - العربية)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Nadeem.jpg",
+  "photo_alt_en": "Syed Nadeem",
+  "photo_alt_ar": "سيد نديم",
+  "sort_order": 3,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-26T15:49:01.810Z",
+  "updated_at": "2026-12-27T17:49:46.091Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 11,
+ "fields": {
+  "name_en": "Shahed Ali",
+  "name_ar": "شاهد علي",
+  "slug": "shahed-ali",
+  "department": 1,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior General Physician",
+  "qualification_ar": "طبيب عام أول",
+  "display_note_en": "Bangladesh (Speaks - Bangla, Hindi, English, Arabic)",
+  "display_note_ar": "بنغلاديش (يتحدث - البنغالية، الهندية، الإنجليزية، العربية)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Shahid-ali.jpg",
+  "photo_alt_en": "Shahed Ali",
+  "photo_alt_ar": "شاهد علي",
+  "sort_order": 4,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-26T16:19:45.044Z",
+  "updated_at": "2026-12-27T17:50:03.302Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 12,
+ "fields": {
+  "name_en": "Kamaran Siddiqui",
+  "name_ar": "كامران صدّيقي",
+  "slug": "kamaran-siddiqui",
+  "department": 1,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior General Physician",
+  "qualification_ar": "طبيب عام أول",
+  "display_note_en": "Pakistan (Speaks Urdu - Hindi - Arabic - English)",
+  "display_note_ar": "باكستان (يتحدث الأردية - الهندية - العربية - الإنجليزية)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Kamaran.jpg",
+  "photo_alt_en": "Kamaran Siddiqui",
+  "photo_alt_ar": "كامران صدّيقي",
+  "sort_order": 5,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-26T16:22:23.149Z",
+  "updated_at": "2026-12-27T17:50:17.050Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 13,
+ "fields": {
+  "name_en": "Nakib Miah",
+  "name_ar": "نقيب ميا",
+  "slug": "nakib-miah",
+  "department": 1,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior General Physician",
+  "qualification_ar": "طبيب عام أول",
+  "display_note_en": "Bangladesh (Speaks - Bangla, Hindi, English, Arabic)",
+  "display_note_ar": "Bangladesh (Speaks - Bangla, Hindi, English, Arabic)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Nakib.jpg",
+  "photo_alt_en": "Nakib Miah",
+  "photo_alt_ar": "نقيب ميا",
+  "sort_order": 6,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-26T16:26:50.306Z",
+  "updated_at": "2026-12-27T17:50:35.663Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 14,
+ "fields": {
+  "name_en": "Abu Hena Mostofa Kamal",
+  "name_ar": "أبو حنا مصطفى كمال",
+  "slug": "abu-hena-mostofa-kamal",
+  "department": 1,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior General Physician",
+  "qualification_ar": "طبيب عام أول",
+  "display_note_en": "Bangladesh (Speaks - Bangla, Hindi, English)",
+  "display_note_ar": "بنغلاديش (يتحدث - البنغالية، الهندية، الإنجليزية)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Kamal.jpg",
+  "photo_alt_en": "Abu Hena Mostofa Kamal",
+  "photo_alt_ar": "أبو حنا مصطفى كمال",
+  "sort_order": 7,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-26T16:30:41.338Z",
+  "updated_at": "2026-12-27T17:50:49.851Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 15,
+ "fields": {
+  "name_en": "Laila Shahed Ali",
+  "name_ar": "ليلى شاهد علي",
+  "slug": "laila-shahed-ali",
+  "department": 1,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior General Physician",
+  "qualification_ar": "طبيب عام أول",
+  "display_note_en": "Bangladesh (Speaks - Bangla, Hindi, English, Arabic)",
+  "display_note_ar": "بنغلاديش (يتحدث - البنغالية، الهندية، الإنجليزية، العربية)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Laila.jpg",
+  "photo_alt_en": "Laila Shahed Ali",
+  "photo_alt_ar": "ليلى شاهد علي",
+  "sort_order": 8,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-26T16:32:40.589Z",
+  "updated_at": "2026-12-27T17:51:03.602Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 16,
+ "fields": {
+  "name_en": "Fathima Buhari",
+  "name_ar": "فاطمة بخاري",
+  "slug": "fathima-buhari",
+  "department": 1,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "General Physician",
+  "qualification_ar": "طبيب عام",
+  "display_note_en": "Kerala - India (Speaks Malayalam - Hindi - English)",
+  "display_note_ar": "كيرالا - الهند (يتحدث المالايالامية - الهندية - الإنجليزية)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Fathima.jpg",
+  "photo_alt_en": "Fathima Buhari",
+  "photo_alt_ar": "فاطمة بخاري",
+  "sort_order": 9,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-26T16:34:55.645Z",
+  "updated_at": "2026-12-27T17:51:26.735Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 17,
+ "fields": {
+  "name_en": "Sajith",
+  "name_ar": "ساجت",
+  "slug": "sajith",
+  "department": 4,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior Orthodontist",
+  "qualification_ar": "أخصائي أول تقويم الأسنان",
+  "display_note_en": "Kerala - India (Speaks Malayalam - Hindi - English - Arabic)",
+  "display_note_ar": "كيرالا - الهند (يتحدث المالايالامية - الهندية - الإنجليزية - العربية)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Sajith.jpg",
+  "photo_alt_en": "Sajith",
+  "photo_alt_ar": "ساجت",
+  "sort_order": 10,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-26T16:38:03.556Z",
+  "updated_at": "2026-12-27T17:51:44.295Z"
+ }
+},
+{
+ "model": "landingpage.doctor",
+ "pk": 18,
+ "fields": {
+  "name_en": "Salim Khan",
+  "name_ar": "سليم خان",
+  "slug": "salim-khan",
+  "department": 1,
+  "speciality_en": "",
+  "speciality_ar": "",
+  "qualification_en": "Senior Dentist",
+  "qualification_ar": "طبيب أسنان أول",
+  "display_note_en": "Bangladesh (Speaks - Bangla, Hindi, English, Arabic)",
+  "display_note_ar": "بنغلاديش (يتحدث - البنغالية، الهندية، الإنجليزية، العربية)",
+  "is_published": true,
+  "photo": "doctors/originals/Dr-Salim-Khan.jpg",
+  "photo_alt_en": "Salim Khan",
+  "photo_alt_ar": "سليم خان",
+  "sort_order": 11,
+  "whatsapp_number": "",
+  "bio_en": "",
+  "bio_ar": "",
+  "years_of_experience": null,
+  "languages_spoken": "",
+  "registration_number": "",
+  "meta_title_en": "",
+  "meta_title_ar": "",
+  "meta_description_en": "",
+  "meta_description_ar": "",
+  "created_at": "2026-12-26T16:39:32.647Z",
+  "updated_at": "2026-12-27T17:51:57.764Z"
+ }
+},
+{
+ "model": "landingpage.scheduleperiod",
+ "pk": 1,
+ "fields": {
+  "name_en": "Ramadan (placeholder dates)",
+  "name_ar": "رمضان (تواريخ مؤقتة)",
+  "date_from": "2027-02-08",
+  "date_to": "2027-03-09",
+  "is_active": true
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 1,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 5,
+  "doctor": 1,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 2,
+ "fields": {
+  "start_time": "14:00:00",
+  "end_time": "22:00:00",
+  "sort_order": 6,
+  "doctor": 1,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 3,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 2,
+  "doctor": 1,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 4,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "22:00:00",
+  "sort_order": 5,
+  "doctor": 1,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 5,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 7,
+  "doctor": 1,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 6,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "22:00:00",
+  "sort_order": 2,
+  "doctor": 1,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 7,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 3,
+  "doctor": 1,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 8,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "22:00:00",
+  "sort_order": 3,
+  "doctor": 1,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 9,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 4,
+  "doctor": 1,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 10,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "22:00:00",
+  "sort_order": 4,
+  "doctor": 1,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 24,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "22:00:00",
+  "sort_order": 7,
+  "doctor": 1,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 25,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 1,
+  "doctor": 1,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 26,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "22:00:00",
+  "sort_order": 1,
+  "doctor": 1,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 39,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 9,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 40,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 9,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 41,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 9,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 42,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 9,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 43,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 9,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 44,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 9,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 45,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 9,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 46,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 9,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 47,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 9,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 48,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 9,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 49,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 9,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 50,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 9,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 51,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "14:00:00",
+  "sort_order": 0,
+  "doctor": 10,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 52,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 10,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 53,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "14:00:00",
+  "sort_order": 0,
+  "doctor": 10,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 54,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 10,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 55,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "14:00:00",
+  "sort_order": 0,
+  "doctor": 10,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 56,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 10,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 57,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "14:00:00",
+  "sort_order": 0,
+  "doctor": 10,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 58,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 10,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 59,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 10,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 60,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 10,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 61,
+ "fields": {
+  "start_time": "08:30:00",
+  "end_time": "11:30:00",
+  "sort_order": 0,
+  "doctor": 10,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 62,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 10,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 63,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 11,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 64,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 11,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 65,
+ "fields": {
+  "start_time": "16:00:00",
+  "end_time": "00:00:00",
+  "sort_order": 0,
+  "doctor": 11,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 66,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 11,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 67,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 11,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 68,
+ "fields": {
+  "start_time": "15:00:00",
+  "end_time": "23:00:00",
+  "sort_order": 0,
+  "doctor": 11,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 69,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 11,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 70,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 12,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 71,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 12,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 72,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 12,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 73,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 12,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 74,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 12,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 75,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 12,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 76,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 12,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 77,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 12,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 78,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 12,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 79,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 12,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 80,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 12,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 81,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 12,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 82,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 13,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 83,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 13,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 84,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 13,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 85,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 13,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 86,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 13,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 87,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 13,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 88,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 13,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 89,
+ "fields": {
+  "start_time": "16:00:00",
+  "end_time": "00:00:00",
+  "sort_order": 0,
+  "doctor": 14,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 90,
+ "fields": {
+  "start_time": "16:00:00",
+  "end_time": "00:00:00",
+  "sort_order": 0,
+  "doctor": 14,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 91,
+ "fields": {
+  "start_time": "16:00:00",
+  "end_time": "00:00:00",
+  "sort_order": 0,
+  "doctor": 14,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 92,
+ "fields": {
+  "start_time": "16:00:00",
+  "end_time": "00:00:00",
+  "sort_order": 0,
+  "doctor": 14,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 93,
+ "fields": {
+  "start_time": "16:00:00",
+  "end_time": "00:00:00",
+  "sort_order": 0,
+  "doctor": 14,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 94,
+ "fields": {
+  "start_time": "16:00:00",
+  "end_time": "00:00:00",
+  "sort_order": 0,
+  "doctor": 14,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 95,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 14,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 96,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 15,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 97,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 15,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 98,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 15,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 99,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 15,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 100,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 15,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 101,
+ "fields": {
+  "start_time": "08:00:00",
+  "end_time": "16:00:00",
+  "sort_order": 0,
+  "doctor": 15,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 102,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 15,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 103,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 16,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 104,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 16,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 105,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 16,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 106,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 16,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 107,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 16,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 108,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 16,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 109,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 16,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 110,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 17,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 111,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 17,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 112,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 17,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 113,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 17,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 114,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 17,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 115,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 17,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 116,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 17,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 117,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 17,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 118,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 17,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 119,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 17,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 120,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "18:00:00",
+  "sort_order": 0,
+  "doctor": 17,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 121,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 18,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 122,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 18,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 123,
+ "fields": {
+  "start_time": "09:00:00",
+  "end_time": "13:00:00",
+  "sort_order": 0,
+  "doctor": 18,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 124,
+ "fields": {
+  "start_time": "17:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 1,
+  "doctor": 18,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 125,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 18,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 126,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "18:00:00",
+  "sort_order": 0,
+  "doctor": 18,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 127,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "18:00:00",
+  "sort_order": 0,
+  "doctor": 18,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 128,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "18:00:00",
+  "sort_order": 0,
+  "doctor": 18,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 129,
+ "fields": {
+  "start_time": "10:00:00",
+  "end_time": "18:00:00",
+  "sort_order": 0,
+  "doctor": 18,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 130,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 7,
+  "period": null,
+  "weekday": 0,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 131,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 7,
+  "period": null,
+  "weekday": 1,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 132,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 7,
+  "period": null,
+  "weekday": 2,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 133,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 7,
+  "period": null,
+  "weekday": 3,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 134,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 7,
+  "period": null,
+  "weekday": 5,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 135,
+ "fields": {
+  "start_time": "13:00:00",
+  "end_time": "21:00:00",
+  "sort_order": 0,
+  "doctor": 7,
+  "period": null,
+  "weekday": 6,
+  "slot_type": "working",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.doctorscheduleslot",
+ "pk": 136,
+ "fields": {
+  "start_time": null,
+  "end_time": null,
+  "sort_order": 0,
+  "doctor": 7,
+  "period": null,
+  "weekday": 4,
+  "slot_type": "off",
+  "note_en": "",
+  "note_ar": ""
+ }
+},
+{
+ "model": "landingpage.scheduleoverride",
+ "pk": 1,
+ "fields": {
+  "date_from": "2026-12-10",
+  "date_to": "2026-12-20",
+  "applies_to_all_doctors": false,
+  "mode": "off",
+  "note_en": "On leave until 20 Dec",
+  "note_ar": "في إجازة حتى ٢٠ ديسمبر",
+  "is_active": true,
+  "updated_at": "2026-12-05T10:08:01.389Z",
+  "doctors": []
+ }
+},
+{
+ "model": "landingpage.doctorssettings",
+ "pk": 1,
+ "fields": {
+  "schedule_rollover": "00:00:00",
+  "week_starts_on": 5,
+  "enquiry_whatsapp": null
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 14,
+ "fields": {
+  "name_en": "Arabia Insurance Cooperative Company",
+  "name_ar": "شركة أرابيا للتأمين التعاوني",
+  "logo": "insurance/originals/Arabia_Insurance.png",
+  "logo_alt_en": "Arabia Insurance Cooperative Company",
+  "logo_alt_ar": "شركة أرابيا للتأمين التعاوني",
+  "sort_order": 10,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.500Z",
+  "updated_at": "2026-12-27T16:50:07.376Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 15,
+ "fields": {
+  "name_en": "Salama Cooperative Insurance Company",
+  "name_ar": "شركة سلامة للتأمين التعاوني",
+  "logo": "insurance/originals/Salama.png",
+  "logo_alt_en": "Salama Cooperative Insurance Company",
+  "logo_alt_ar": "شركة سلامة للتأمين التعاوني",
+  "sort_order": 20,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.501Z",
+  "updated_at": "2026-12-27T16:50:33.876Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 16,
+ "fields": {
+  "name_en": "Saudi Enaya Cooperative Insurance Company",
+  "name_ar": "شركة عناية السعودية للتأمين التعاوني",
+  "logo": "insurance/originals/Saudi_Enaya.png",
+  "logo_alt_en": "Saudi Enaya Cooperative Insurance Company",
+  "logo_alt_ar": "شركة عناية السعودية للتأمين التعاوني",
+  "sort_order": 30,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.502Z",
+  "updated_at": "2026-12-27T16:50:23.812Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 17,
+ "fields": {
+  "name_en": "Al Jazira Takaful Ta'awuni Company",
+  "name_ar": "شركة الجزيرة تكافل تعاوني",
+  "logo": "insurance/originals/al-jazeera_8lAW6UJ.webp",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 40,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.502Z",
+  "updated_at": "2026-12-27T16:50:55.347Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 18,
+ "fields": {
+  "name_en": "Amana Cooperative Insurance Company",
+  "name_ar": "شركة أمانة للتأمين التعاوني",
+  "logo": "insurance/originals/Amana_Insurance_ezlP93n.png",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 50,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.503Z",
+  "updated_at": "2026-12-27T16:59:43.373Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 19,
+ "fields": {
+  "name_en": "Wala'a Cooperative Insurance Company",
+  "name_ar": "شركة ولاء للتأمين التعاوني",
+  "logo": "insurance/originals/Walaa.png",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 60,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.504Z",
+  "updated_at": "2026-12-27T16:51:48.468Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 20,
+ "fields": {
+  "name_en": "Mutakamela Insurance Company",
+  "name_ar": "شركة متكاملة للتأمين",
+  "logo": "insurance/originals/mutakamela.webp",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 70,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.504Z",
+  "updated_at": "2026-12-27T16:34:44.340Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 21,
+ "fields": {
+  "name_en": "Orient Insurance Company",
+  "name_ar": "شركة أورينت للتأمين",
+  "logo": "insurance/originals/orient.webp",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 80,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.505Z",
+  "updated_at": "2026-12-27T16:34:44.419Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 22,
+ "fields": {
+  "name_en": "Al Etihad Cooperative Insurance Company",
+  "name_ar": "شركة الاتحاد للتأمين التعاوني",
+  "logo": "insurance/originals/al-etihad_m2RIfiD.webp",
+  "logo_alt_en": "Al Etihad Cooperative Insurance Company",
+  "logo_alt_ar": "شركة الاتحاد للتأمين التعاوني",
+  "sort_order": 90,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.505Z",
+  "updated_at": "2026-12-27T16:52:40.756Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 23,
+ "fields": {
+  "name_en": "Allied Cooperative Insurance Group (ACIG)",
+  "name_ar": "مجموعة أسيج للتأمين التعاوني (ACIG)",
+  "logo": "insurance/originals/ACIG_91FfmHI.png",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 100,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.506Z",
+  "updated_at": "2026-12-27T16:52:26.499Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 24,
+ "fields": {
+  "name_en": "Gulf General Cooperative Insurance Company",
+  "name_ar": "شركة الخليج العامة للتأمين التعاوني",
+  "logo": "insurance/originals/gulf-general.webp",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 110,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.506Z",
+  "updated_at": "2026-12-27T16:34:44.565Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 25,
+ "fields": {
+  "name_en": "Al Sagr Cooperative Insurance Company",
+  "name_ar": "شركة الصقر للتأمين التعاوني",
+  "logo": "insurance/originals/al-sagar.webp",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 120,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.507Z",
+  "updated_at": "2026-12-27T16:34:44.647Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 27,
+ "fields": {
+  "name_en": "Buruj Cooperative Insurance Company",
+  "name_ar": "شركة بروج للتأمين التعاوني",
+  "logo": "insurance/originals/burj.webp",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 140,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.508Z",
+  "updated_at": "2026-12-27T16:34:44.690Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 28,
+ "fields": {
+  "name_en": "Arabian Shield Cooperative Insurance Company",
+  "name_ar": "شركة الدرع العربي للتأمين التعاوني",
+  "logo": "insurance/originals/arabian-shield.webp",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 150,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.509Z",
+  "updated_at": "2026-12-27T16:52:52.748Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 29,
+ "fields": {
+  "name_en": "United Cooperative Assurance Company (UCA)",
+  "name_ar": "الشركة المتحدة للتأمين التعاوني (UCA)",
+  "logo": "insurance/originals/united-cooperative.webp",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 160,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.509Z",
+  "updated_at": "2026-12-27T16:34:44.788Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 30,
+ "fields": {
+  "name_en": "Cigna Insurance Company",
+  "name_ar": "شركة سيجنا للتأمين",
+  "logo": "insurance/originals/cigna.webp",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 170,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.510Z",
+  "updated_at": "2026-12-27T16:34:44.827Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 31,
+ "fields": {
+  "name_en": "Gulf Union Cooperative Insurance Company",
+  "name_ar": "شركة الاتحاد الخليجي للتأمين التعاوني",
+  "logo": "insurance/originals/Gulf_Union.png",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 180,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.510Z",
+  "updated_at": "2026-12-27T16:53:05.056Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 32,
+ "fields": {
+  "name_en": "Al Rajhi Takaful",
+  "name_ar": "الراجحي تكافل",
+  "logo": "insurance/originals/Al_Rajhi_Takaful.png",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 190,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.511Z",
+  "updated_at": "2026-12-27T16:53:27.873Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 33,
+ "fields": {
+  "name_en": "Medgulf",
+  "name_ar": "ميدغلف للتأمين",
+  "logo": "insurance/originals/Medgulf.png",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 200,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.512Z",
+  "updated_at": "2026-12-27T16:53:14.977Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 34,
+ "fields": {
+  "name_en": "Saudi Arabian Cooperative Insurance Company (SAICO)",
+  "name_ar": "شركة سايكو للتأمين التعاوني",
+  "logo": "insurance/originals/saico.webp",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 210,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.512Z",
+  "updated_at": "2026-12-27T16:40:06.499Z"
+ }
+},
+{
+ "model": "landingpage.insuranceprovider",
+ "pk": 35,
+ "fields": {
+  "name_en": "Malath Cooperative Insurance Company",
+  "name_ar": "شركة ملاذ للتأمين التعاوني",
+  "logo": "insurance/originals/Malath.png",
+  "logo_alt_en": "",
+  "logo_alt_ar": "",
+  "sort_order": 220,
+  "is_active": true,
+  "created_at": "2026-12-27T16:21:55.513Z",
+  "updated_at": "2026-12-27T16:54:53.217Z"
+ }
+},
+{
+ "model": "landingpage.insurancesettings",
+ "pk": 1,
+ "fields": {
+  "whatsapp": null,
+  "phone": null
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 6,
+ "fields": {
+  "slug": "basic-health-package",
+  "title_en": "Basic Health Package",
+  "title_ar": "باقة التحليل الأساسية",
+  "subtitle_en": "Early detection of heart risk and diabetes, with a free doctor consultation.",
+  "subtitle_ar": "كشف مبكر عن مخاطر أمراض القلب والسكري، مع استشارة الطبيب مجانًا.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "50.00",
+  "offer_price": "30.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/basic-health-package-en.jpg",
+  "ad_image_ar": "packages/originals/basic-health-package-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 10,
+  "created_at": "2026-12-27T17:57:42.964Z",
+  "updated_at": "2026-12-27T18:24:23.619Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 7,
+ "fields": {
+  "slug": "bronze-health-package",
+  "title_en": "Bronze Health Package",
+  "title_ar": "باقة الصحة البرونزية",
+  "subtitle_en": "Early check for heart risk, diabetes and gout (high uric acid), with a free doctor consultation.",
+  "subtitle_ar": "فحص مبكر لمخاطر القلب والسكري والنقرس (ارتفاع حمض اليوريك)، مع استشارة الطبيب مجانًا.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "90.00",
+  "offer_price": "49.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/bronze-health-package-en.jpg",
+  "ad_image_ar": "packages/originals/bronze-health-package-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 20,
+  "created_at": "2026-12-27T17:57:43.747Z",
+  "updated_at": "2026-12-27T18:24:23.628Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 8,
+ "fields": {
+  "slug": "silver-health-package",
+  "title_en": "Silver Health Package",
+  "title_ar": "باقة التحليل الفضية",
+  "subtitle_en": "A wider check of your blood, sugar, cholesterol and kidney function, with a free doctor consultation.",
+  "subtitle_ar": "فحص أشمل للدم والسكر والكوليسترول ووظائف الكلى، مع استشارة الطبيب مجانًا.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "175.00",
+  "offer_price": "99.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/silver-health-package-en.jpg",
+  "ad_image_ar": "packages/originals/silver-health-package-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 30,
+  "created_at": "2026-12-27T17:57:44.448Z",
+  "updated_at": "2026-12-27T18:24:23.633Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 9,
+ "fields": {
+  "slug": "gold-health-package",
+  "title_en": "Gold Health Package",
+  "title_ar": "باقة التحليل الذهبي",
+  "subtitle_en": "A complete check-up of your heart, liver, kidneys, blood sugar and bones, with a free doctor consultation.",
+  "subtitle_ar": "فحص شامل للقلب والكبد والكلى وسكر الدم والعظام، مع استشارة الطبيب مجانًا.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "540.00",
+  "offer_price": "249.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/gold-health-package-en.jpg",
+  "ad_image_ar": "packages/originals/gold-health-package-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 40,
+  "created_at": "2026-12-27T17:57:45.146Z",
+  "updated_at": "2026-12-27T18:24:23.639Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 10,
+ "fields": {
+  "slug": "platinum-health-package",
+  "title_en": "Platinum Health Package",
+  "title_ar": "باقة التحليل البلاتينية",
+  "subtitle_en": "Our most complete check-up: heart, liver, kidneys, blood, bones and vitamins, with a free doctor consultation.",
+  "subtitle_ar": "أشمل فحوصاتنا: القلب والكبد والكلى والدم والعظام والفيتامينات، مع استشارة الطبيب مجانًا.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "830.00",
+  "offer_price": "399.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/platinum-health-package-en.jpg",
+  "ad_image_ar": "packages/originals/platinum-health-package-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 50,
+  "created_at": "2026-12-27T17:57:45.856Z",
+  "updated_at": "2026-12-27T18:24:23.645Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 11,
+ "fields": {
+  "slug": "thyroid-health-package",
+  "title_en": "Thyroid Health Package",
+  "title_ar": "باقة الغدة الدرقية",
+  "subtitle_en": "Find out if your thyroid is causing tiredness, weight change or neck discomfort, with a free doctor consultation.",
+  "subtitle_ar": "اعرف إن كانت الغدة الدرقية سبب التعب أو تغيّر الوزن أو الشعور بعدم الراحة في الرقبة، مع استشارة الطبيب مجانًا.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "330.00",
+  "offer_price": "196.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/thyroid-health-package-en.jpg",
+  "ad_image_ar": "packages/originals/thyroid-health-package-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 60,
+  "created_at": "2026-12-27T17:57:46.556Z",
+  "updated_at": "2026-12-27T18:24:23.652Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 12,
+ "fields": {
+  "slug": "heart-health-standard-package",
+  "title_en": "Heart Health Standard Package",
+  "title_ar": "باقة صحة القلب القياسية",
+  "subtitle_en": "A quick heart screen to spot early risk from sugar, cholesterol and heart rhythm.",
+  "subtitle_ar": "فحص سريع للقلب للكشف المبكر عن مخاطر السكر والكوليسترول واضطراب نبض القلب.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "95.00",
+  "offer_price": "59.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/heart-health-standard-package-en.jpg",
+  "ad_image_ar": "packages/originals/heart-health-standard-package-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 70,
+  "created_at": "2026-12-27T17:57:47.259Z",
+  "updated_at": "2026-12-27T18:24:23.659Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 13,
+ "fields": {
+  "slug": "heart-health-premium-package",
+  "title_en": "Heart Health Premium Package",
+  "title_ar": "باقة صحة القلب المميزة",
+  "subtitle_en": "A detailed heart check, including chest X-ray and heart-injury markers, for chest pain or high risk.",
+  "subtitle_ar": "فحص مفصّل للقلب يشمل أشعة الصدر ومؤشرات تضرر القلب، عند وجود ألم في الصدر أو خطورة عالية.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "385.00",
+  "offer_price": "230.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/heart-health-premium-package-en.jpg",
+  "ad_image_ar": "packages/originals/heart-health-premium-package-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 80,
+  "created_at": "2026-12-27T17:57:47.893Z",
+  "updated_at": "2026-12-27T18:24:23.665Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 14,
+ "fields": {
+  "slug": "standard-liver-health-package",
+  "title_en": "Standard Liver Health Package",
+  "title_ar": "باقة صحة الكبد القياسية",
+  "subtitle_en": "A basic check of how well your liver is working, to catch problems early.",
+  "subtitle_ar": "فحص أساسي لمعرفة مدى سلامة عمل الكبد واكتشاف المشاكل مبكرًا.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "190.00",
+  "offer_price": "90.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/standard-liver-health-package-en.jpg",
+  "ad_image_ar": "packages/originals/standard-liver-health-package-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 90,
+  "created_at": "2026-12-27T17:57:48.565Z",
+  "updated_at": "2026-12-27T18:24:23.670Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 15,
+ "fields": {
+  "slug": "premium-liver-health-package",
+  "title_en": "Premium Liver Health Package",
+  "title_ar": "باقة صحة الكبد المميزة",
+  "subtitle_en": "A full check of liver health plus sugar and cholesterol, for fatty liver and long-term liver care.",
+  "subtitle_ar": "فحص كامل لصحة الكبد مع السكر والدهون، مناسب للكبد الدهني والمتابعة طويلة الأمد.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "637.00",
+  "offer_price": "299.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/premium-liver-health-package-en.jpg",
+  "ad_image_ar": "packages/originals/premium-liver-health-package-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 100,
+  "created_at": "2026-12-27T17:57:49.217Z",
+  "updated_at": "2026-12-27T18:24:23.675Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 16,
+ "fields": {
+  "slug": "gastro-care",
+  "title_en": "Gastro Care",
+  "title_ar": "العناية بالجهاز الهضمي",
+  "subtitle_en": "For bloating, acidity and stomach pain: checks for the stomach germ H. pylori and your liver.",
+  "subtitle_ar": "للانتفاخ والحموضة وألم المعدة: فحص جرثومة المعدة (الهيليكوباكتر) والكبد.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "160.00",
+  "offer_price": "79.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/gastro-care-en.jpg",
+  "ad_image_ar": "packages/originals/gastro-care-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 110,
+  "created_at": "2026-12-27T17:57:49.892Z",
+  "updated_at": "2026-12-27T18:24:23.681Z"
+ }
+},
+{
+ "model": "landingpage.healthpackage",
+ "pk": 17,
+ "fields": {
+  "slug": "gastro-care-plus",
+  "title_en": "Gastro Care Plus",
+  "title_ar": "العناية بالجهاز الهضمي بلس",
+  "subtitle_en": "For bloating, acidity and stomach pain: checks for H. pylori, your liver and your blood count.",
+  "subtitle_ar": "للانتفاخ والحموضة وألم المعدة: فحص جرثومة المعدة والكبد وصورة الدم.",
+  "badge_en": "",
+  "badge_ar": "",
+  "actual_price": "220.00",
+  "offer_price": "119.00",
+  "offer_valid_from": null,
+  "offer_valid_until": null,
+  "ad_image_en": "packages/originals/gastro-care-plus-en.jpg",
+  "ad_image_ar": "packages/originals/gastro-care-plus-ar.jpg",
+  "ad_image_alt_en": "",
+  "ad_image_alt_ar": "",
+  "whatsapp_number": "",
+  "is_active": true,
+  "sort_order": 120,
+  "created_at": "2026-12-27T17:57:50.602Z",
+  "updated_at": "2026-12-27T18:24:23.688Z"
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 21,
+ "fields": {
+  "package": 6,
+  "name_en": "Blood Sugar",
+  "name_ar": "سكر الدم",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 22,
+ "fields": {
+  "package": 6,
+  "name_en": "Cholesterol",
+  "name_ar": "الكوليسترول",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 23,
+ "fields": {
+  "package": 6,
+  "name_en": "Triglyceride",
+  "name_ar": "الدهون الثلاثية",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 24,
+ "fields": {
+  "package": 6,
+  "name_en": "Free Doctor Consultation",
+  "name_ar": "استشارة الطبيب مجانية",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 25,
+ "fields": {
+  "package": 7,
+  "name_en": "Blood Sugar",
+  "name_ar": "سكر الدم",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 26,
+ "fields": {
+  "package": 7,
+  "name_en": "Cholesterol",
+  "name_ar": "الكوليسترول",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 27,
+ "fields": {
+  "package": 7,
+  "name_en": "Triglyceride",
+  "name_ar": "الدهون الثلاثية",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 28,
+ "fields": {
+  "package": 7,
+  "name_en": "Uric Acid",
+  "name_ar": "حمض اليوريك",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 29,
+ "fields": {
+  "package": 7,
+  "name_en": "Free Doctor Consultation",
+  "name_ar": "استشارة الطبيب مجانية",
+  "sort_order": 50
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 30,
+ "fields": {
+  "package": 8,
+  "name_en": "CBC",
+  "name_ar": "صورة الدم",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 31,
+ "fields": {
+  "package": 8,
+  "name_en": "Blood Sugar",
+  "name_ar": "سكر الدم",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 32,
+ "fields": {
+  "package": 8,
+  "name_en": "Urine Examination",
+  "name_ar": "تحليل بول",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 33,
+ "fields": {
+  "package": 8,
+  "name_en": "Cholesterol",
+  "name_ar": "الكوليسترول",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 34,
+ "fields": {
+  "package": 8,
+  "name_en": "Triglyceride",
+  "name_ar": "الدهون الثلاثية",
+  "sort_order": 50
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 35,
+ "fields": {
+  "package": 8,
+  "name_en": "Creatinine",
+  "name_ar": "الكرياتينين (وظائف الكلى)",
+  "sort_order": 60
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 36,
+ "fields": {
+  "package": 8,
+  "name_en": "Free Doctor Consultation",
+  "name_ar": "استشارة الطبيب مجانية",
+  "sort_order": 70
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 37,
+ "fields": {
+  "package": 9,
+  "name_en": "CBC",
+  "name_ar": "صورة الدم",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 38,
+ "fields": {
+  "package": 9,
+  "name_en": "Blood Sugar",
+  "name_ar": "سكر الدم",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 39,
+ "fields": {
+  "package": 9,
+  "name_en": "HbA1C",
+  "name_ar": "السكر التراكمي",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 40,
+ "fields": {
+  "package": 9,
+  "name_en": "Urine Examination",
+  "name_ar": "تحليل بول",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 41,
+ "fields": {
+  "package": 9,
+  "name_en": "Cholesterol",
+  "name_ar": "الكوليسترول",
+  "sort_order": 50
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 42,
+ "fields": {
+  "package": 9,
+  "name_en": "Triglyceride",
+  "name_ar": "الدهون الثلاثية",
+  "sort_order": 60
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 43,
+ "fields": {
+  "package": 9,
+  "name_en": "ALT",
+  "name_ar": "ALT (وظائف الكبد)",
+  "sort_order": 70
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 44,
+ "fields": {
+  "package": 9,
+  "name_en": "AST",
+  "name_ar": "AST (وظائف الكبد)",
+  "sort_order": 80
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 45,
+ "fields": {
+  "package": 9,
+  "name_en": "Urea",
+  "name_ar": "اليوريا (وظائف الكلى)",
+  "sort_order": 90
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 46,
+ "fields": {
+  "package": 9,
+  "name_en": "Creatinine",
+  "name_ar": "الكرياتينين (وظائف الكلى)",
+  "sort_order": 100
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 47,
+ "fields": {
+  "package": 9,
+  "name_en": "Vitamin D",
+  "name_ar": "فيتامين د",
+  "sort_order": 110
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 48,
+ "fields": {
+  "package": 9,
+  "name_en": "Calcium",
+  "name_ar": "الكالسيوم",
+  "sort_order": 120
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 49,
+ "fields": {
+  "package": 9,
+  "name_en": "Free Doctor Consultation",
+  "name_ar": "استشارة الطبيب مجانية",
+  "sort_order": 130
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 50,
+ "fields": {
+  "package": 10,
+  "name_en": "CBC",
+  "name_ar": "صورة الدم",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 51,
+ "fields": {
+  "package": 10,
+  "name_en": "Blood Sugar",
+  "name_ar": "سكر الدم",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 52,
+ "fields": {
+  "package": 10,
+  "name_en": "HbA1C",
+  "name_ar": "السكر التراكمي",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 53,
+ "fields": {
+  "package": 10,
+  "name_en": "Urine Examination",
+  "name_ar": "تحليل بول",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 54,
+ "fields": {
+  "package": 10,
+  "name_en": "Cholesterol",
+  "name_ar": "الكوليسترول",
+  "sort_order": 50
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 55,
+ "fields": {
+  "package": 10,
+  "name_en": "Triglyceride",
+  "name_ar": "الدهون الثلاثية",
+  "sort_order": 60
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 56,
+ "fields": {
+  "package": 10,
+  "name_en": "LDL",
+  "name_ar": "الكوليسترول الضار (LDL)",
+  "sort_order": 70
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 57,
+ "fields": {
+  "package": 10,
+  "name_en": "HDL",
+  "name_ar": "الكوليسترول النافع (HDL)",
+  "sort_order": 80
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 58,
+ "fields": {
+  "package": 10,
+  "name_en": "ALT",
+  "name_ar": "ALT (وظائف الكبد)",
+  "sort_order": 90
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 59,
+ "fields": {
+  "package": 10,
+  "name_en": "AST",
+  "name_ar": "AST (وظائف الكبد)",
+  "sort_order": 100
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 60,
+ "fields": {
+  "package": 10,
+  "name_en": "Urea",
+  "name_ar": "اليوريا (وظائف الكلى)",
+  "sort_order": 110
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 61,
+ "fields": {
+  "package": 10,
+  "name_en": "Creatinine",
+  "name_ar": "الكرياتينين (وظائف الكلى)",
+  "sort_order": 120
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 62,
+ "fields": {
+  "package": 10,
+  "name_en": "Uric Acid",
+  "name_ar": "حمض اليوريك",
+  "sort_order": 130
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 63,
+ "fields": {
+  "package": 10,
+  "name_en": "Vitamin D",
+  "name_ar": "فيتامين د",
+  "sort_order": 140
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 64,
+ "fields": {
+  "package": 10,
+  "name_en": "Vitamin B12",
+  "name_ar": "فيتامين ب12",
+  "sort_order": 150
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 65,
+ "fields": {
+  "package": 10,
+  "name_en": "Calcium",
+  "name_ar": "الكالسيوم",
+  "sort_order": 160
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 66,
+ "fields": {
+  "package": 10,
+  "name_en": "Free Doctor Consultation",
+  "name_ar": "استشارة الطبيب مجانية",
+  "sort_order": 170
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 67,
+ "fields": {
+  "package": 11,
+  "name_en": "Free T3",
+  "name_ar": "تحليل هرمون الغدة الدرقية T3",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 68,
+ "fields": {
+  "package": 11,
+  "name_en": "Free T4",
+  "name_ar": "تحليل هرمون الغدة الدرقية T4",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 69,
+ "fields": {
+  "package": 11,
+  "name_en": "TSH",
+  "name_ar": "تحليل هرمون الغدة الدرقية TSH",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 70,
+ "fields": {
+  "package": 11,
+  "name_en": "Free Doctor Consultation",
+  "name_ar": "استشارة الطبيب مجانية",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 71,
+ "fields": {
+  "package": 12,
+  "name_en": "RBS",
+  "name_ar": "عشوائي سكر الدم",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 72,
+ "fields": {
+  "package": 12,
+  "name_en": "Cholesterol",
+  "name_ar": "الكوليسترول",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 73,
+ "fields": {
+  "package": 12,
+  "name_en": "Triglycerides",
+  "name_ar": "الدهون الثلاثية",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 74,
+ "fields": {
+  "package": 12,
+  "name_en": "ECG",
+  "name_ar": "تخطيط القلب",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 75,
+ "fields": {
+  "package": 13,
+  "name_en": "CBC",
+  "name_ar": "صورة الدم الكاملة",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 76,
+ "fields": {
+  "package": 13,
+  "name_en": "Lipid Profile",
+  "name_ar": "فحص دهون الدم الكامل",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 77,
+ "fields": {
+  "package": 13,
+  "name_en": "Chest X-ray",
+  "name_ar": "أشعة سينية على الصدر",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 78,
+ "fields": {
+  "package": 13,
+  "name_en": "ECG",
+  "name_ar": "تخطيط القلب",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 79,
+ "fields": {
+  "package": 13,
+  "name_en": "CK-MB",
+  "name_ar": "إنزيم القلب CK-MB",
+  "sort_order": 50
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 80,
+ "fields": {
+  "package": 13,
+  "name_en": "Troponin",
+  "name_ar": "إنزيم التروبونين",
+  "sort_order": 60
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 81,
+ "fields": {
+  "package": 14,
+  "name_en": "Blood Sugar",
+  "name_ar": "سكر الدم العشوائي",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 82,
+ "fields": {
+  "package": 14,
+  "name_en": "CBC",
+  "name_ar": "صورة الدم الكاملة (CBC)",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 83,
+ "fields": {
+  "package": 14,
+  "name_en": "SGOT (AST)",
+  "name_ar": "وظائف الكبد AST",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 84,
+ "fields": {
+  "package": 14,
+  "name_en": "SGPT (ALT)",
+  "name_ar": "وظائف الكبد ALT",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 85,
+ "fields": {
+  "package": 14,
+  "name_en": "Total Bilirubin",
+  "name_ar": "إجمالي البيليروبين",
+  "sort_order": 50
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 86,
+ "fields": {
+  "package": 15,
+  "name_en": "Blood Sugar",
+  "name_ar": "سكر الدم",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 87,
+ "fields": {
+  "package": 15,
+  "name_en": "CBC",
+  "name_ar": "صورة الدم",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 88,
+ "fields": {
+  "package": 15,
+  "name_en": "HBA1c",
+  "name_ar": "السكر التراكمي",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 89,
+ "fields": {
+  "package": 15,
+  "name_en": "Liver Function Test (AST, ALT, ALP, Total Bilirubin, GGT, Albumin, Total Protein)",
+  "name_ar": "وظائف الكبد (AST, ALT, ALP, البيليروبين الكلي, GGT, الألبومين, البروتين الكلي)",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 90,
+ "fields": {
+  "package": 15,
+  "name_en": "Complete Lipid Profile (Triglycerides, HDL, LDL, VLDL, Total Cholesterol)",
+  "name_ar": "فحص الدهون الكامل (الدهون الثلاثية, HDL, LDL, VLDL, الكوليسترول الكلي)",
+  "sort_order": 50
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 91,
+ "fields": {
+  "package": 16,
+  "name_en": "H. pylori Antibody",
+  "name_ar": "الأجسام المضادة لجرثومة المعدة",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 92,
+ "fields": {
+  "package": 16,
+  "name_en": "Stool RE",
+  "name_ar": "الفحص الروتيني للبراز",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 93,
+ "fields": {
+  "package": 16,
+  "name_en": "SGPT (ALT)",
+  "name_ar": "إنزيم الكبد SGPT (ALT)",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 94,
+ "fields": {
+  "package": 16,
+  "name_en": "Total Bilirubin",
+  "name_ar": "البيليروبين الكلي",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 95,
+ "fields": {
+  "package": 17,
+  "name_en": "H. pylori Antibody",
+  "name_ar": "الأجسام المضادة لجرثومة المعدة",
+  "sort_order": 10
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 96,
+ "fields": {
+  "package": 17,
+  "name_en": "Stool RE",
+  "name_ar": "الفحص الروتيني للبراز",
+  "sort_order": 20
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 97,
+ "fields": {
+  "package": 17,
+  "name_en": "SGPT (ALT)",
+  "name_ar": "إنزيم الكبد SGPT (ALT)",
+  "sort_order": 30
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 98,
+ "fields": {
+  "package": 17,
+  "name_en": "Total Bilirubin",
+  "name_ar": "البيليروبين الكلي",
+  "sort_order": 40
+ }
+},
+{
+ "model": "landingpage.packagetest",
+ "pk": 99,
+ "fields": {
+  "package": 17,
+  "name_en": "CBC",
+  "name_ar": "فحص تعداد الدم الكامل",
+  "sort_order": 50
+ }
+},
+{
+ "model": "landingpage.googlereview",
+ "pk": 9,
+ "fields": {
+  "author_name": "Gokul V",
+  "rating": 5,
+  "review_date": "2026-10-27",
+  "text": "Very good service provided by the administration. Dr Fathima Buhari,Indian doctor is very kind and polite. Very helpful and treated me well for my sickness. May Allah give her and her family good health and well being.\r\nThank you",
+  "source_url": "https://www.google.com/maps/contrib/114996531084124838748/reviews?hl=en-GB",
+  "sort_order": 0,
+  "is_active": true,
+  "created_at": "2026-12-18T15:37:06.286Z",
+  "updated_at": "2026-12-27T17:23:49.616Z"
+ }
+},
+{
+ "model": "landingpage.googlereview",
+ "pk": 10,
+ "fields": {
+  "author_name": "Georgekutty Shany",
+  "rating": 5,
+  "review_date": "2025-11-14",
+  "text": "Good service\r\nMany Malayali doctors",
+  "source_url": "https://www.google.com/maps/contrib/111625288057835060405/reviews?hl=en-GB",
+  "sort_order": 1,
+  "is_active": true,
+  "created_at": "2026-12-18T15:37:06.288Z",
+  "updated_at": "2026-12-27T17:27:25.049Z"
+ }
+},
+{
+ "model": "landingpage.googlereview",
+ "pk": 11,
+ "fields": {
+  "author_name": "ماجد ابوحمد",
+  "rating": 5,
+  "review_date": "2025-10-12",
+  "text": "مممتاز كل الاختصاصات موجودةوباسعار مناسبة",
+  "source_url": "https://www.google.com/maps/contrib/118402219213284266822/reviews?hl=en-GB",
+  "sort_order": 2,
+  "is_active": true,
+  "created_at": "2026-12-18T15:37:06.290Z",
+  "updated_at": "2026-12-27T17:30:08.263Z"
+ }
+},
+{
+ "model": "landingpage.reviewssummary",
+ "pk": 1,
+ "fields": {
+  "rating": "3.4",
+  "review_count": 391,
+  "google_reviews_url": "https://g.page/r/CaMi3SLpbhZNEAE/review",
+  "write_review_url": "https://g.page/r/CaMi3SLpbhZNEAE/review",
+  "updated_at": "2026-12-27T17:20:54.205Z"
+ }
+},
+{
+ "model": "landingpage.faqitem",
+ "pk": 1,
+ "fields": {
+  "question_en": "Do I need an appointment?",
+  "question_ar": "هل أحتاج إلى موعد؟",
+  "answer_en": "Walk-ins are welcome during opening hours. For a specific doctor, please confirm availability on WhatsApp first.",
+  "answer_ar": "نستقبل المراجعين بدون موعد خلال ساعات العمل. وإذا كنت تريد طبيباً محدداً، يرجى التأكد من توفره عبر واتساب أولاً.",
+  "sort_order": 1,
+  "is_active": true,
+  "created_at": "2026-12-18T16:09:11.871Z",
+  "updated_at": "2026-12-18T16:09:11.871Z"
+ }
+},
+{
+ "model": "landingpage.faqitem",
+ "pk": 2,
+ "fields": {
+  "question_en": "What should I bring for an Iqama medical?",
+  "question_ar": "ماذا أحضر معي للفحص الطبي للإقامة؟",
+  "answer_en": "",
+  "answer_ar": "",
+  "sort_order": 2,
+  "is_active": false,
+  "created_at": "2026-12-18T16:09:11.874Z",
+  "updated_at": "2026-12-18T16:09:11.874Z"
+ }
+},
+{
+ "model": "landingpage.faqitem",
+ "pk": 3,
+ "fields": {
+  "question_en": "How long does a medical certificate take?",
+  "question_ar": "كم تستغرق الشهادة الطبية؟",
+  "answer_en": "",
+  "answer_ar": "",
+  "sort_order": 3,
+  "is_active": false,
+  "created_at": "2026-12-18T16:09:11.875Z",
+  "updated_at": "2026-12-18T16:09:11.875Z"
+ }
+},
+{
+ "model": "landingpage.faqitem",
+ "pk": 4,
+ "fields": {
+  "question_en": "Do you accept insurance?",
+  "question_ar": "هل تقبلون التأمين الطبي؟",
+  "answer_en": "Yes, we work with a number of insurance providers. See the Insurance section on this page, then contact the clinic by phone or WhatsApp to confirm that your plan and the service you need are covered.",
+  "answer_ar": "نعم، نتعامل مع عدد من شركات التأمين. راجع قسم التأمين في هذه الصفحة، ثم تواصل مع العيادة عبر الهاتف أو واتساب للتأكد من أن وثيقتك والخدمة المطلوبة مشمولتان.",
+  "sort_order": 4,
+  "is_active": true,
+  "created_at": "2026-12-18T16:09:11.876Z",
+  "updated_at": "2026-12-18T16:09:11.876Z"
+ }
+},
+{
+ "model": "landingpage.faqitem",
+ "pk": 5,
+ "fields": {
+  "question_en": "Where is the clinic located?",
+  "question_ar": "أين تقع العيادة؟",
+  "answer_en": "Safa Makkah Polyclinic 2 is in Riyadh. Open the map and directions in the Contact section at the bottom of this page to find us.",
+  "answer_ar": "تقع عيادات صفا مكة 2 في مدينة الرياض. افتح الخريطة والاتجاهات في قسم التواصل أسفل هذه الصفحة للوصول إلينا.",
+  "sort_order": 5,
+  "is_active": true,
+  "created_at": "2026-12-18T16:09:11.876Z",
+  "updated_at": "2026-12-18T16:09:11.876Z"
+ }
+},
+{
+ "model": "landingpage.faqitem",
+ "pk": 6,
+ "fields": {
+  "question_en": "How do I receive my lab report?",
+  "question_ar": "كيف أستلم تقرير المختبر؟",
+  "answer_en": "",
+  "answer_ar": "",
+  "sort_order": 6,
+  "is_active": false,
+  "created_at": "2026-12-18T16:09:11.877Z",
+  "updated_at": "2026-12-18T16:09:11.877Z"
+ }
+},
+{
+ "model": "landingpage.contactsettings",
+ "pk": 1,
+ "fields": {
+  "area_en": "Batha, Riyadh",
+  "area_ar": "البطحاء، الرياض",
+  "address_en": "Near Batha Metro Station, opposite Bangladeshi Market, Batha, Riyadh, Saudi Arabia.",
+  "address_ar": "بالقرب من محطة مترو البطحاء، مقابل سوق البنغلاديش، البطحاء، الرياض، المملكة العربية السعودية.",
+  "maps_url": "https://maps.app.goo.gl/s96egAJNvPpPXVkA6",
+  "directions_url": "",
+  "latitude": "24.638756",
+  "longitude": "46.716166",
+  "email_to": "",
+  "chat_agent_enabled": false,
+  "updated_at": "2026-12-27T17:34:43.169Z"
+ }
+}
+]

@@ -1,3 +1,16 @@
+# Content in the migrations
+
+`landingpage/seed/` (in git) holds the clinic content and its photos. Migration 0030 loads it when `migrate` runs on a
+**brand new database** (one that still has only the starter rows). A site already in use is never overwritten.
+So on a new server, `git pull`, `migrate` and `createsuperuser` are enough.
+
+After you change content in the admin and want new servers to start with it, refresh the seed and commit it:
+
+    py manage.py export_content --seed     # rewrites landingpage/seed/ (data + copy of media/)
+    git add landingpage/seed && git commit
+
+The tests skip this (they keep the plain starter rows).
+
 # Moving the site content to another server
 
 `db.sqlite3` and `media/` are not in git, so a new server only gets the starter rows from the migrations.
